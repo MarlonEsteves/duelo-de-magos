@@ -10,12 +10,12 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
   return k>=0&&d<=q*(d+s(X.atk)+4)?{...m,op:k,onde:'def'}:{...m,onde:'atk',op:c.ops.map(([e,p],i)=>[X.atk[e]+this.cri(X,e,p)+(this.AFEL[X.cam]===e?2:0),i]).sort((x,y)=>y[0]-x[0])[0][1]}},
  // cristais que uma carta dá a este mago: o elemento da classe vale mais
  cri(X,e,p){return p+this.NVCRI[X.nv[e]]+(X.cam&&this.AFEL[X.cam]===e?this.AFIN:0)},
- NOME:['Água','Fogo','Ar','Terra'],TITULO:['','Aprendiz','Especialista','Mestre','Mago'],BON:[0,0,3,5,8],DOM:[.5,.5,.7,.9,1],VCRI:10,NCRL:2,CAJCL:{feiticeiro:'critico',druida:'furia',guardiao:'vampiro',arcanista:'veneno'},NCL:2,PRAT:['peca','esc','p1','p2'],VIT:'primo',VITS:[['primo','primo','refl','refl','escudo','escudo','escudo','pesc','pesc','pesc'],['trans','trans','trans','trans','primo','primo','primo','refl','refl','refl'],['primo','primo','primo','primo','refl','refl','refl','refl','trans','trans']],BCAJ:[0,3,6,9,13],NVCRI:[0,0,1,1,2],PECAS:4,VOLTA:2,NPECAS:5,NCRI:2,NOFERTA:3,FRAQ:.5,DM:1,DG:0,DV:8,MCG:.03,MCGX:.6,ABS:1,ABV:3,DW:.75,VPECA:5,CAJADOS:['vampiro','mercenario','perfurante','veneno','cacador','critico','furia','oculto'],NLMAX:3,VLOJA:10,VTRANS:20,TROCAC:0,FORJA:[0,20,40],FCAJ:{vampiro:[.4,.5,.7,.95],mercenario:[1,2,3,4],perfurante:[0,0,0,1],veneno:[14,20,26,34],cacador:[3.5,4.4,5.3,6.6],critico:[1.6,2.1,2.5,3.2],furia:[10,8,6,5],oculto:[4,6,8,11]},DUELM:[1,2,2,3],MAXC:3,CINT:1,CLV:1,CURA1:30,CURA2:60,CAMINHOS:['feiticeiro','druida','guardiao','arcanista'],LVCAM:3,CCLA:4,XPD:4,XPN:[0,16,38,70,108,150],AFIN:1,AFEL:{feiticeiro:1,druida:0,guardiao:3,arcanista:2},FEIA:[2,3,5,7],FEIV:20,DRU:[0,0,0,0],RENA:.06,SACV:.1,SACK:2,SACP:.3,VEMAX:3,GUA:[1,2,3,4],ARC:[6,9,13,17],NVC:[1,2,3,5],VREFL:20,NREFL:6,PRIMO:20,PRIMOJ:[30,25,20,15,10],VPRIMO:10,NPRIMO:6,PESC:2,NESC:4,VIDA:400,OURO:40,RENDA:20,
+ NOME:['Água','Fogo','Ar','Terra'],TITULO:['','Aprendiz','Especialista','Mestre','Mago'],BON:[0,0,3,5,8],DOM:[.5,.5,.7,.9,1],VCRI:10,NCRL:2,CAJCL:{feiticeiro:'critico',druida:'furia',guardiao:'vampiro',arcanista:'veneno'},NCL:2,PRAT:['peca','esc','p1','p2'],VIT:'primo',VITS:[['primo','primo','refl','refl','escudo','escudo','escudo','pesc','pesc','pesc'],['trans','trans','trans','trans','primo','primo','primo','refl','refl','refl'],['primo','primo','primo','primo','refl','refl','refl','refl','trans','trans']],BCAJ:[0,3,6,9,13],NVCRI:[0,0,1,1,2],PECAS:4,VOLTA:2,NPECAS:5,NCRI:2,NOFERTA:3,FRAQ:.5,DM:1,DG:0,DV:8,MCG:.03,MCGX:.6,ABS:1,ABV:3,DW:.75,VPECA:5,CAJADOS:['vampiro','mercenario','perfurante','veneno','cacador','critico','furia','oculto'],NLMAX:3,VLOJA:10,VTRANS:20,TROCAC:0,FORJA:[0,20,40],FCAJ:{vampiro:[.4,.5,.7,.95],mercenario:[1,2,3,4],perfurante:[0,0,0,1],veneno:[14,20,26,34],cacador:[3.5,4.4,5.3,6.6],critico:[1.6,2.1,2.5,3.2],furia:[10,8,6,5],oculto:[4,6,8,11]},DUELM:[1,2,2,3],MAXC:3,CINT:1,CLV:1,CURA1:30,CURA2:60,CAMINHOS:['feiticeiro','druida','guardiao','arcanista'],LVCAM:3,CCLA:4,XPD:4,XPN:[0,16,38,70,108,150],AFIN:1,AFEL:{feiticeiro:1,druida:0,guardiao:3,arcanista:2},FEIA:[2,3,5,7],FEIV:20,DRU:[0,0,0,0],RENA:.06,SACV:.1,SACK:2,SACP:.3,VEMAX:3,GUA:[1,2,3,4],ARC:[6,9,13,17],NVC:[1,2,3,5],VREFL:20,NREFL:6,PRIMO:20,PRIMOJ:[20,18,15,12,10],VPRIMO:15,VCOUR:10,NPRIMO:6,PESC:2,NESC:4,VIDA:400,OURO:40,RENDA:20,
  RIVAIS:[{nome:'Rival fácil',n:.05},{nome:'Rival médio',n:.45},{nome:'Rival difícil',n:1}],
  // va/vd: o que o outro já viu em luta (null = nunca viu). pend: cartas compradas cujo elemento ele ainda não sabe
  mago(){return{vida:this.VIDA,max:this.VIDA,atk:[0,0,0,0],def:[0,0,0,0],solto:[0,0,0,0],nv:[0,0,0,0],nc:[0,0,0,0],vn:[0,0,0,0],va:[null,null,null,null],vd:[0,0,0,0],pend:[],ouro:this.OURO,renda:this.RENDA,queima:0,pedra:false,escudo:false,primo:false,primos:0,refl:false,bag:{refl:0,escudo:0,olho:0,trans:0},cam:null,selo:null,seloOn:false,arma:null,nl:0,pecas:0,pesc:0,ped:{},pede:{},xp:0,level:1,cargas:[],pocoes:[],veneno:0,ve:false}},
  // carta: ops=[[elemento,cristais],...], mina=ouro a mais em toda rodada, cura=vida, escudo=metade do dano na rodada, primo=escudo primordial (bloqueia todo ataque que tiraria mais de PRIMO de vida, só na rodada em que é ativado; compra-se antes e guarda-se em primos; o outro vê que existe, não quando foi ativado), olho=vê a magia do dado mais alto, peca=peça de cajado. pesc=peça de escudo: com 2 se monta um escudo elemental (selo: elimina o maior ataque de um elemento entre os três dados, só nesta rodada; o outro vê que há escudo, não o elemento). Com 4 peças se monta um cajado, só um por vez: vampiro (vencer cura parte do dano), veneno, mercenario (vencer rouba ouro), perfurante (ignora a defesa), cacador (mais dano em monstros), critico = cajado assassino (dado 6 multiplica o dano por CRIT; a carga solta e a tempestade não contam como 6)
- baralho(rnd=Math.random){const c=[];for(let k=0;k<4*this.NCRI;k++){const e=k%4;for(const[d,p,q,v]of[[1,4,3,20],[2,4,3,20],[3,3,2,15]])c.push({ops:[[e,p],[(e+d)%4,q]],v});c.push({ops:[[e,2]],v:10},{ops:[[e,6]],v:30})}for(let i=0;i<5;i++)c.push({mina:5,v:15});for(let i=0;i<this.NPECAS;i++)c.push({peca:true,v:this.VPECA});for(let i=0;i<this.NREFL;i++)c.push({refl:true,v:this.VREFL});for(let i=0;i<this.NPRIMO;i++)c.push({primo:true,v:this.VPRIMO});for(let i=0;i<this.NESC;i++)c.push({pesc:true,v:this.VPECA});for(let i=0;i<5;i++)c.push({escudo:true,v:15},{trans:true,v:this.VTRANS});
+ baralho(rnd=Math.random){const c=[];for(let k=0;k<4*this.NCRI;k++){const e=k%4;for(const[d,p,q,v]of[[1,4,3,20],[2,4,3,20],[3,3,2,15]])c.push({ops:[[e,p],[(e+d)%4,q]],v});c.push({ops:[[e,2]],v:10},{ops:[[e,6]],v:30})}for(let i=0;i<5;i++)c.push({mina:5,v:15});for(let i=0;i<this.NPECAS;i++)c.push({peca:true,v:this.VPECA});for(let i=0;i<this.NREFL;i++)c.push({refl:true,v:this.VREFL});for(let i=0;i<this.NPRIMO;i++)c.push({primo:true,v:this.VPRIMO});for(let i=0;i<this.NESC;i++)c.push({pesc:true,v:this.VPECA});for(let i=0;i<5;i++)c.push({escudo:true,v:this.VCOUR},{trans:true,v:this.VTRANS});
   for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c},
  // o que cada carta é. A oferta tem NOFERTA cartas e nunca repete tipo, a não ser cristais de elementos diferentes
  tipo(c){return c.ops?'cri'+c.ops.map(o=>o[0]).join(''):Object.keys(c).find(k=>k!=='v')},
@@ -87,7 +87,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  retira(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0)return false;const[x]=j.loja.splice(n,1);this.poeQ(j,x.k,x.q);return true},
  vendeu(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0||j.ja.includes(i))return null;const[x]=j.loja.splice(n,1);j.moedas+=x.p;j.ja.push(i);return x},
  // o mago entra na fase com o que já conquistou
- veste(j){const X=this.mago();X.jo=j;X.vida=X.max=this.vidaJ(j.nj);X.level=this.grau(j.nj);X.xp=j.xp;X.arma=j.arma;X.nl=j.arma?j.caj[j.arma]:0;X.ped=j.ped;X.pede=j.pede;X.bag={refl:0,escudo:0,trans:0,...j.bag,olho:0};X.primos=j.primos;X.pesc=j.pesc;X.pocoes=[...j.pocoes];return X},
+ veste(j){const X=this.mago();X.jo=j;X.vida=X.max=this.vidaJ(j.nj);X.level=this.grau(j.nj);X.xp=X.xp0=j.xp;X.arma=j.arma;X.nl=j.arma?j.caj[j.arma]:0;X.ped=j.ped;X.pede=j.pede;X.bag={refl:0,escudo:0,trans:0,...j.bag,olho:0};X.primos=j.primos;X.pesc=j.pesc;X.pocoes=[...j.pocoes];return X},
  // o que ficou com ele volta para a jornada
  despe(X){const j=X.jo;j.bag={escudo:X.bag.escudo,refl:X.bag.refl,trans:X.bag.trans};j.primos=X.primos;j.pesc=X.pesc;j.pocoes=[...X.pocoes];return j},
  // o ouro que sobra da fase vira moeda: inteiro na vitória, metade na derrota
@@ -100,7 +100,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  faltaJ(j,k){return Math.max(0,(this.custoJ(j,k)??0)-(j.ped[k]||0))},
  // com o desmanche de pedaços de outros cajados
  podeD(j,k){return this.custoJ(j,k)!=null&&this.faltaJ(j,k)*this.TROCAP<=this.resto(j.ped,k)},
- forjaJ(j,k){if(!this.podeD(j,k))return false;const c=this.custoJ(j,k),f=this.faltaJ(j,k);this.desmancha(j.ped,k,f);j.ped[k]=(j.ped[k]||0)+f-c;j.caj[k]=(j.caj[k]||0)+1;if(!j.arma)j.arma=k;return true},
+ forjaJ(j,k,o){if(!this.podeD(j,k))return false;const c=this.custoJ(j,k),f=this.faltaJ(j,k);this.desmancha(j.ped,k,f,o);j.ped[k]=(j.ped[k]||0)+f-c;j.caj[k]=(j.caj[k]||0)+1;if(!j.arma)j.arma=k;return true},
  usaJ(j,k){if(!j.caj[k])return false;j.arma=k;return true},
  custoA(j){return this.CUSA[j.arm]??null},
  podeA(j){const c=this.custoA(j);return c!=null&&j.parm>=c},
@@ -119,8 +119,10 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  fraF(p,c){const v=this.vidaJ(this.NVF[p]);return{vida:Math.round([40,98,175][c]*(1+.062*p)*(p%8===4||p===12?.88:1)),dano:Math.round([10,19,28][c]*v/100*(.8+.024*p)*(p===16||p===12?.85:1))}},
  feraJ(p,c,el){const f=this.fraF(p,c);return{...this.BICHOS[c],el,vida:f.vida,max:f.vida,dano:f.dano,h:0}},
  // o rival daquela fase: nível, vida, cajado e armadura crescem a cada fase
- RIVJ:{1:{f:1},3:{f:1.2},5:{f:1.05},7:{f:1.3,nl:1},9:{f:1.1,nl:1},11:{f:1.25,nl:1},13:{f:1.25,nl:2},15:{f:1.4,nl:2},17:{f:1.35,nl:3},19:{f:1.55,nl:3}},
+ RIVJ:{1:{f:1},3:{f:1.2},5:{f:1.05},7:{f:1.3,nl:1},9:{f:1.1,nl:1},11:{f:1.25,nl:1},13:{f:1.25,nl:2},15:{f:1.4,nl:2},17:{f:1.35,nl:3},19:{f:1.42,nl:3}},
  rivalJ(p,rnd=Math.random){const d=this.RIVJ[p],n=this.NVF[p]+(p%4===3?1:0),k=this.CAJADOS.filter(q=>q!=='cacador'&&q!=='furia')[Math.floor(rnd()*6)],j=this.jornada({nj:n,arm:Math.floor(p/5)});j.xp=this.xpJ(n);if(d.nl){j.caj[k]=d.nl;j.arma=k}const X=this.veste(j);X.vida=X.max=Math.round(X.max*d.f);return X},
+ FOLJ:{1:1.4,3:1.4,5:1.3,7:1.3,9:1.4,11:2.2,13:1.5,15:2.3,17:1.8,19:2.4},
+ folego(p,A,B){const f=this.FOLJ[p]||1;for(const X of[A,B])X.vida=X.max=Math.round(X.max*f)},
  // o que a fase muda nos monstros: mais vida e mais ataque; cai = cajado de que caem mais pedaços ali
  poeFase(p,cai){this.lugar={...this.lugar,mv:.8+.05*p,md:Math.floor(p*.45),cai}},
  LUGAR:[{seis:.42},{casca:14,vida:.85},{roubo:12,rico:1,rouba:5},{lido:14,vida:.75},{veneno:1.75},{calor:12,furia:2.2},{frio:.2,vamp:3.4},{fera:13,vida:.82},{seco:1,rouba:3,roubo:8},{couraca:1,vida:.62,veneno:1.5}],
@@ -210,7 +212,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // sorte dos três golpes (1 a 6), igual para os dois; soma ao dano do monstro
  golpes(rnd=Math.random){return[0,1,2].map(()=>1+Math.floor(rnd()*6))},
  // um dado contra o monstro (m = elemento dele, f = força do golpe). Vencer dobra o dano e corta a ferida; perder corta o dano e dobra a ferida
- golpeia(v,e,mo,X,f,c=0){const r=this.caca(v,e,mo.el,X,f,c);if(mo.def&&r.dano)r.dano=Math.max(1,r.dano-mo.def);return r},
+ golpeia(v,e,mo,X,f,c=0){const r=this.caca(v,e,mo.el,X,f,c);if(mo.def&&r.dano)r.dano=Math.max(1,r.dano-mo.def);return this.segura(X,r)},
+ segura(X,r){r.volta=0;if(X.primo&&r.leva>this.limP(X)){r.leva=0;r.bl=true;return r}if(X.escudo){r.leva=this.corE(r.leva,X);r.cort=true}if(X.refl&&r.leva>1){r.volta=this.volE(r.leva,X);r.leva-=r.volta}return r},
+ // o Primordial só adianta se o pior golpe do monstro passar do limite
+ adianta(X,k,mo){return k!=='primo'||[0,1,2,3].some(e=>this.caca(1,e,mo.el,X,mo.dano+6).leva>this.limP(X))},
+ fimLeva(X){X.primo=X.refl=false;X.escudo=!!X.couraca},
  caca(v,e,m,X,f,c=0){const r=this.caca1(v,e,m,X,f);if(e<4)r.dano=Math.ceil((r.dano*(X.arma==='critico'&&v===6?this.fc(X):1)+c)*(X.arma==='cacador'?this.fc(X):1));return r},
  // a carga (c) entra inteira, sem dobrar com a vantagem
  caca1(v,e,m,X,f){const g=Math.max(1,f-this.prot(X,m)+this.fraqueza(X,m)-(X.jo?.arm||0));if(e===4)return{dano:0,leva:g};const d=v+this.dado(X)+this.forca(X,e)+this.furia(X);return m===(e+1)%4?{dano:d*2,leva:Math.ceil(g/2)}:e===(m+1)%4?{dano:Math.floor(d/2),leva:g*2}:{dano:d,leva:g}},
@@ -253,7 +259,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  recebe(X,g,el,onde){X.ouro+=g.ouro;if(g.cri){X[onde][el]+=g.cri;X.pend.push([[el,g.cri]])}return this.ganhaXp(X,g.xp)},
  // experiência: a cada XPL, um level (até 5). Cada level dá +20 de vida e +1 em cada dado lançado, já curada
  XPL:12,LEVELMAX:6,VIDAL:30,LVD:1,
- ganhaXp(X,x){if(X.jo){const j=X.jo;let n=0;X.xp=j.xp+=x;while(j.nj<this.NJMAX&&j.xp>=this.xpJ(j.nj+1)){j.nj++;n++;X.max+=this.VJL;X.vida+=this.VJL;const g=this.grau(j.nj);if(g>X.level){X.level=g;const v=X.cam==='druida'?this.DRU[g-3]||0:0;X.max+=v;X.vida+=v}}return n}X.xp+=x;let n=0;while(X.level<this.LEVELMAX&&X.xp>=this.XPN[X.level]){X.level++;const v=this.VIDAL+(X.cam==='druida'?this.DRU[X.level-3]:0);X.max+=v;X.vida+=v;n++}return n},
+ ganhaXp(X,x){if(X.jo){const j=X.jo;let n=0;X.xp=j.xp+=x;while(j.nj<this.NJMAX&&j.xp>=this.xpJ(j.nj+1)){j.nj++;n++;X.max+=this.VJL;X.vida+=this.VJL;const g=this.grau(j.nj);if(g>X.level){X.level=g;const v=X.cam==='druida'&&g>3?this.DRU[g-3]||0:0;X.max+=v;X.vida+=v}}return n}X.xp+=x;let n=0;while(X.level<this.LEVELMAX&&X.xp>=this.XPN[X.level]){X.level++;const v=this.VIDAL+(X.cam==='druida'?this.DRU[X.level-3]:0);X.max+=v;X.vida+=v;n++}return n},
  pcl(X,l){return l[Math.max(0,X.level-3)]},
  // o computador escolhe o elemento do monstro do outro só pelo que já viu dele
  solta(O,rod,n,rnd=Math.random){const V=this.visto(O),w=[0,1,2,3].map(el=>{const mo=this.monstro(1,el,rod);return Math.max(...[0,1,2,3].map(e=>this.vale(3.5,e,V,mo)))+(V.atk[el]>0&&V.atk[el]===Math.max(...V.atk)?3*n:0)+(1-n)*rnd()*12+rnd()*.1});return w.indexOf(Math.min(...w))},
@@ -271,8 +277,8 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // desempate: um dado só, sem proteções da rodada, para sempre haver um vencedor
  desempate(A,B){for(const X of[A,B]){X.fin=true;X.vida=1;X.escudo=X.primo=X.refl=X.seloOn=false;X.selo=null}},
  abre(X){return this.CAMINHOS.filter(c=>X.nv[this.AFEL[c]]>=this.CCLA)},
- podeCam(X){return!X.cam&&X.level>=this.LVCAM&&this.abre(X).length>0},
- segueCam(X,cam,e){X.cam=cam;const v=cam==='druida'?this.DRU.slice(0,X.level-2).reduce((a,b)=>a+b,0):cam==='feiticeiro'?-this.FEIV:0;X.max+=v;X.vida=Math.max(1,Math.min(X.max,X.vida+v));if(X.arma&&X.arma===this.CAJCL[cam])X.nl=Math.max(X.nl,this.NCL)},
+ podeCam(X){return!X.cam&&(X.level>=this.LVCAM||!!X.jo&&X.xp-X.xp0>=this.XPN[this.LVCAM-1])&&this.abre(X).length>0},
+ segueCam(X,cam,e){X.cam=cam;const v=cam==='druida'?this.DRU.slice(0,Math.max(1,X.level-2)).reduce((a,b)=>a+b,0):cam==='feiticeiro'?-this.FEIV:0;X.max+=v;X.vida=Math.max(1,Math.min(X.max,X.vida+v));if(X.arma&&X.arma===this.CAJCL[cam])X.nl=Math.max(X.nl,this.NCL)},
  camSo(X,O,n,rnd=Math.random){const w={feiticeiro:X.vida<30?0:1,druida:X.vida<X.max-15?1.2:.8,guardiao:1,arcanista:X.cargas.length>1?1.4:.7},k=this.abre(X),q=this.w(X).cam;if(q)for(const x of k)w[x]=w[x]>0?Math.exp(q[x]*2):0;let t=rnd()*k.reduce((a,c)=>a+w[c],0),c=k[0];for(const x of k){c=x;t-=w[x];if(t<0)break}this.segueCam(X,c,X.atk.indexOf(Math.max(...X.atk)));return c},
  fimRodada(X){X.bebeu=false;const q=X.queima,v=X.veneno?X.vf:0;X.queima=0;if(v)X.veneno--;X.escudo=!!X.couraca;X.primo=false;X.refl=false;X.selo=null;X.seloOn=false;const cl=Math.min(this.lugar.calor||0,Math.max(0,X.vida-q-v-1)),vive=this.tira(X,q+v+cl),xp=X.vida?this.XPD+(X.xpd||0):0,lv=xp?this.ganhaXp(X,xp):0;X.xpd=0;X.salvo=false;X.hoje={};return{q,v,vive,xp,lv,cl}},
  // quanto um escudo elemental valeria agora para X, e de qual elemento
@@ -286,7 +292,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // elemento forte: onde há mais cristais no ataque; sem nenhum, o da classe
  forte(X){const n=Math.max(...X.atk);return n>0?X.atk.indexOf(n):this.AFEL[X.cam]??0},
  // cristal e poções: um de cada por rodada. Peça: quantas quiser
- custa(k){return{peca:this.VLOJA,esc:{primo:this.VPRIMO,refl:this.VREFL,escudo:15,pesc:this.VLOJA,trans:this.VTRANS}[this.VIT],p1:10,p2:20}[k]},
+ custa(k){return{peca:this.VLOJA,esc:{primo:this.VPRIMO,refl:this.VREFL,escudo:this.VCOUR,pesc:this.VLOJA,trans:this.VTRANS}[this.VIT],p1:10,p2:20}[k]},
  podePrat(X,k){if(X.jo&&k==='peca')return false;return X.ouro>=this.custa(k)&&!X.hoje?.[k]},
  pega(X,k,onde='solto'){if(!this.podePrat(X,k))return false;if(k==='peca')return this.loja(X);(X.hoje=X.hoje||{})[k]=1;if(k==='esc'){X.ouro-=this.custa(k);const v=this.VIT;if(v==='primo')X.primos++;else if(v==='pesc')X.pesc++;else X.bag[v]++;return true}X.ouro-=this.custa(k);X.pocoes.push(k==='p1'?this.CURA1:this.CURA2);return true},
  cristal(X,onde='solto'){if(X.ouro<this.VCRI)return false;const e=this.forte(X);X.ouro-=this.VCRI;X[onde][e]+=this.NCRL;X.nc[e]++;X.nv[e]=Math.max(X.nv[e],this.NVC.filter(n=>X.nc[e]>=n).length);X.pend.push([[e,this.NCRL]]);return true},
@@ -300,21 +306,23 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  TROCAP:2,resto(p,k){return Object.keys(p).reduce((a,q)=>a+(q===k?0:p[q]||0),0)},
  // o que se desmancha para render f peças do cajado k: primeiro os cajados de que há menos pedaços
  desmancho(p,k,f){let n=f*this.TROCAP;const o=[];for(const q of Object.keys(p).filter(q=>q!==k&&p[q]>0).sort((a,b)=>p[a]-p[b])){if(!n)break;const x=Math.min(n,p[q]);o.push([q,x]);n-=x}return o},
- desmancha(p,k,f){const o=this.desmancho(p,k,f);for(const[q,x]of o)p[q]-=x;return o},
+ valeD(p,k,f,o){return Array.isArray(o)&&o.every(([q,n])=>q!==k&&n>0&&n<=(p[q]||0))&&o.reduce((a,x)=>a+x[1],0)===f*this.TROCAP},
+ precisaD(X,k){return X.arma===k?this.sobraF(X,k):X.jo?0:Math.max(0,this.PECAS-this.meus(X,k)-this.volta(X))},
+ desmancha(p,k,f,e){const o=this.valeD(p,k,f,e)?e:this.desmancho(p,k,f);for(const[q,x]of o)p[q]-=x;return o},
  // sem desmanchar nada
  meus(X,k){return X.pecas+(X.ped[k]||0)},
  sobraF(X,k){return X.jo?0:Math.max(0,this.PECAS-this.meus(X,k))},
  jun(X,k){return this.meus(X,k)+(X.jo?0:Math.floor(this.resto(X.ped,k)/this.TROCAP))},
  junta(X){return X.jo?0:Math.max(...this.CAJADOS.map(k=>this.jun(X,k)))},
- paga(X,k){const fa=this.sobraF(X,k);this.desmancha(X.ped,k,fa);X.pecas+=fa;const p=Math.min(this.PECAS,X.ped[k]||0);X.ped[k]=(X.ped[k]||0)-p;X.pecas-=this.PECAS-p},
+ paga(X,k,o){const fa=this.sobraF(X,k);this.desmancha(X.ped,k,fa,o);X.pecas+=fa;const p=Math.min(this.PECAS,X.ped[k]||0);X.ped[k]=(X.ped[k]||0)-p;X.pecas-=this.PECAS-p},
  forja(X){return this.FORJA[X.nl]},
  podeSubir(X){return!X.jo&&!!X.arma&&X.nl<this.NLMAX&&this.jun(X,X.arma)>=this.PECAS&&X.ouro>=this.forja(X)},
- sobe(X){if(!this.podeSubir(X))return false;X.ouro-=this.forja(X);this.paga(X,X.arma);X.nl++;return true},
+ sobe(X,o){if(!this.podeSubir(X))return false;X.ouro-=this.forja(X);this.paga(X,X.arma,o);X.nl++;return true},
  // o computador compra peças com o ouro que sobra, guardando uma reserva
  lojaSo(X,n,rnd=Math.random){let k=0;const falta=()=>X.jo?0:X.arma?X.nl<this.NLMAX?this.PECAS-this.jun(X,X.arma):0:this.PECAS-this.junta(X),res=X.arma?this.w(X).rs:this.w(X).ra;while(falta()>0&&X.ouro-this.VLOJA>=(X.arma?Math.min(res,this.forja(X)):0)&&rnd()<(X.arma?.5:.75)+n*.25){this.loja(X);k++}if(X.jo||X.arma||this.junta(X)>=this.PECAS){const z=this.VIT,ja=z==='trans'?X.bag.trans||this.foraCl(X)<0:z==='primo'?X.primos:z==='pesc'?X.pesc>=this.PESC:X.bag[z];if(!ja&&this.podePrat(X,'esc')&&X.ouro-this.custa('esc')>=res*.25&&rnd()<.3+n*.35)this.pega(X,'esc')}for(const[c,v]of[['p2',this.CURA2],['p1',this.CURA1]])if(X.max-X.vida-X.pocoes.reduce((a,b)=>a+b,0)>=v*2.5&&X.pocoes.length<2&&X.ouro-this.custa(c)>=res*.4&&rnd()<.25+n*.5)this.pega(X,c);return k},
  // o computador só desmonta se já puder montar outro na hora e a defesa que viu pedir o perfurante
  desmontaSo(X,O){return!X.jo&&!!X.arma&&X.arma!=='perfurante'&&X.pecas+this.volta(X)>=this.PECAS&&this.visto(O).def.reduce((a,b)=>a+b,0)>=9&&this.desmonta(X)},
- monta(X,tipo){if(X.arma===tipo)return this.sobe(X);if(this.jun(X,tipo)<this.PECAS)return false;this.desmonta(X);this.paga(X,tipo);X.arma=tipo;X.nl=this.CAJCL[X.cam]===tipo?this.NCL:1;this.encaixa(X);return true},
+ monta(X,tipo,o){if(X.arma===tipo)return this.sobe(X,o);if(this.jun(X,tipo)<this.PECAS)return false;this.desmonta(X);this.paga(X,tipo,o);X.arma=tipo;X.nl=this.CAJCL[X.cam]===tipo?this.NCL:1;this.encaixa(X);return true},
  // o computador escolhe o cajado: perfurante contra quem investiu em defesa
  montaSo(X,O,rnd=Math.random){if(X.arma||this.junta(X)<this.PECAS)return false;const po=this.CAJADOS.filter(k=>this.jun(X,k)>=this.PECAS),cl=this.CAJCL[X.cam];if(po.includes(cl)&&!this.w(X).livre&&rnd()<.6)return this.monta(X,cl);const q=this.w(X).caj,d=this.visto(O).def.reduce((a,b)=>a+b,0);if(q){const z={...q,perfurante:q.perfurante+d*.12,cacador:X.level<4?q.cacador:-9};return this.monta(X,Object.keys(z).filter(k=>po.includes(k)).sort((a,b)=>z[b]-z[a])[0]||po[0])}if(d>=9&&po.includes('perfurante'))return this.monta(X,'perfurante');const l=po.filter(k=>k!=='perfurante'&&(k!=='cacador'||X.level<4)),u=l.length?l:po;return this.monta(X,u[Math.floor(rnd()*u.length)])},
  // compras do computador entre as cartas da mesa: começa pela que mais vale o preço
