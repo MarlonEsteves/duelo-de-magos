@@ -148,7 +148,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  bate(v,c,e,A,B){return this.golpe(v+c-this.corta(c,A,B),e,A,B)+(this.seis(v,A)?Math.round(this.golpe(v,e,A,B)*(this.fc(A)-1)):0)},
  // ninguém venceu: metade do golpe; com CINT a carga entra inteira
  // perdeu no elemento: metade, igual a quando ninguém vence. No desempate (fin) não causa nada, para haver um vencedor
- fraco(v,c,e,A,B){return A.fin?0:this.meio(v,c,e,A,B)},
+ VEL:10,fraco(v,c,e,A,B){if(A.fin)return 0;const t=this.bate(v,c,e,A,B);return Math.max(Math.ceil(t/2),t-this.VEL)},
  meio(v,c,e,A,B){const t=this.bate(v,c,e,A,B),s=this.CINT?this.bate(v,0,e,A,B):t;return Math.ceil(s*this.DOM[A.nv[e]]-1e-9)+t-s},
  // manto: o elemento com mais cristais na defesa (-1 = sem manto). Golpe desse elemento, além de vir mais fraco, vira uma carga de quem veste: guarda o dado, até MAXC. O perfurante passa por ele
  manto(X){const m=Math.max(...X.def);return m>0?X.def.indexOf(m):-1},
@@ -180,7 +180,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // o pior golpe que X pode levar se pular o dado v: o que já se viu do outro, com as cargas dele
  pior(v,X,O){const V=this.visto(O);return Math.max(...[0,1,2,3].filter(e=>!this.calado(O,X,e)).map(e=>this.bate(v,this.carga(V,e),e,V,X)).map(d=>X.primo&&d>this.limP(X)?0:d))},
  // um dado: devolve o dano de cada um e quem teve vantagem
- choque(v,a,b,A,B,ca=0,cb=0,vb=v){const r=this.choque1(v,a,b,A,B,ca,cb,vb);for(const[k,X]of[['eu',A],['ele',B]])if(X.selo!=null&&r[k]&&this.selR(X))r[k]=Math.ceil(r[k]*(1-this.selR(X))-1e-9);
+ choque(v,a,b,A,B,ca=0,cb=0,vb=v){const r=this.choque1(v,a,b,A,B,ca,cb,vb);if(r.g){r.so=r.g==='eu'?r.eu:r.ele;r.men=r.cheio-r.so}for(const[k,X]of[['eu',A],['ele',B]])if(X.selo!=null&&r[k]&&this.selR(X))r[k]=Math.ceil(r[k]*(1-this.selR(X))-1e-9);
   for(const[k,X,g]of[['eu',A,'ele'],['ele',B,'eu']]){const d=r[k];if(X.primo&&d>this.limP(X)){r['p'+k]=d;r[k]=0;if(r.g===g)r.g=null}}
   return r},
  // escudos primordiais à vista do outro: guardados mais o ativado, sem dizer qual
@@ -201,7 +201,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  ativaSo(X,O,n,rnd=Math.random){if(!X.primos||X.primo)return false;const V=this.visto(O),e=V.atk.indexOf(Math.max(...V.atk)),g=O.cargas.length?this.carga(V,e)+4:0;return g>this.PRIMO&&rnd()<.35+n*.3+(O.cargas.length===this.MAXC?.2:0)&&this.ativa(X)},
  // quanto o escudo primordial deve segurar numa rodada, pelo que X já viu de O
  barrado(X,O){const e=O.atk.indexOf(Math.max(...O.atk)),c=this.carga(O,e);let t=0;for(let f=1;f<7;f++){const g=this.golpe(f,e,O,X),h=Math.ceil(g/2);t+=(.3*(g>this.PRIMO?g:0)+.45*(h>this.PRIMO?h:0))/2}return t+(c>this.PRIMO?c*.5:0)},
- choque1(v,a,b,A,B,ca=0,cb=0,vb=v){if(a===4||b===4)return{eu:b===4?0:this.bate(vb,cb,b,B,A),ele:a===4?0:this.bate(v,ca,a,A,B),g:null};if(b===(a+1)%4)return{eu:this.fraco(vb,cb,b,B,A),ele:this.bate(v,ca,a,A,B),g:'eu'};if(a===(b+1)%4)return{eu:this.bate(vb,cb,b,B,A),ele:this.fraco(v,ca,a,A,B),g:'ele'};
+ choque1(v,a,b,A,B,ca=0,cb=0,vb=v){if(a===4||b===4)return{eu:b===4?0:this.bate(vb,cb,b,B,A),ele:a===4?0:this.bate(v,ca,a,A,B),g:null};if(b===(a+1)%4)return{eu:this.fraco(vb,cb,b,B,A),ele:this.bate(v,ca,a,A,B),g:'eu',cheio:this.bate(vb,cb,b,B,A)};if(a===(b+1)%4)return{eu:this.bate(vb,cb,b,B,A),ele:this.fraco(v,ca,a,A,B),g:'ele',cheio:this.bate(v,ca,a,A,B)};
   return{eu:this.meio(vb,cb,b,B,A),ele:this.meio(v,ca,a,A,B),g:null}},
  // tira vida. Devolve true quando a segunda chance do druida segurou a morte
  podeRena(X){return X.cam==='druida'&&!X.usouVida&&X.vida>=X.max*this.RENA},
