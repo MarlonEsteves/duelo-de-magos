@@ -244,7 +244,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  OUROM:25,XPM:6,CRIM:2,BICHOS:[{nome:'Lobo',nivel:1,tipo:'cri',t:[4,3,1]},{nome:'Orc',nivel:2,tipo:'ouro',t:[35,25,10]},{nome:'Dragão',nivel:3,tipo:'xp',t:[7,4,1]}].map(b=>({...b,dano:2,v0:9,v1:4.3})),
  faixa(h){return h<=3?0:h<=6?1:2},
  temMonstro(rod){return rod>2&&rod%2===1},
- MVK:1.5,MVR:.07,MD0:2,MDR1:1,monstro(k,el,rod){const b=this.BICHOS[k],vida=Math.round((b.v0+b.v1*rod)*(this.MVK+this.MVR*rod)*(this.lugar.bruta||1)*(this.lugar.mv||1));return{...b,dano:b.dano+this.MD0+Math.round(this.MDR1*rod)+(this.lugar.md||0),el,el0:el,muda:true,sq:[Math.random(),Math.random(),Math.random()],vida,max:vida,h:0}},
+ MVK:1.5,MVR:.07,MD0:5,MDR1:1,monstro(k,el,rod){const b=this.BICHOS[k],vida=Math.round((b.v0+b.v1*rod)*(this.MVK+this.MVR*rod)*(this.lugar.bruta||1)*(this.lugar.mv||1));return{...b,dano:b.dano+this.MD0+Math.round(this.MDR1*rod)+(this.lugar.md||0),el,el0:el,dono:true,vida,max:vida,h:0}},
  troEl(e,x){return(e+1+Math.floor(x*3))%4},
  podeSer(mo,X,i){return!mo.muda||!i?[mo.el]:[0,1,2,3]},
  // área de caça: três criaturas, uma mais forte que a outra. c = qual delas (0 a 2), k = reino
@@ -298,7 +298,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  preparaD(X,mo){this.classeMo(X);this.usa(X,'primo')||this.usa(X,'refl')},
  apoiaD(X,Y,mo,k){const pior=mo.dano+6,ev=[];for(let z=0;z<3&&X.pocoes.length;z++){if(X.vida<=pior*2&&X.vida<=Y.vida)ev.push(['bebe',this.bebe(X)]);else if(Y.vida<=pior*3&&Y.vida<X.vida)ev.push(['socorre',this.socorre(X,Y,mo,k)]);else if(X.max-X.vida>=this.qual(X)*4&&Y.vida>pior*4)ev.push(['bebe',this.bebe(X)]);else break}return ev},
  magiasD(X,O,v,mo,rod,n){return this.especial(X,O,v,this.cacador(v,X,mo,1),mo,rod,1)},
- entrega(mo){return mo.vida>0&&mo.muda?{ouro:this.OUROM,xp:0,cri:this.CRIM}:null},
+ entrega(mo){return mo.vida>0&&mo.dono?{ouro:this.OUROM,xp:0,cri:this.CRIM}:null},
  premio(mo){const z=this.lugar.feras,g0=this.premioB(mo);if(z)for(const q in g0)g0[q]=Math.round(g0[q]*z);return g0},
  premioB(mo){const g={ouro:this.OUROM,xp:this.XPM,cri:this.CRIM};if(mo.vida>0)return{ouro:Math.floor(g.ouro/2*(1-mo.vida/mo.max)),xp:0,cri:0};g[mo.tipo]+=mo.t[this.faixa(mo.h)];return g},
  // os cristais são do elemento do monstro. onde = 'solto' (quem joga distribui) ou 'atk' (computador)
