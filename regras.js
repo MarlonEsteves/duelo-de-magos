@@ -294,11 +294,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // a luta vai até o monstro cair ou o mago fugir. mo.h = ataques já usados. Fugiu: até metade do ouro básico, conforme o dano
  // ---- dragão: elemento neutro, os dois magos juntos. Celestial aguenta mais, Abissal bate mais. Os dois entram com a vida cheia e cada um volta com o prejuízo: perdeu metade na luta, fica com metade da vida que tinha
  RDRAG:11,DRAG:{celestial:{golpes:10,fr:.125,nome:'Dragão Celestial'},abissal:{golpes:8,fr:.16,nome:'Dragão Abissal'}},DOURO:75,DXP:14,DPR:{celestial:{dano:{escudo:1},fim:{refl:1},menos:{primo:1},apoio:{cura:1}},abissal:{dano:{esca:10},fim:{carga:3},menos:{selo:1},apoio:{ouro:80}}},DRJ:[.05,.15],GRR:[0,1,6,11,16],CDSR:50,CDEX:70,SGV:200,SGA:30,SGC:10,VDR:.35,MDR:1.5,
- DRDA:3,DRDD:3,ben(X){return X.antesD?X.ben||0:0},
+ DRDA:3,DRDD:3,DRDV:[0,.13,.36],ben(X){return X.antesD?X.ben||0:0},
  regaD(P,mo){const g=[0,0];P.forEach((X,k)=>{if(X.cam!=='druida'||X.vida<=0)return;P.forEach((Y,j)=>{if(Y.vida<=0)return;const v=Math.min(Y.max-Y.vida,this.pcl(X,this.DRUC));Y.vida+=v;g[j]+=v;if(j!==k)mo.st.cura[k]+=v})});return g},
  ehDragao(rod){return rod===this.RDRAG},
  sorteia(rnd=Math.random){return rnd()<.5?'celestial':'abissal'},
- dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B)));return{dr:tipo,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
+ dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B))*(1+this.DRDV[A.ben]));return{dr:tipo,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
  // o golpe do dragão pega os dois com a mesma força; cada um reduz com o que preparou
  sofre(X,f){let g=Math.max(1,f-this.defCl(X)-this.ben(X)*this.DRDD),bl=false,volta=0;if(X.meia)g=Math.ceil(g*(1-X.meia)-1e-9);g=this.terra(X,g);if(X.primo&&g>this.limP(X))return{leva:0,bl:true,volta,cou:0};if(X.refl&&g>1){volta=this.volE(g,X);g-=volta}const cou=Math.min(X.cour||0,g);return{leva:g-cou,bl,volta,cou}},
  // fere o dragão e devolve o que saiu; k = quem bateu
