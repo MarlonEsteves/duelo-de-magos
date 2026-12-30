@@ -148,7 +148,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  bate(v,c,e,A,B){return this.golpe(v+c-this.corta(c,A,B),e,A,B)+(this.seis(v,A)?Math.round(this.golpe(v,e,A,B)*(this.fc(A)-1)):0)},
  // ninguém venceu: metade do golpe; com CINT a carga entra inteira
  // perdeu no elemento: metade, igual a quando ninguém vence. No desempate (fin) não causa nada, para haver um vencedor
- VEL:10,fraco(v,c,e,A,B){if(A.fin)return 0;const t=this.bate(v,c,e,A,B);return Math.max(Math.ceil(t/2),t-this.VEL)},
+ VEL:10,VELF:25,fraco(v,c,e,A,B){if(A.fin)return 0;const t=this.bate(v,c,e,A,B);return Math.max(Math.ceil(t/2),t-(A.bon||B.bon?this.VELF:this.VEL))},
  meio(v,c,e,A,B){const t=this.bate(v,c,e,A,B),s=this.CINT?this.bate(v,0,e,A,B):t;return Math.ceil(s*this.DOM[A.nv[e]]-1e-9)+t-s},
  // manto: o elemento com mais cristais na defesa (-1 = sem manto). Golpe desse elemento, além de vir mais fraco, vira uma carga de quem veste: guarda o dado, até MAXC. O perfurante passa por ele
  manto(X){const m=Math.max(...X.def);return m>0?X.def.indexOf(m):-1},
