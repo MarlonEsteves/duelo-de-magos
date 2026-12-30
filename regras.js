@@ -173,12 +173,12 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  VEL:25,fraco(v,c,e,A,B){return A.fin?0:Math.max(0,this.bate(v,c,e,A,B)-(A.cam&&e===this.af(A)?this.VELC:this.VEL))},
  meio(v,c,e,A,B){const t=this.bate(v,c,e,A,B),s=this.CINT?this.bate(v,0,e,A,B):t;return Math.ceil(s*this.DOM[A.nv[this.fe(A,e)]]-1e-9)+t-s},
  // ---- manto: segundo equipamento do mago. O elemento com mais cristais nele diz o poder (-1 = sem manto) e o total de cristais, o nível.
- // Cada golpe que tira vida acende uma marca (mm). Na terceira ele desperta sozinho. Fogo explode no outro, Água cura, Terra enfraquece os próximos golpes (mt), Ar repete o próximo golpe (ma)
- MLV:[4,10,18,30],MMK:3,MPT:3,MPO:[[15,25,35,45],[15,22,30,40],[.6,.8,1.1,1.4],[.15,.2,.25,.3]],
+ // Cada golpe que tira vida acende uma marca (mm). Na segunda ele desperta sozinho. Fogo explode no outro, Água cura, Terra enfraquece os próximos golpes (mt), Ar repete o próximo golpe (ma)
+ MLV:[4,10,18,30],MMK:2,MPT:2,MPO:[[15,25,35,45],[15,22,30,40],[.6,.8,1.1,1.4],[.15,.2,.25,.3]],
  nivM(X){const s=X.def.reduce((a,b)=>a+b,0);return this.MLV.filter(n=>s>=n).length},forM(X){const n=this.nivM(X),m=this.manto(X);return n&&m>=0?this.MPO[m][n-1]:0},
  terra(X,d){return X.mt>0&&d>0?Math.ceil(d*(1-X.mtf)-1e-9):d},
  // um golpe entrou: gasta a Terra e acende a marca. Devolve o que despertou; o dano do Fogo é aplicado por quem chama
- marca(X){if(X.mt>0)X.mt--;const v=this.forM(X),e=this.manto(X);if(!v||X.fin||X.vida<=0)return null;X.mm=(X.mm||0)+1;if(X.mm<this.MMK)return null;X.mm=0;let g=v;if(e===0){g=Math.min(v,X.max-X.vida);X.vida+=g}if(e===3){X.mt=this.MPT;X.mtf=v}if(e===2)X.ma=v;return{e,v:g}},
+ marca(X){if(X.mt>0)X.mt--;const v=this.forM(X),e=this.manto(X);if(!v||X.fin||X.vida<=0)return null;X.mm=(X.mm||0)+1;if(X.mm<this.MMK)return null;X.mm=0;X.mw=1;let g=v;if(e===0){g=Math.min(v,X.max-X.vida);X.vida+=g}if(e===3){X.mt=this.MPT;X.mtf=v}if(e===2)X.ma=v;return{e,v:g}},
  // Ar: o golpe que acertou bate de novo
  repete(X,d){if(!X.ma||d<=0)return 0;const v=Math.max(1,Math.round(d*X.ma));X.ma=0;return v},
  // Perfurante: parte do golpe atravessa Couraça, Primordial e Revide
