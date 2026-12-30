@@ -33,7 +33,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  quer(X,O,c,rod,n,prox=0,rnd=Math.random){if(X.ouro<c.v)return null;const V=this.visto(O),m=this.valor(X,V,c,rod),x=m.v+(1-n)*(rnd()*7-4.5);if(c.ops&&rnd()>n+.25){m.op=Math.floor(rnd()*c.ops.length);m.onde=rnd()<.5?'atk':'def'}return x>=c.v/4*(X.ouro>=40?this.w(X).lr:prox>c.v&&X.ouro-c.v+X.renda<prox?this.w(X).lim+.3:this.w(X).lim)?m:null},
  // nível de um elemento: sobe com 1, 3, 4 e 5 cartas dele (NVC). 2: +2 de dano. 3: efeito do elemento. 4: dano cheio mesmo sem vencer
  fe(X,e){return X.cam==='alquimista'&&e<4?X.atk.indexOf(Math.max(...X.atk)):e},iguala(X){if(X.cam!=='alquimista')return X;const k=this.fe(X,0);return{...X,atk:X.atk.map(()=>X.atk[k]),nv:X.nv.map(()=>X.nv[k])}},
- forca(X,e){e=this.fe(X,e);return X.atk[e]+this.BON[X.nv[e]]+this.bcaj(X)},
+ forca(X,e){e=this.fe(X,e);return X.atk[e]+this.BON[X.nv[e]]+this.bcaj(X)+(X.eqa||0)},
  // cada level acima do 1 soma LVD em todo dado que o mago lança
  dado(X){return(X.level-1)*this.LVD},
  // força do cajado no nível dele (1 a 3). Mercenário e perfurante também somam dano contra o outro mago
@@ -89,7 +89,8 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // conta antiga: cada nível vira o grau de mesma força, e armadura (montada, pedaços e níveis) vira cópia de Couraça
  passa(o){if(o.rg===2)return o;const s=(l,n)=>l.slice(0,n).reduce((a,b)=>a+b,0),z=v=>Math.max(0,Math.floor(+v||0)),b=o.bag||{},e=o.pede||{},m=o.mel||{},c=(k,l)=>l[Math.min(5,z(m[k])||1)-1],n=s([4,6,9,12,16],z(o.arm))+z(o.parm)+z(b.escudo)+z(e.escudo)+s([2,3,4,5],(z(m.escudo)||1)-1),[g,q]=this.sobeG(0,n);
   return{...o,rg:2,caj:Object.fromEntries(Object.entries(o.caj||{}).map(([k,v])=>[k,this.grauV(z(v))])),bag:{...b,escudo:q,refl:z(b.refl)+z(e.refl)},primos:z(o.primos)+z(e.primo),pede:{},mel:{escudo:g,refl:c('refl',[1,6,11,14,16]),primo:c('primo',[1,3,6,11,15]),pesc:1}}},
- jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rg:2,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})}}},
+ jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rg:2,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})},...this.limpaQ(o)}},
+ limpaQ(o){const eq={},eqp={},us={};for(const k in this.EQP){const g=Math.min(16,Math.floor(+o.eq?.[k])||0),n=Math.floor(+o.eqp?.[k])||0;if(g>0)eq[k]=g;if(n>0)eqp[k]=n}for(const s of this.EQS){const k=o.us?.[s];if(eq[k]&&this.EQP[k].s===s)us[s]=k}return{eq,eqp,us}},
  // defesa: até 4 criaturas, que enfrentam o invasor uma atrás da outra. Cada reino da história solta um cristal: vida (v), defesa (d), ataque (a) e os dois da evolução (g, b)
  REGC:['v','d','a','g','b'],CRF:1,CRD:2,CAPF:[5,10,15],EVOQ:3,FORB:.05,CUSG:[0,100,250,500],nvG(g){return g.v+g.a+g.d},formaG(g){return g.f},
  limpaG(o){const f=[0,1,2].includes(o?.f)?o.f:0,T=this.CAPF[f],z=(k,m)=>Math.max(0,Math.min(m,Math.floor(+o?.[k])||0)),v=z('v',T),a=z('a',T-v);return{c:o?.c==='fera'?'fera':'drag',el:[0,1,2,3].includes(o?.el)?o.el:1,f,v,a,d:z('d',T-v-a)}},
@@ -112,7 +113,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  retira(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0)return false;const[x]=j.loja.splice(n,1);this.poeQ(j,x.k,x.q);return true},
  vendeu(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0||j.ja.includes(i))return null;const[x]=j.loja.splice(n,1);j.moedas+=x.p;j.ja.push(i);return x},
  // o mago entra na fase com o que já conquistou
- veste(j){const X=this.mago();X.jo=j;X.vida=X.max=this.vidaJ(j.nj);X.level=this.grau(j.nj);X.xp=X.xp0=j.xp;X.arma=j.arma;X.cam=j.cam||null;X.pel=0;X.r0=0;if(X.cam==='xama')X.vida=X.max=Math.round(X.max*this.XAV);X.nl=j.arma?Math.max(j.caj[j.arma],X.cam&&this.CAJCL[X.cam]===j.arma?this.grauV(this.NCL):0):0;X.ped=j.ped;X.pede=j.pede;X.bag={refl:0,escudo:0,trans:0,...j.bag,olho:0};X.primos=j.primos;X.pesc=j.pesc;X.pocoes=[...j.pocoes];X.elx={fo:0,ca:0,es:0,mu:0,...j.elx};X.sang=j.sang||0;X.esca=j.esca||0;for(const k of['rr','rp','rs'])X[k]=[...(j[k]||[])];X.cour=j.mel.escudo?this.COUR[j.mel.escudo-1]:0;return X},
+ veste(j){const X=this.mago();X.jo=j;X.vida=X.max=this.vidaJ(j.nj);X.level=this.grau(j.nj);X.xp=X.xp0=j.xp;X.arma=j.arma;X.cam=j.cam||null;X.pel=0;X.r0=0;if(X.cam==='xama')X.vida=X.max=Math.round(X.max*this.XAV);X.nl=j.arma?Math.max(j.caj[j.arma],X.cam&&this.CAJCL[X.cam]===j.arma?this.grauV(this.NCL):0):0;X.ped=j.ped;X.pede=j.pede;X.bag={refl:0,escudo:0,trans:0,...j.bag,olho:0};X.primos=j.primos;X.pesc=j.pesc;X.pocoes=[...j.pocoes];X.elx={fo:0,ca:0,es:0,mu:0,...j.elx};X.sang=j.sang||0;X.esca=j.esca||0;for(const k of['rr','rp','rs'])X[k]=[...(j[k]||[])];X.cour=j.mel.escudo?this.COUR[j.mel.escudo-1]:0;const q=this.somaQ(j);X.vida=X.max+=q.v;X.eqa=q.a;X.eqd=q.d.some(x=>x)?q.d:null;return X},
  // o que ficou com ele volta para a jornada
  despe(X){const j=X.jo;j.bag={escudo:X.bag.escudo,refl:X.bag.refl,trans:X.bag.trans};j.primos=X.primos;j.pesc=X.pesc;j.pocoes=[...X.pocoes];j.elx={...X.elx};j.sang=X.sang;j.esca=X.esca;for(const k of['rr','rp','rs'])j[k]=[...X[k]];return j},
  // o ouro que sobra da fase vira moeda: inteiro na vitória, metade na derrota
@@ -126,6 +127,19 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  custoG(g){return g>=this.GMAX?null:g<1?1:g%5===0?0:[1,5,25][this.classeR(g)]},
  // com n cópias soltas, até onde o item sobe: [grau, cópias que sobram]
  sobeG(g,n){for(let c;(c=this.custoG(g))!=null&&c<=n;){n-=c;g++}return[g,n]},
+ // equipamentos: seis lugares. Cada reino da história solta um tipo, e cada criatura solta uma cópia. s = lugar, e = elemento que ele segura, v = vida, a = ataque
+ EQS:['chapeu','colar','roupa','bota','livro','anel'],
+ EQP:{chapeu0:{s:'chapeu',e:0,k:0},chapeu3:{s:'chapeu',e:3,k:0},colar2:{s:'colar',e:2,k:1},colar1:{s:'colar',e:1,k:1},bota:{s:'bota',v:'EQB',k:2},roupa:{s:'roupa',v:'EQR',k:3},anel:{s:'anel',a:'EQN',k:4,el:3},livro:{s:'livro',a:'EQL',k:4}},
+ EQD:[.04,.05,.06,.07,.08,.1,.11,.12,.13,.14,.16,.17,.18,.19,.2,.25],EQB:[8,10,12,14,16,20,23,26,29,32,37,41,45,49,53,60],EQR:[12,15,18,21,24,30,34,38,42,46,53,58,63,68,73,85],EQN:[1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,5],EQL:[1,1,1,2,2,3,3,3,4,4,5,5,5,6,6,8],
+ // o que a criatura de elemento el solta no reino k
+ eqDe(k,el){const l=Object.keys(this.EQP).filter(x=>this.EQP[x].k===k);return l.find(x=>this.EQP[x].e===el||this.EQP[x].el===el)||l.find(x=>this.EQP[x].e==null&&this.EQP[x].el==null)||l[0]},
+ custoQ(j,k){return this.custoG(j.eq[k]||0)},podeQ(j,k){const c=this.custoQ(j,k);return c!=null&&(j.eqp[k]||0)>=c},
+ // a primeira cópia já fica pronta, e vai para o corpo se o lugar estiver vazio
+ ganhaQ(j,k,n=1){j.eqp[k]=(j.eqp[k]||0)+n;let novo=false;if(!j.eq[k]){j.eqp[k]--;j.eq[k]=1;novo=true}const s=this.EQP[k].s;if(novo&&!j.us[s])j.us[s]=k;return novo},
+ melhoraQ(j,k){if(!this.podeQ(j,k))return false;j.eqp[k]-=this.custoQ(j,k);j.eq[k]=(j.eq[k]||0)+1;return true},
+ usaQ(j,k){if(!j.eq[k])return false;j.us[this.EQP[k].s]=k;return true},
+ somaQ(j){const z={v:0,a:0,d:[0,0,0,0]};for(const s of this.EQS){const k=j.us?.[s],p=this.EQP[k],g=(j.eq?.[k]||0)-1;if(!p||g<0)continue;if(p.v)z.v+=this[p.v][g];else if(p.a)z.a+=this[p.a][g];else z.d[p.e]+=this.EQD[g]}return z},
+ seguraQ(X,e,d){return X.eqd&&e>=0&&e<4&&X.eqd[e]&&d>0?Math.max(1,Math.ceil(d*(1-X.eqd[e])-1e-9)):d},
  // valor de cada grau
  COUR:[40,45,50,55,60,70,75,80,85,90,105,115,125,135,145,170],REVG:[.5,.51,.52,.53,.54,.56,.57,.58,.59,.6,.63,.65,.67,.68,.7,.8],SELG:[0,.02,.04,.06,.08,.1,.12,.14,.16,.18,.2,.22,.24,.26,.28,.35],BCG:[1,1,1,1,2,2,3,3,4,4,5,5,6,7,7,8],
  FCG:{vampiro:[.3,.32,.35,.37,.4,.43,.47,.5,.57,.63,.7,.76,.82,.88,.95,1.05],mercenario:[1,1,1,1,1,1,2,2,2,2,3,3,3,4,4,5],perfurante:[0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,3],veneno:[5,6,6,7,7,8,9,10,11,12,13,14,15,16,17,19],cacador:[1.95,2.0,2.1,2.15,2.25,2.4,2.55,2.7,2.85,3.0,3.15,3.3,3.5,3.65,3.8,4.1],critico:[1.45,1.49,1.52,1.56,1.6,1.77,1.93,2.1,2.23,2.37,2.5,2.67,2.85,3.02,3.2,3.5],furia:[12,12,11,11,10,9,9,8,7,7,6,6,6,5,5,4],oculto:[3,3,3,4,4,5,5,6,7,7,8,9,10,10,11,13]},
@@ -155,10 +169,10 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // força de cada fase, de 0 a 19 (contando só depois da escola). nv = nível que se espera de quem chega ali
  NVF:[1,2,3,4,5,6,7,8,9,10,11,11,12,13,14,14,15,16,17,17],
  fraF(p,c){const v=this.vidaJ(this.NVF[p]);return{vida:Math.round([40,98,175][c]*(1+.062*p)*(p%8===4||p===12?.88:1)),dano:Math.round([10,19,28][c]*v/100*(.8+.024*p)*(p===16||p===12?.85:1))}},
- feraJ(p,c,el){const f=this.fraF(p,c);return{...this.BICHOS[c],el,vida:f.vida,max:f.vida,dano:f.dano,h:0}},
+ EQF:.007,feraJ(p,c,el){const f=this.fraF(p,c),z=1+this.EQF*p,v=Math.round(f.vida*z);return{...this.BICHOS[c],el,vida:v,max:v,dano:Math.round(f.dano*z),h:0}},
  // o rival daquela fase: nível, vida, cajado e armadura crescem a cada fase
  RIVJ:{1:{f:1},3:{f:1.2},5:{f:1.05},7:{f:1.3,nl:1},9:{f:1.1,nl:1},11:{f:1.1,nl:2,nv:3},13:{f:1.25,nl:2},15:{f:1.25,nl:3,nv:4},17:{f:1.35,nl:3},19:{f:1.02,nl:3,nv:1}},
- rivalJ(p,rnd=Math.random){const d=this.RIVJ[p],n=this.NVF[p]+(p%4===3?1:0)+(d.nv||0),k=this.CAJADOS.filter(q=>q!=='cacador'&&q!=='furia')[Math.floor(rnd()*6)],j=this.jornada({rg:2,nj:n,mel:{escudo:this.courF(p)}});j.xp=this.xpJ(n);if(d.nl){j.caj[k]=this.grauV(d.nl);j.arma=k}j.cam=this.CAMR[p]||null;const X=this.veste(j);X.vida=X.max=Math.round(X.max*d.f);return X},
+ rivalJ(p,rnd=Math.random){const d=this.RIVJ[p],n=this.NVF[p]+(p%4===3?1:0)+(d.nv||0),k=this.CAJADOS.filter(q=>q!=='cacador'&&q!=='furia')[Math.floor(rnd()*6)],j=this.jornada({rg:2,nj:n,mel:{escudo:this.courF(p)}});j.xp=this.xpJ(n);if(d.nl){j.caj[k]=this.grauV(d.nl);j.arma=k}j.cam=this.CAMR[p]||null;const X=this.veste(j);X.vida=X.max=Math.round(X.max*d.f*(1+this.EQF*p));return X},
  FOLJ:{1:1.4,3:1.4,5:1.3,7:1.3,9:1.4,11:2.2,13:1.5,15:2.3,17:1.8,19:2.4},
  folego(p,A,B){const f=this.FOLJ[p]||1;for(const X of[A,B])X.vida=X.max=Math.round(X.max*f);if(this.lugar.couraca)B.cour=(B.cour||0)+B.max},
  // o que a fase muda nos monstros: mais vida e mais ataque; cai = cajado de que caem mais pedaços ali
@@ -225,9 +239,9 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // o que mudou no golpe em cada passo: r.log.eu é o golpe contra A, r.log.ele o golpe contra B
  lg(r,n,f){const z={eu:r.eu,ele:r.ele};f();for(const k of['eu','ele'])if(r[k]!==z[k])r.log[k].push([typeof n==='function'?n(k,r[k]-z[k]):n,r[k]-z[k]])},
  // as parcelas de um golpe antes do elemento; a soma delas é o bate()
- partes(v,c,e,A,B){if(e>3)return[];const t=this.bate(v,c,e,A,B),l=[['dado',v],['el',this.forca(A,e)],['lv',this.dado(A)],['caj',this.extraC(A)],['cam',this.forcaCl(A)],['sg',this.sgF(A)],['carga',c],['casca',A.arma==='perfurante'?0:-(B.casca||0)],['def',-this.defCl(B)],['crit',this.seis(v,A)?Math.round(this.golpe(v,e,A,B)*(this.fc(A)-1)):0]].filter(x=>x[1]),s=t-l.reduce((a,x)=>a+x[1],0);if(s)l.push(['min',s]);return l},
+ partes(v,c,e,A,B){if(e>3)return[];const t=this.bate(v,c,e,A,B),l=[['dado',v],['el',this.forca(A,e)-(A.eqa||0)],['eq',A.eqa||0],['lv',this.dado(A)],['caj',this.extraC(A)],['cam',this.forcaCl(A)],['sg',this.sgF(A)],['carga',c],['casca',A.arma==='perfurante'?0:-(B.casca||0)],['def',-this.defCl(B)],['crit',this.seis(v,A)?Math.round(this.golpe(v,e,A,B)*(this.fc(A)-1)):0]].filter(x=>x[1]),s=t-l.reduce((a,x)=>a+x[1],0);if(s)l.push(['min',s]);return l},
  choque(v,a,b,A,B,ca=0,cb=0,vb=v){const r=this.choque1(v,a,b,A,B,ca,cb,vb);r.log={eu:[],ele:[]};r.par={eu:this.partes(vb,cb,b,B,A),ele:this.partes(v,ca,a,A,B)};r.ini={eu:r.eu,ele:r.ele};
-  this.lg(r,(k,d)=>d>0?'lobo':r['desv_'+k]?'desv':r['ape_'+k]?'ape':'urso',()=>this.dom(r,A,B));this.lg(r,'caca',()=>{r.eu=this.noAnimal(r.eu,B,A);r.ele=this.noAnimal(r.ele,A,B)});this.lg(r,'es',()=>{r.eu=this.aparaE(A,b,r.eu);r.ele=this.aparaE(B,a,r.ele)});
+  this.lg(r,(k,d)=>d>0?'lobo':r['desv_'+k]?'desv':r['ape_'+k]?'ape':'urso',()=>this.dom(r,A,B));this.lg(r,'caca',()=>{r.eu=this.noAnimal(r.eu,B,A);r.ele=this.noAnimal(r.ele,A,B)});this.lg(r,'es',()=>{r.eu=this.aparaE(A,b,r.eu);r.ele=this.aparaE(B,a,r.ele)});this.lg(r,'eqd',()=>{r.eu=this.seguraQ(A,b,r.eu);r.ele=this.seguraQ(B,a,r.ele)});
   this.lg(r,'meia',()=>{for(const[k,X]of[['eu',A],['ele',B]])if(X.meia&&r[k])r[k]=Math.ceil(r[k]*(1-X.meia)-1e-9)});this.lg(r,'terra',()=>{for(const[k,X]of[['eu',A],['ele',B]])r[k]=this.terra(X,r[k])});if(r.g){r.so=r.g==='eu'?r.eu:r.ele;r.men=Math.max(0,r.cheio-r.so)}
   this.lg(r,'selo',()=>{for(const[k,X]of[['eu',A],['ele',B]])if(X.selo!=null&&r[k]&&this.selR(X))r[k]=Math.ceil(r[k]*(1-this.selR(X))-1e-9)});
   this.lg(r,'primo',()=>{for(const[k,X,g]of[['eu',A,'ele'],['ele',B,'eu']]){const d=r[k];if(X.primo&&d>this.limP(X)){const f=Math.round(d*this.fura(X===A?B:A));r['p'+k]=d-f;r[k]=f;if(f)r['fu_'+k]=f;if(r.g===g)r.g=null}}});
@@ -295,7 +309,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  fimLeva(X){X.primo=X.refl=false;X.pos=null;X.meia=0;return this.rega(X)},forcaCl(X){switch(X.cam){case'feiticeiro':return this.pcl(X,this.FEIA);case'arcanista':return X.pos===2?this.pcl(X,this.ARC3):0;case'cronomante':return Math.min(this.CROM,this.CRO0+this.CROK*(X.r0||0));case'alquimista':return this.XFO*(X.nfo||0)+(X.bst?this.XMA:0)}return 0},
  caca(v,e,m,X,f,c=0){const r=this.caca1(v,e,m,X,f);if(e<4)r.dano=Math.ceil((r.dano*(X.arma==='critico'&&v===this.topo(X)?this.fc(X):1)+c)*(X.arma==='cacador'?this.fc(X):1))+this.sgF(X)+this.forcaCl(X)+this.ben(X)*this.DRDA+(X.cam==='necromante'&&X.pos===2?this.pcl(X,this.NEC):0);if(e<4)X.buf=0;return r},
  // a carga (c) entra inteira, sem dobrar com a vantagem
- caca1(v,e,m,X,f){const g=this.aparaE(X,m,Math.max(1,f-this.prot(X,m)+this.fraqueza(X,m)-this.defCl(X)));if(e===4)return{dano:0,leva:g};const d=v+this.dado(X)+this.forca(X,e)+this.furia(X);return m===(e+1)%4?{dano:d*2,leva:Math.ceil(g/2)}:e===(m+1)%4?{dano:this.bicho(X,1)?d+this.ACUADO:Math.floor(d/2),leva:this.bicho(X,3)?g:g*2}:{dano:d,leva:g}},
+ caca1(v,e,m,X,f){const g=this.seguraQ(X,m,this.aparaE(X,m,Math.max(1,f-this.prot(X,m)+this.fraqueza(X,m)-this.defCl(X))));if(e===4)return{dano:0,leva:g};const d=v+this.dado(X)+this.forca(X,e)+this.furia(X);return m===(e+1)%4?{dano:d*2,leva:Math.ceil(g/2)}:e===(m+1)%4?{dano:this.bicho(X,1)?d+this.ACUADO:Math.floor(d/2),leva:this.bicho(X,3)?g:g*2}:{dano:d,leva:g}},
  vale(v,e,X,mo,i=0){const l=this.podeSer(mo,X,i);if(l.length>1)return l.reduce((a,m)=>a+this.vale(v,e,X,{...mo,muda:0,el:m}),0)/4;const z=X.buf,r=this.caca(v,e,l[0],X,mo.dano+3.5);X.buf=z;return r.dano-(X.vida<15?1.2:.5)*r.leva},
  cacador(vals,X,mo,n,rnd=Math.random){const p0=X.pos,l=vals.map((v,i)=>{X.pos=i;const w=[0,1,2,3].map(e=>this.vale(v,e,X,mo,i)+(1-n)*rnd()*9);return w.indexOf(Math.max(...w))});X.pos=p0;return this.preso(X,l)},
  // a luta vai até o monstro cair ou o mago fugir. mo.h = ataques já usados. Fugiu: até metade do ouro básico, conforme o dano
