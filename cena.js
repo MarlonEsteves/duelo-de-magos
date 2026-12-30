@@ -132,6 +132,7 @@ return{get ok(){return ok},get gl(){return gl},junta(e){extra=e},roda,get tela0(
  golpe(q,x,y,c,d){if(!ok)return;const p=this.tela(x,y);lz[3]=[p[0],p[1],34,1.4+d*.09,...hex(c)];clar=Math.min(1,.3+d*.05);circ=.6;if(Al[q]){Al[q][0]=(q==='eu'?-1:1)*Math.min(34,9+d*2);Al[q][1]=.42;Al[q][3]=(q==='eu'?-1:-1)*Math.min(16,4+d)}treme=[Math.min(3,d*.25),Math.min(2,d*.15)];roda()},
  // o que o monstro faz com o corpo: boca 0 a 1; asa 1 = erguida, -1 = batida
  monstro(boca,asa){if(boca!=null)Rg.boca=boca;if(asa!=null)Rg.asa=asa;roda()},
+ tem:n=>!!tex[n],
  gesto(q,a,dx,dy){Gs[q]=[a,dx,dy];roda()},
  ponta(q){const p=orbe(q);if(!p||!cv)return null;const v=vista(cv.clientWidth,cv.clientHeight);return[(p[0]-v[0])/v[2]*cv.clientWidth,(p[1]-v[1])/v[3]*cv.clientHeight]},
  conjura(q){if(Al[q]){Al[q][3]=9;circ=.5}roda()}}})();
