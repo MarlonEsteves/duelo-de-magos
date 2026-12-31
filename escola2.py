@@ -6,7 +6,7 @@ def r(a,b,n=1):
     global t;assert t.count(a)==n,(t.count(a),a);t=t.replace(a,b)
 def entre(a,b,novo):
     global t;i=t.index(a);j=t.index(b,i);assert t.count(a)==1,a;t=t[:i]+novo+t[j:]
-r('VERP=49','VERP=51')
+r('VERP=49','VERP=52')
 # lista das fases
 r("nome:'Magias e dados',d:'Qual elemento vence qual, e como lançar.'","nome:'Magias e dados',d:'Qual elemento vence qual, e como lançar.'")
 r("nome:'Mercado e manto',d:'Comprar, montar o ataque e a defesa.'","nome:'Mercado',d:'Comprar e ficar mais forte.'")
@@ -91,6 +91,27 @@ r("async function cai(q){",open('/tmp/claude-0/s/806285010649/scratchpad/queda.j
 r("async function abreArena(","async function abreArena(...z){if(usaGL())for(const q of['eu','ele'])Cena.desloca(q,0,0,1);return abreArena2(...z)}\nasync function abreArena2(")
 r("calmo?0:med?1100:850)","calmo?0:f.t==='licao'?850:g?2500:1300)");r("focus()},calmo?0:950)}\nasync function lutar","focus()},calmo?0:g?2500:1300)}\nasync function lutar")
 r("b.textContent=`Esperando ${n}`;const S=SALA;await troca('outra');if(SALA===S)comecaP()}},calmo?0:950)","b.textContent=`Esperando ${n}`;const S=SALA;await troca('outra');if(SALA===S)comecaP()}},calmo?0:g?2500:1300)")
+# aula do mercado: o cristal comprado é usado em dois golpes, e no terceiro o professor explica por que o número maior do botão não é o maior golpe
+r("""await luta([5,4,3],[2,3,1],{v:true});await magia(0,1,'Ele lança <b class="e2">Ar</b>. O seu Fogo vence, e agora está mais forte.','Quem vence Ar é o Fogo.');await magia(1,2,'Agora <b class="e3">Terra</b>. Qual vence?','Quem vence Terra é o Ar.');await magia(2,0,'E <b class="e1">Fogo</b>. Qual vence?','Quem vence Fogo é a Água.');""",
+"""await luta([5,4,3],[2,2,3],{v:true});await magia(0,1,'Ele lança <b class="e2">Ar</b>. O seu Fogo vence, e agora está mais forte.','Quem vence Ar é o Fogo.');await magia(1,1,'<b class="e2">Ar</b> de novo. Use outra vez o seu cristal.','Quem vence Ar é o Fogo.');
+  await fala(`Agora é <b class="e3">Terra</b>. O número do Fogo é maior, mas ele não vence Terra. Vencer no elemento soma <b>${M.VEL}</b> no golpe.`);await magia(2,2,'Então qual magia tira mais vida dele?','Quem vence Terra é o Ar.');""")
+# roda com o 25 de vantagem, e a aula 1 começa com um dado só
+r("""<b class="e${e}">${M.NOME[e]}</b><small>vence</small><b class="e${b}">${M.NOME[b]}</b>`;""","""<span><b class="e${e}">${M.NOME[e]}</b> <small>vence</small> <b class="e${b}">${M.NOME[b]}</b></span><em>+${M.VEL}</em><small>de dano</small>`;""")
+r(".meio small{font:600 15px/1.1 Barlow,sans-serif;color:#cfe0db}",".meio small{font:600 15px/1.1 Barlow,sans-serif;color:#cfe0db}.ciclo2 .meio{inset:39% 24% 29%;font-size:clamp(17px,5vw,22px);line-height:1;row-gap:3px}.ciclo2 .meio span{white-space:nowrap;display:flex;gap:.22em;align-items:baseline}.ciclo2 .meio b{line-height:1.02;display:inline-block}.ciclo2 .meio small{font-size:12.5px;line-height:1}.meio em{font:700 2.3em/1.05 Teko,sans-serif;color:#ffd663;animation:palavra .3s}")
+r("await fala('Decorou? A seta sempre aponta para quem perde. E o jogo lembra você, embaixo do nome de cada magia.',","await fala(`Quem vence no elemento bate com <b>${M.VEL} a mais</b>. Quem perde, com <b>${M.VEL} a menos</b>.`,")
+r("""  await luta([5,3,4],[1,2,3],{v:true});await fala('São três dados. O número é a força do seu golpe.');await roda();
+  await magia(0,0,'A magia dele está em cima do dado: <b class="e1">Fogo</b>. Lance a que vence Fogo.','Quem vence Fogo é a Água.');
+  await magia(1,1,'Agora <b class="e2">Ar</b>. Qual vence Ar?','Quem vence Ar é o Fogo.');""",
+"""  await luta([5],[1],{v:true});await fala('Este é o seu dado. O número é a força do golpe.');await fala('Em cima está a magia que ele vai lançar: <b class="e1">Fogo</b>. Você responde com uma das quatro.');
+  await faz('Primeiro, responda igual. Toque em <b class="e1">Fogo</b>.','.mag[data-e="1"]',()=>E.meu[0]!==null);await lanca('Agora lance.');
+  await fala('Fogo contra Fogo ninguém vence, e o golpe sai fraco. Veja como é que se vence.');await luta([5],[1],{v:true});await roda();
+  await magia(0,0,'O mesmo dado, a mesma magia dele. Lance a que vence <b class="e1">Fogo</b>.','Quem vence Fogo é a Água.');await lanca('Agora lance.');
+  await fala(`Mesmo dado, outro resultado: são os ${M.VEL} de vantagem.`,{pose:'festa'});
+  A.xp=B.xp=0;await luta([5,3,4],[1,2,3],{v:true});await fala('No duelo são três dados por rodada, com uma magia para cada um.');
+  await magia(0,0,'Ele lança <b class="e1">Fogo</b>. Qual vence?','Quem vence Fogo é a Água.');
+  await magia(1,1,'Agora <b class="e2">Ar</b>. Qual vence Ar?','Quem vence Ar é o Fogo.');""")
+r("await fala('Três vitórias. Quem vence no elemento bate bem mais forte.',{pose:'festa'});","await fala('Três vitórias. Agora vamos terminar o duelo.',{pose:'festa'});")
+r("""'Ele lança <b class="e1">Fogo</b>. Lance Fogo também e veja o manto trabalhar.','Desta vez é Fogo contra Fogo.',{luz""","""'Ele lança <b class="e1">Fogo</b>. O manto só desperta se você levar um golpe. Só desta vez, responda com Fogo.','Desta vez é Fogo contra Fogo.',{leva:1,luz""")
 # prova
 r("/* prova: dez perguntas tiradas das quatro aulas. Nota 7 aprova; menos que isso volta para a primeira aula */","/* prova: duas perguntas de cada aula. Três certas aprovam; com menos, a pessoa revê a aula e refaz só o que errou */")
 r("{l:0,p:'O que acontece com quem vence no elemento?',o:['Soma 25 no golpe','Ganha uma carga','Ganha ouro'],x:'Quem vence soma 25 no golpe. Quem perde bate 25 a menos.'}","{l:0,p:'O que acontece com quem vence no elemento?',o:['Bate mais forte','Ganha ouro','Joga de novo'],x:'Quem vence no elemento bate bem mais forte.'}")
@@ -117,4 +138,5 @@ r("""<button class="go" data-a="mapa">${ok?'Ver o mapa':novo?'Voltar para a aula
 # nas duas aulas básicas a tela mostra só o que a aula ensina
 r("await AULA[l]();fimH(true)}","app.querySelector('.jogo').classList.toggle('basica',l<2);await AULA[l]();fimH(true)}")
 r("</style>",".vito{position:absolute;z-index:9;translate:-50% -50%;pointer-events:none;display:grid;place-items:center;animation:vitoS .35s 1.95s both}.vito>*{grid-area:1/1}.vito b{font:700 clamp(76px,25vw,112px)/1 Teko,sans-serif;padding-top:.12em;letter-spacing:.01em;color:#ffe9a8;background:linear-gradient(#fffbe6 18%,#ffd663 52%,#c9851f 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #4a2205) drop-shadow(0 0 2px #2b1200) drop-shadow(0 6px 16px #000b);animation:vitoB .5s cubic-bezier(.2,1.6,.4,1) both}.vito i{width:var(--w);height:clamp(70px,20vw,100px);background:radial-gradient(closest-side,#1a0c02d9,#1a0c0299 55%,#0000);animation:vitoI .4s ease-out both}@keyframes vitoB{from{opacity:0;transform:scale(2.3)}60%{opacity:1}}@keyframes vitoI{from{opacity:0;transform:scaleX(.2)}}@keyframes vitoS{to{opacity:0}}@media(prefers-reduced-motion:reduce){.vito,.vito *{animation:none}}.jogo.basica .extra{display:none}.jogo.basica .merc .ct:has(.cb[data-p^=l]){display:none}.jogo.basica #msg{font-size:0}.jogo.basica #msg>b{font-size:22px}.nota b{line-height:1;padding-top:4px}.fim .go2{width:max-content;max-width:100%;padding-inline:22px}\n</style>")
+r("x:'Quem vence no elemento bate bem mais forte.'","x:`Quem vence no elemento bate com ${M.VEL} a mais.`")
 open(F,'w').write(t)
