@@ -94,7 +94,9 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // conta antiga: cada nível vira o grau de mesma força, e armadura (montada, pedaços e níveis) vira cópia de Couraça
  passa(o){if(o.rg===2)return o;const s=(l,n)=>l.slice(0,n).reduce((a,b)=>a+b,0),z=v=>Math.max(0,Math.floor(+v||0)),b=o.bag||{},e=o.pede||{},m=o.mel||{},c=(k,l)=>l[Math.min(5,z(m[k])||1)-1],n=s([4,6,9,12,16],z(o.arm))+z(o.parm)+z(b.escudo)+z(e.escudo)+s([2,3,4,5],(z(m.escudo)||1)-1),[g,q]=this.sobeG(0,n);
   return{...o,rg:2,caj:Object.fromEntries(Object.entries(o.caj||{}).map(([k,v])=>[k,this.grauV(z(v))])),bag:{...b,escudo:q,refl:z(b.refl)+z(e.refl)},primos:z(o.primos)+z(e.primo),pede:{},mel:{escudo:g,refl:c('refl',[1,6,11,14,16]),primo:c('primo',[1,3,6,11,15]),pesc:1}}},
- jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rac:Math.max(0,Math.floor(i('rac'))),lv:this.limpaB(o.lv),lc:this.limpaN(o.lc,this.CAMINHOS),lcm:o.lcm?1:0,ce:[0,1,2,3].map(e=>Math.max(0,Math.floor(+o.ce?.[e])||0)),mi:this.limpaM(o.mi),rg:2,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),dom:Array.isArray(o.dom)?o.dom.slice(0,this.DOMX).map(g=>({...this.limpaG(g),c:'fera'})):[],loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})},...this.limpaQ(o)}},
+ jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rac:Math.max(0,Math.floor(i('rac'))),lv:this.limpaB(o.lv),gu:this.limpaU(o.gu),lc:this.limpaN(o.lc,this.CAMINHOS),lcm:o.lcm?1:0,ce:[0,1,2,3].map(e=>Math.max(0,Math.floor(+o.ce?.[e])||0)),mi:this.limpaM(o.mi),rg:2,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),dom:Array.isArray(o.dom)?o.dom.slice(0,this.DOMX).map(g=>({...this.limpaG(g),c:'fera'})):[],loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})},...this.limpaQ(o)}},
+ limpaU(o){const z={};for(const k in o||{})if(o[k]&&(this.EQP[k]||this.FCG[k]))z[k]=1;return z},
+ guardaU(j,k){const s=this.EQP[k]?.s;if(s){if(!j.eq[k])return false;if(j.us[s]===k)delete j.us[s]}else{if(!j.caj[k])return false;if(j.arma===k)j.arma=null}j.gu[k]=1;return true},pegaU(j,k){if(!j.gu[k])return false;delete j.gu[k];return true},emUso(j,k){return this.EQP[k]?j.us[this.EQP[k].s]===k:j.arma===k},
  limpaQ(o){const eq={},eqp={},us={};for(const k in this.EQP){const a=Object.keys(this.EQV0).find(x=>this.EQV0[x]===k),v=z=>Math.floor(+(o[z]?.[k]??o[z]?.[a]))||0,g=Math.min(16,v('eq')),n=v('eqp');if(g>0)eq[k]=g;if(n>0)eqp[k]=n}for(const s of this.EQS){const u=o.us?.[s],k=this.EQV0[u]||u;if(eq[k]&&this.EQP[k].s===s)us[s]=k}return{eq,eqp,us}},
  // bag: o que vai para a luta, até BAGM unidades. O resto espera no depósito. Os totais ficam nos campos de sempre; lv diz quanto de cada vai junto
  BAGM:8,BAGK:['p1','p2','sang','refl','primo','pesc','trans','fo','ca','es','mu'],
@@ -163,12 +165,16 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // invasão: quem vence leva parte das moedas que o dono tem guardadas
  SAQ:.2,SAQMAX:200,saque(m){return Math.max(0,Math.min(this.SAQMAX,Math.floor((+m||0)*this.SAQ)))},
  // loja entre jogadores: o item sai da bolsa quando vai para a venda e volta se for retirado
- LOJAMAX:6,PRMIN:1,PRMAX:999,qtdV(j,k){return this.CRV[k]?j.cr[this.CRV[k]]:k==='primo'?j.primos:k==='escudo'||k==='refl'?j.bag[k]:j.ped[k]||0},
- poeQ(j,k,q){if(this.CRV[k])j.cr[this.CRV[k]]+=q;else if(k==='arm')j.bag.escudo+=q;else if(k==='primo')j.primos+=q;else if(k==='escudo'||k==='refl')j.bag[k]+=q;else j.ped[k]=(j.ped[k]||0)+q},
- CRV:{cv:'v',ca:'a',cd:'d',cg:'g',cb:'b'},VENDA:['cv','ca','cd','cg','cb','escudo','refl','primo'],vale1(k){return this.CRV[k]?k==='cg'||k==='cb'?20:12:k==='primo'?25:k==='escudo'||k==='refl'?12:this.deClasse(k)?14:8},
- itemV(k){return k==='arm'|| this.VENDA.includes(k)||this.CAJADOS.includes(k)},
- anuncia(j,i,k,q,p){if(j.loja.length>=this.LOJAMAX||!this.itemV(k)||q<1||this.qtdV(j,k)<q)return false;this.poeQ(j,k,-q);j.loja.push({i,k,q,p:Math.max(this.PRMIN,Math.min(this.PRMAX,Math.round(p)))});return true},
- retira(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0)return false;const[x]=j.loja.splice(n,1);this.poeQ(j,x.k,x.q);return true},
+ LOJAMAX:6,PRMIN:1,PRMAX:999,
+ CRV:{cv:'v',ca:'a',cd:'d',cg:'g',cb:'b'},CEV:{e0:0,e1:1,e2:2,e3:3},VENDA:['cv','ca','cd','cg','cb','e0','e1','e2','e3','rac','p1','p2','sang','trans','pesc','escudo','refl','primo'],
+ qtdV(j,k,g){if(g)return(this.EQP[k]?j.eq:j.caj)[k]===g&&!this.emUso(j,k)?1:0;return this.EQP[k]?j.eqp[k]||0:this.CRV[k]?j.cr[this.CRV[k]]:k in this.CEV?j.ce[this.CEV[k]]:k==='p1'||k==='p2'?this.temB(j,k):k==='rac'||k==='pesc'||k==='sang'?j[k]||0:k==='primo'?j.primos:k==='escudo'||k==='refl'||k==='trans'?j.bag[k]:j.ped[k]||0},
+ // entra (q>0) ou sai (q<0). Um item inteiro que chega fica com o melhor dos dois graus, e o outro vira o par dele
+ poeQ(j,k,q,g){if(g){const[a,c]=this.EQP[k]?[j.eq,j.eqp]:[j.caj,j.ped];if(q<0){delete a[k];delete j.gu[k];if(this.EQP[k]&&c[k]>0){c[k]--;a[k]=1}return}const h=a[k]||0;a[k]=Math.max(h,g);const n=this.valeG(Math.min(h,g));if(n)c[k]=(c[k]||0)+n;return}
+  if(this.EQP[k]){if(q>0)this.ganhaQ(j,k,q);else j.eqp[k]+=q}else if(this.CRV[k])j.cr[this.CRV[k]]+=q;else if(k in this.CEV)j.ce[this.CEV[k]]+=q;else if(k==='p1'||k==='p2'){const v=k==='p1'?this.CURA1:this.CURA2;for(let n=Math.abs(q);n--;)q>0?j.pocoes.push(v):j.pocoes.splice(j.pocoes.indexOf(v),1)}else if(k==='rac'||k==='pesc'||k==='sang')j[k]=(j[k]||0)+q;else if(k==='arm')j.bag.escudo+=q;else if(k==='primo')j.primos+=q;else if(k==='escudo'||k==='refl'||k==='trans')j.bag[k]=(j.bag[k]||0)+q;else j.ped[k]=(j.ped[k]||0)+q},
+ vale1(k,g){if(g)return Math.min(this.PRMAX,this.vale1(k)*this.valeG(g));const p=this.EQP[k];return p?p.el!=null?10:16:this.CRV[k]?k==='cg'||k==='cb'?20:12:k in this.CEV?6:({rac:4,p1:6,p2:10,sang:60,trans:12,pesc:8})[k]||(k==='primo'?25:k==='escudo'||k==='refl'?12:this.deClasse(k)?14:8)},
+ itemV(k,g){return(!g||Number.isInteger(g)&&g>0&&g<=this.GMAX&&!!(this.EQP[k]||this.FCG[k]))&&(k==='arm'||!!this.EQP[k]||this.VENDA.includes(k)||this.CAJADOS.includes(k)||!!g&&k==='doma')},
+ anuncia(j,i,k,q,p,g){if(j.loja.length>=this.LOJAMAX||!this.itemV(k,g)||q<1||g&&q!==1||this.qtdV(j,k,g)<q)return false;this.poeQ(j,k,-q,g);j.loja.push({i,k,q,p:Math.max(this.PRMIN,Math.min(this.PRMAX,Math.round(p))),...(g?{g}:{})});return true},
+ retira(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0)return false;const[x]=j.loja.splice(n,1);this.poeQ(j,x.k,x.q,x.g);return true},
  vendeu(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0||j.ja.includes(i))return null;const[x]=j.loja.splice(n,1);j.moedas+=x.p;j.ja.push(i);return x},
  // o mago entra na fase com o que já conquistou
  veste(j){const X=this.mago();X.jo=j;X.vida=X.max=this.vidaJ(j.nj);X.level=this.grau(j.nj);X.xp=X.xp0=j.xp;X.arma=j.arma;X.cam=j.cam||null;X.pel=0;X.r0=0;if(X.cam==='xama')X.vida=X.max=Math.round(X.max*this.XAV);X.nl=j.arma?Math.max(j.caj[j.arma],X.cam&&this.CAJCL[X.cam]===j.arma?this.grauV(this.NCL):0):0;X.ped=j.ped;X.pede=j.pede;X.bag={refl:0,escudo:0,trans:0,...j.bag,olho:0};X.primos=j.primos;X.pesc=j.pesc;X.pocoes=[...j.pocoes];X.elx={fo:0,ca:0,es:0,mu:0,...j.elx};X.sang=j.sang||0;X.esca=j.esca||0;for(const k of['rr','rp','rs'])X[k]=[...(j[k]||[])];X.cour=j.mel.escudo?this.COUR[j.mel.escudo-1]:0;const q=this.somaQ(j);X.vida=X.max+=q.v;X.eqa=q.a;X.eqd=q.d.some(x=>x)?q.d:null;X.eqe=q.e.some(x=>x)?q.e:null;X.eqf=q.f;X.eqc=q.c;this.separaB(X,j);return X},
@@ -180,9 +186,15 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  courF(p){return[0,1,6,11][Math.min(3,Math.floor(p/5))]},
  jornadaDe(p,fo){const j=this.jornada({rg:2,nj:this.NVF[Math.min(19,p)],mel:{escudo:this.courF(p)}});j.xp=this.xpJ(j.nj);for(let a=0;a<p>>1;a++){j.ped[fo[a]]=(j.ped[fo[a]]||0)+5;j.cr[this.REGC[a>>1]]+=5}return j},
  // raridade: todo item tem um grau de 1 a 16. 1 a 5 = comum (C), 6 a 10 = raro (R), 11 a 15 = super raro (SR), 16 = extremamente raro (EX).
- // Cada nível custa 1 cópia no C, 5 no R e 25 no SR. Do nível 5 para a classe seguinte não se paga: 5 C = 1 R, 5 R = 1 SR, 5 SR = 1 EX
+ // Dois itens iguais viram um do nível seguinte. Um item no grau g vale 2^(g-1) cópias do C 1, então o par dele se faz com essas cópias
  GMAX:16,CLN:['C','R','SR','EX'],classeR(g){return Math.min(3,Math.floor((Math.max(1,g)-1)/5))},nivelR(g){return g>15?0:(Math.max(1,g)-1)%5+1},
- custoG(g){return g>=this.GMAX?null:g<1?1:g%5===0?0:[1,5,25][this.classeR(g)]},
+ valeG(g){return g<1?0:2**(g-1)},custoG(g){return g>=this.GMAX?null:g<1?1:this.valeG(g)},
+ // o trabalho do ferreiro: moedas e cristais do elemento do item. Montar só gasta moedas. Índice = grau de antes
+ FERM:[2,3,4,5,6,10,12,14,16,18,30,35,40,45,50,80],FERC:[0,1,1,1,1,2,2,2,2,2,4,4,4,4,4,6],FERE:{critico:1,cacador:1,furia:0,perfurante:0,veneno:2,oculto:2,vampiro:3,mercenario:3,doma:3,escudo:3,refl:1,primo:0,pesc:2},
+ elF(k){const c=this.EQP[k]?.c;return c==null?this.FERE[k]:+c<4?+c:this.FERE[c]??this.AFEL[c]??3},
+ grauF(j,k){return(this.EQP[k]?j.eq:j.mel[k]!=null&&!this.FCG[k]?j.mel:j.caj)[k]||0},
+ pagaF(j,k){const g=this.grauF(j,k);return g>=this.GMAX?null:{m:this.FERM[g],c:this.FERC[g],e:this.elF(k)}},
+ temF(j,k){const p=this.pagaF(j,k);return!!p&&j.moedas>=p.m&&j.ce[p.e]>=p.c},cobraF(j,k){const p=this.pagaF(j,k);j.moedas-=p.m;j.ce[p.e]-=p.c},
  // com n cópias soltas, até onde o item sobe: [grau, cópias que sobram]
  sobeG(g,n){for(let c;(c=this.custoG(g))!=null&&c<=n;){n-=c;g++}return[g,n]},
  // equipamentos: seis lugares. Cada reino da história solta um tipo, e cada criatura solta uma cópia. s = lugar, e = elemento que ele segura, v = vida, a = ataque
@@ -202,14 +214,14 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  bonusS(c,n,g){const[q,a,b]=(n===3?this.EQ3:this.EQ6)[this.tipoS(c)];return[q,this.pesoQ(a,b,g)*(q==='P'&&this.EQPM[c]||1)]},
  // peças vestidas de um set e o nível dele, que é o da peça mais fraca
  vestidoS(j,c){const l=this.EQS.map(s=>j.us?.[s]).filter(k=>k&&this.EQP[k]?.c===c&&j.eq?.[k]);return{n:l.length,g:l.length?Math.min(...l.map(k=>j.eq[k])):0}},
- vesteS(j,c){for(const s of this.EQS)if(j.eq[s+c])j.us[s]=s+c},
+ vesteS(j,c){for(const s of this.EQS)if(j.eq[s+c])this.usaQ(j,s+c)},
  // o que cai no reino k de um monstro do elemento el: a peça do elemento e, às vezes, uma de classe ou de cajado
  EQRARO:.25,eqDe(k,el,j,rnd=Math.random){const l=this.EQS.filter(s=>this.EQK[s]===k),s=l[Math.floor(rnd()*l.length)];return s+(j&&rnd()<this.EQRARO?j.cam&&rnd()<.5?j.cam:['critico','vampiro'][Math.floor(rnd()*2)]:el)},
- custoQ(j,k){return this.custoG(j.eq[k]||0)},podeQ(j,k){const c=this.custoQ(j,k);return c!=null&&(j.eqp[k]||0)>=c},
+ custoQ(j,k){return this.custoG(j.eq[k]||0)},parQ(j,k){const c=this.custoQ(j,k);return c!=null&&(j.eqp[k]||0)>=c},podeQ(j,k){return this.parQ(j,k)&&this.temF(j,k)},
  // a primeira cópia já fica pronta, e vai para o corpo se o lugar estiver vazio
  ganhaQ(j,k,n=1){j.eqp[k]=(j.eqp[k]||0)+n;let novo=false;if(!j.eq[k]){j.eqp[k]--;j.eq[k]=1;novo=true}const s=this.EQP[k].s;if(novo&&!j.us[s])j.us[s]=k;return novo},
- melhoraQ(j,k){if(!this.podeQ(j,k))return false;j.eqp[k]-=this.custoQ(j,k);j.eq[k]=(j.eq[k]||0)+1;return true},
- usaQ(j,k){if(!j.eq[k])return false;j.us[this.EQP[k].s]=k;return true},
+ melhoraQ(j,k){if(!this.podeQ(j,k))return false;j.eqp[k]-=this.custoQ(j,k);this.cobraF(j,k);j.eq[k]=(j.eq[k]||0)+1;return true},
+ usaQ(j,k){if(!j.eq[k])return false;delete j.gu[k];j.us[this.EQP[k].s]=k;return true},
  somaQ(j){const z={v:0,a:0,d:[0,0,0,0],e:[0,0,0,0],f:{},c:0},poe=(c,[q,v])=>{if(q==='V')z.v+=v;else if(q==='A')z.a+=v;else if(q==='E')z.e[+c]+=v;else if(q==='H')z.d[+c]+=v;else if(q==='T')z.d=z.d.map(x=>x+v);else if(q==='C')z.f[c]=(z.f[c]||0)+v;else if(j.cam===c)z.c+=v};
   for(const s of this.EQS){const k=j.us?.[s],g=j.eq?.[k]||0;if(this.EQP[k]&&g)for(const a of this.atrQ(k,g))poe(this.EQP[k].c,a)}
   for(const c of this.EQC){const{n,g}=this.vestidoS(j,c);if(n>=3)poe(c,this.bonusS(c,3,g));if(n>=6)poe(c,this.bonusS(c,6,g))}return z},
@@ -220,16 +232,17 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  grauV(l){return[0,5,8,11,15][Math.min(4,l||0)]},duelM(X){return X.jo?X.nl<8?1:X.nl<15?2:3:this.DUELM[X.nl-1]},bcaj(X){return X.jo?this.BCG[X.nl-1]||0:this.BCAJ[X.nl||0]},
  // melhorias entre as fases: cada item gasta cópias iguais a ele
  custoJ(j,k){return this.custoG(j.caj[k]||0)},
- podeJ(j,k){const c=this.custoJ(j,k);return c!=null&&(j.ped[k]||0)>=c},
+ parJ(j,k){const c=this.custoJ(j,k);return c!=null&&(j.ped[k]||0)>=c},podeJ(j,k){return this.parJ(j,k)&&this.temF(j,k)},
  faltaJ(j,k){return Math.max(0,(this.custoJ(j,k)??0)-(j.ped[k]||0))},
  // com o desmanche de pedaços de outros cajados
- podeD(j,k){return this.custoJ(j,k)!=null&&this.faltaJ(j,k)*this.TROCAP<=this.resto(j.ped,k)},
- forjaJ(j,k,o){if(!this.podeD(j,k))return false;const c=this.custoJ(j,k),f=this.faltaJ(j,k);this.desmancha(j.ped,k,f,o);j.ped[k]=(j.ped[k]||0)+f-c;j.caj[k]=(j.caj[k]||0)+1;if(!j.arma)j.arma=k;return true},
- usaJ(j,k){if(!j.caj[k])return false;j.arma=k;return true},
+ parD(j,k){return this.custoJ(j,k)!=null&&this.faltaJ(j,k)*this.TROCAP<=this.resto(j.ped,k)},
+ podeD(j,k){return this.parD(j,k)&&this.temF(j,k)},
+ forjaJ(j,k,o){if(!this.podeD(j,k))return false;const c=this.custoJ(j,k),f=this.faltaJ(j,k);this.cobraF(j,k);this.desmancha(j.ped,k,f,o);j.ped[k]=(j.ped[k]||0)+f-c;j.caj[k]=(j.caj[k]||0)+1;if(!j.arma){j.arma=k;delete j.gu[k]}return true},
+ usaJ(j,k){if(!j.caj[k])return false;delete j.gu[k];j.arma=k;return true},
  temE(j,k){return k==='primo'?j.primos:k==='pesc'?j.pesc:j.bag[k]},
  custoE(j,k){return this.custoG(j.mel[k])},
- podeE(j,k){const c=this.custoE(j,k);return c!=null&&this.temE(j,k)>=c},
- melhoraE(j,k){if(!this.podeE(j,k))return false;const c=this.custoE(j,k);if(k==='primo')j.primos-=c;else if(k==='pesc')j.pesc-=c;else j.bag[k]-=c;j.mel[k]++;return true},
+ parE(j,k){const c=this.custoE(j,k);return c!=null&&this.temE(j,k)>=c},podeE(j,k){return this.parE(j,k)&&this.temF(j,k)},
+ melhoraE(j,k){if(!this.podeE(j,k))return false;const c=this.custoE(j,k);this.cobraF(j,k);if(k==='primo')j.primos-=c;else if(k==='pesc')j.pesc-=c;else j.bag[k]-=c;j.mel[k]++;return true},
  // Primordial barra o que passa do limite; Revide devolve uma parte; Couraça fica no corpo e aguenta um total até quebrar; Selo cala um elemento e enfraquece os outros
  gm(X,k){return Math.min(16,Math.max(X?.jo?.mel[k]||1,k==='refl'&&X?.refl&&X.grr||0,k==='primo'&&X?.grp||0,k==='pesc'&&X?.selo!=null&&X.grs||0))},tiraR(l){return l?.length?l.sort((a,b)=>a-b).pop():0},
  limP(){return this.PRIMO},priR(X){return this.PRIMR[this.gm(X,'primo')-1]},quebra(X){X.primo=false;X.meia=this.priR(X)},
