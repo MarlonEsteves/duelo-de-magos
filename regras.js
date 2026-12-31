@@ -216,6 +216,12 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  vestidoS(j,c){const l=this.EQS.map(s=>j.us?.[s]).filter(k=>k&&this.EQP[k]?.c===c&&j.eq?.[k]);return{n:l.length,g:l.length?Math.min(...l.map(k=>j.eq[k])):0}},
  vesteS(j,c){for(const s of this.EQS)if(j.eq[s+c])this.usaQ(j,s+c)},
  // o que cai no reino k de um monstro do elemento el: a peça do elemento e, às vezes, uma de classe ou de cajado
+ // nível do que cai em cada reino da história: [primeiro grau, chance de cada grau dali para cima]
+ DGR:[[1,[1]],[1,[.6,.3,.1]],[2,[.5,.35,.15]],[3,[.5,.33,.17]],[4,[.45,.37,.18]]],
+ faixaR(k){const[a,l]=this.DGR[k]||this.DGR[0];return[a,a+l.length-1]},sorteR(k,rnd=Math.random){const[a,l]=this.DGR[k]||this.DGR[0];let x=rnd(),i=0;while(i<l.length-1&&(x-=l[i])>=0)i++;return a+i},
+ // uma peça chega à jornada. novo = não tinha; melhor = passou a que tinha; o que sobra vira par
+ recebeQ(j,k,g){const h=j.eq[k]||0;this.poeQ(j,k,1,g);const s=this.EQP[k].s;if(!h&&!j.us[s])j.us[s]=k;return{eq:k,eqg:g,eqn:!h,eqm:h>0&&g>h}},
+ caiPeca(j,k,el,rnd=Math.random){return this.recebeQ(j,this.eqDe(k,el,j,rnd),this.sorteR(k,rnd))},
  EQRARO:.25,eqDe(k,el,j,rnd=Math.random){const l=this.EQS.filter(s=>this.EQK[s]===k),s=l[Math.floor(rnd()*l.length)];return s+(j&&rnd()<this.EQRARO?j.cam&&rnd()<.5?j.cam:['critico','vampiro'][Math.floor(rnd()*2)]:el)},
  custoQ(j,k){return this.custoG(j.eq[k]||0)},parQ(j,k){const c=this.custoQ(j,k);return c!=null&&(j.eqp[k]||0)>=c},podeQ(j,k){return this.parQ(j,k)&&this.temF(j,k)},
  // a primeira cópia já fica pronta, e vai para o corpo se o lugar estiver vazio
@@ -265,7 +271,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  FOLJ:{1:1.4,3:1.4,5:1.3,7:1.3,9:1.4,11:2.2,13:1.5,15:2.3,17:1.8,19:2.4},
  folego(p,A,B){const f=this.FOLJ[p]||1;for(const X of[A,B])X.vida=X.max=Math.round(X.max*f);if(this.lugar.couraca)B.cour=(B.cour||0)+B.max},
  // o que a fase muda nos monstros: mais vida e mais ataque; cai = cajado de que caem mais pedaços ali
- poeFase(p,cai){this.lugar={...this.lugar,mv:.8+.05*p,md:Math.floor(p*.45),cai}},
+ poeFase(p,cai){this.lugar={...this.lugar,rk:p>>2,mv:.8+.05*p,md:Math.floor(p*.45),cai}},
  LUGAR:[{seis:.42},{casca:14,vida:.85},{roubo:12,rico:1,rouba:5},{lido:14,vida:.75},{veneno:1.75},{calor:12,furia:2.2},{frio:.2,vamp:3.4},{fera:13,vida:.82},{seco:1,rouba:3,roubo:8},{couraca:1,vida:.62,veneno:1.5}],
  rolaD(rnd=Math.random){const s=this.lugar.seis;return s?rnd()<s?6:1+Math.floor(rnd()*5):1+Math.floor(rnd()*6)},
  // prepara a luta: A = quem joga, B = o rival daquele lugar
@@ -411,7 +417,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  cacador(vals,X,mo,n,rnd=Math.random){const p0=X.pos,l=vals.map((v,i)=>{X.pos=i;const w=[0,1,2,3].map(e=>this.vale(v,e,X,mo,i)+(1-n)*rnd()*9);return w.indexOf(Math.max(...w))});X.pos=p0;return this.preso(X,l)},
  // a luta vai até o monstro cair ou o mago fugir. mo.h = ataques já usados. Fugiu: até metade do ouro básico, conforme o dano
  // ---- dragão: elemento neutro, os dois magos juntos. Celestial aguenta mais, Abissal bate mais. Os dois entram com a vida cheia e cada um volta com o prejuízo: perdeu metade na luta, fica com metade da vida que tinha
- RDRAG:11,DRAG:{celestial:{golpes:10,fr:.125,nome:'Dragão Celestial'},abissal:{golpes:8,fr:.16,nome:'Dragão Abissal'}},DOURO:75,DXP:14,DPR:{celestial:{dano:{escudo:1},fim:{refl:1},menos:{primo:1},apoio:{cura:1}},abissal:{dano:{esca:10},fim:{carga:3},menos:{selo:1},apoio:{ouro:80}}},DRJ:[.05,.15],GRR:[0,1,6,11,16],CDSR:50,CDEX:70,SGV:200,SGA:30,SGC:10,VDR:.35,MDR:1.5,
+ RDRAG:11,DRAG:{celestial:{golpes:10,fr:.125,nome:'Dragão Celestial'},abissal:{golpes:8,fr:.16,nome:'Dragão Abissal'}},DOURO:75,DXP:14,DPR:{celestial:{dano:{escudo:1},fim:{refl:1},menos:{primo:1},apoio:{cura:1}},abissal:{dano:{esca:10},fim:{carga:3},menos:{selo:1},apoio:{ouro:80}}},DRJ:[.02,.08,.2],GRR:[0,1,6,11,16],CDSR:50,CDEX:70,SGV:200,SGA:30,SGC:10,VDR:.35,MDR:1.5,
  DRDA:3,DRDD:3,DRDV:[0,.13,.36],ben(X){return X.antesD?X.ben||0:0},
  regaD(P,mo){const g=[0,0];P.forEach((X,k)=>{if(X.cam!=='druida'||X.vida<=0)return;P.forEach((Y,j)=>{if(Y.vida<=0)return;const v=Math.min(Y.max-Y.vida,this.pcl(X,this.DRUC));Y.vida+=v;g[j]+=v;if(j!==k)mo.st.cura[k]+=v})});return g},
  ehDragao(rod){return rod===this.RDRAG},
@@ -433,16 +439,19 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  premios(mo){const s=mo.st,q=(l,f)=>l[0]===l[1]?2:f(l[0],l[1])?0:1;return{dano:q(s.dano,(a,b)=>a>b),fim:s.fim,menos:q(s.tomou,(a,b)=>a<b),apoio:s.cura[0]+s.cura[1]?q(s.cura,(a,b)=>a>b):-1}},
  SORTECAJ:[[2,.4],[3,.4],[4,.2]],
  sorteCaj(rnd=Math.random){let x=rnd();for(const[n,q]of this.SORTECAJ){x-=q;if(x<0)return n}return 3},
- CAJI:5,ganhaCaj(X,k,n){if(X.jo){const j=X.jo;j.caj[k]=Math.max(j.caj[k]||0,this.GRR[n]);j.arma=k;this.empunha(X,k);return}X.arma=k;X.nl=n},
+ CAJI:5,ganhaCaj(X,k,n){if(X.jo){const j=X.jo;this.poeQ(j,k,1,this.grauD(n));delete j.gu[k];j.arma=k;this.empunha(X,k);return}X.arma=k;X.nl=n},
  // na história, o cajado da classe luta pelo menos como R3
  empunha(X,k){X.nl=Math.max(X.jo.caj[k],this.CAJCL[X.cam]===k?this.grauV(this.NCL):0);X.arma=k},
  // cajado pronto e Primordial inteiro são raros: na maioria das vezes vêm em pedaços
  DCAJ:.35,DPRI:.35,DPED:2,
  // quantos critérios cada um venceu. Empate conta para os dois
  placarD(p){return[0,1].map(k=>['dano','fim','menos','apoio'].filter(x=>p[x]===k||p[x]===2).length)},
- // raridade do que o dragão solta: 4 = EX, 3 = SR. No duelo é sempre EX para quem colaborou mais e SR para o outro. Na história é raro: 5% EX e 15% SR; no resto das vezes vem comum (0)
- rarD(X,mais,rnd){if(!X.jo)return mais?4:3;const x=rnd();return x<this.DRJ[0]&&mais?4:x<this.DRJ[0]+this.DRJ[1]?3:0},
- pagaDragao(A,B,mo,rnd=Math.random){this.fere(A);this.fere(B);const p=this.premios(mo),pl=this.placarD(p),sc=rnd(),si=rnd(),r=[A,B].map((X,k)=>{const w={ouro:0,cri:0,esca:0,refl:0,escudo:0,primo:0,cura:0,carga:0,selo:0},D=this.DPR[mo.dr],mais=pl[k]>pl[1-k];for(const x in D)if(p[x]===k||p[x]===2)for(const q in D[x])w[q]+=D[x][q];w.ouro=Math.round((this.DOURO+w.ouro)*(X.arma==='mercenario'?this.MDR:1));return{...w,xp:this.DXP,caj:this.rarD(X,mais,()=>sc),it:this.rarD(X,mais,()=>si),el:this.forte(X)}});
+ // raridade do que o dragão solta: 4 = EX, 3 = SR. No duelo é sempre EX para quem colaborou mais e SR para o outro. Na história é raro: 2% EX, 8% SR e 20% R; no resto das vezes vem comum (0)
+ rarD(X,mais,rnd){if(!X.jo)return mais?4:3;const x=rnd();const[a,b,c]=this.DRJ;return x<a&&mais?4:x<a+b?3:x<a+b+c?2:0},
+ // na história: pedaços e nível da peça do dragão, sempre acima do que os monstros do reino soltam
+ pedD(X){return X.jo?this.DPED*this.valeG(this.faixaR(this.lugar.rk)[1]):this.DPED},grauD(n){return Math.max(this.GRR[n],this.faixaR(this.lugar.rk)[1]+1)},
+ pecaD(X,mais,rnd){const j=X.jo,s=this.EQS[Math.floor(rnd()*6)],f=this.forte(X),c=j.cam&&rnd()<.5?j.cam:String(f<0?Math.floor(rnd()*4):f);return this.recebeQ(j,s+c,this.grauD(this.rarD(X,mais,rnd)))},
+ pagaDragao(A,B,mo,rnd=Math.random){this.fere(A);this.fere(B);const p=this.premios(mo),pl=this.placarD(p),sc=rnd(),si=rnd(),r=[A,B].map((X,k)=>{const w={ouro:0,cri:0,esca:0,refl:0,escudo:0,primo:0,cura:0,carga:0,selo:0},D=this.DPR[mo.dr],mais=pl[k]>pl[1-k];for(const x in D)if(p[x]===k||p[x]===2)for(const q in D[x])w[q]+=D[x][q];w.ouro=Math.round((this.DOURO+w.ouro)*(X.arma==='mercenario'?this.MDR:1));return{...w,xp:this.DXP,caj:this.rarD(X,mais,()=>sc),it:this.rarD(X,mais,()=>si),el:this.forte(X),...(X.jo&&!X.ia&&!k?{pc:this.pecaD(X,mais,rnd)}:{})}});
   [A,B].forEach((X,k)=>{const z=r[k],so=X.ia||(k&&!this.pvp),g=this.GRR[z.it];if(z.primo){X.primos++;if(g)X.rp.push(g)}if(z.refl){X.bag.refl++;if(g)X.rr.push(g)}if(z.selo){X.pesc+=this.PESC;if(g)X.rs.push(g)}if(z.escudo)X.cour=(X.cour||0)+(!g?this.courM(X):X.jo?this.COUR[g-1]:z.it>3?this.CDEX:this.CDSR);for(let i=0;i<z.cura;i++)X.pocoes.push(this.CURA2);X.sang++;if(z.esca){if(so)X.atk[z.el]+=z.esca*this.ESV;else X.esca+=z.esca}if(z.carga)X.cargas=[...X.cargas,...Array(z.carga).fill(6)].sort((a,b)=>b-a).slice(0,this.MAXC);if(so){const q=X.arma||this.CAJCL[X.cam]||'perfurante';if(z.caj)this.ganhaCaj(X,q,z.caj);else X.ped[q]=(X.ped[q]||0)+this.DPED}z.lv=this.recebe(X,z,z.el,so?'atk':'solto');this.sai(X);if(so&&X.max-X.vida>=this.SGM)this.bebeS(X,this.forte(X),'atk')});return{p,r,pl}},
  // Sangue de dragão: só o dragão solta. Cura 200 exatos, soma 30 nos golpes da rodada e dá 10 cristais do elemento escolhido. Logo depois da luta não conta como a poção da rodada
  SGM:100,
@@ -515,7 +524,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  CHCAJ:{comum:4,classe:1},CHESC:{escudo:4,pesc:4,refl:3,primo:1},CHESCJ:{escudo:9,pesc:4,refl:2.5,primo:1.6},
  deClasse(k){return this.CAMB.some(c=>this.CAJCL[c]===k)},
  tira1(w,rnd){let x=rnd()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){x-=w[k];if(x<0)return k}return Object.keys(w)[0]},
- espolio(X,so,rnd=Math.random){const caj=X.jo&&this.lugar.cai&&rnd()<this.CAIF?this.lugar.cai:this.tira1(Object.fromEntries(this.CAJADOS.map(k=>[k,this.deClasse(k)?this.CHCAJ.classe:this.CHCAJ.comum])),rnd);X.ped[caj]=(X.ped[caj]||0)+1;if(so)return{caj};const esc=this.tira1(X.jo?this.CHESCJ:this.CHESC,rnd);if(X.jo){if(esc==='pesc')X.pesc++;else if(esc==='primo')X.primos++;else X.bag[esc]++;return{caj,esc,pronto:true}}let pronto=false;if(esc==='pesc'){X.pesc++;pronto=X.pesc%this.PESC===0}else{X.pede[esc]=(X.pede[esc]||0)+1;if(X.pede[esc]>=2){X.pede[esc]=0;pronto=true;if(esc==='primo')X.primos++;else if(esc==='escudo')this.poeC(X);else X.bag[esc]++}}return{caj,esc,pronto}},
+ espolio(X,so,rnd=Math.random){const caj=X.jo&&this.lugar.cai&&rnd()<this.CAIF?this.lugar.cai:this.tira1(Object.fromEntries(this.CAJADOS.map(k=>[k,this.deClasse(k)?this.CHCAJ.classe:this.CHCAJ.comum])),rnd);const nc=X.jo&&!so&&this.lugar.rk?this.valeG(this.sorteR(this.lugar.rk,rnd)):1;X.ped[caj]=(X.ped[caj]||0)+nc;if(so)return{caj};const esc=this.tira1(X.jo?this.CHESCJ:this.CHESC,rnd);if(X.jo){if(esc==='pesc')X.pesc++;else if(esc==='primo')X.primos++;else X.bag[esc]+=esc==='escudo'?nc:1;return{caj,nc,esc,ne:esc==='escudo'?nc:1,pronto:true}}let pronto=false;if(esc==='pesc'){X.pesc++;pronto=X.pesc%this.PESC===0}else{X.pede[esc]=(X.pede[esc]||0)+1;if(X.pede[esc]>=2){X.pede[esc]=0;pronto=true;if(esc==='primo')X.primos++;else if(esc==='escudo')this.poeC(X);else X.bag[esc]++}}return{caj,esc,pronto}},
  // peças que contam para o cajado k: as comuns e os pedaços dele
  TROCAP:2,resto(p,k){return Object.keys(p).reduce((a,q)=>a+(q===k?0:p[q]||0),0)},
  // o que se desmancha para render f peças do cajado k: primeiro os cajados de que há menos pedaços
