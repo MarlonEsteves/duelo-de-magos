@@ -1,0 +1,8 @@
+resultado diferente 455 | conta que não fecha 0 | vida que não fecha 0 | golpes zerados 20510 {
+  primordial: 5507,
+  'couraça': 10241,
+  'perdeu no elemento': 4499,
+  'águia': 263
+}
+dif {"eu":14,"ele":0,"g":"eu","cheio":39,"so":14,"men":25,"cou_ele":46,"abs":{"eu":false,"ele":false},"vive":{"eu":false,"ele":false},"volta":{"eu":45,"ele":0},"rep":{},"man":{}} {"eu":14,"ele":0,"g":"eu","cheio":39,"so":14,"men":25,"cou_ele":46,"abs":{"eu":false,"ele":false},"vive":{"eu":false,"ele":false},"volta":{"eu":45,"ele":0},"efeito":1,"rep":{},"man":{}}
+dif {"eu":62,"ele":22,"g":"eu","cheio":87,"so":62,"men":25,"abs":{"eu":false,"ele":false},"vive":{"eu":false,"ele":false},"volta":{"eu":0,"ele":0},"rep":{},"man":{}} {"eu":62,"ele":22,"g":"eu","cheio":87,"so":62,"men":25,"abs":{"eu":false,"ele":false},"vive":{"eu":false,"ele":false},"volta":{"eu":0,"ele":0},"efeito":0,"cura":3,"rep":{},"man":{}}

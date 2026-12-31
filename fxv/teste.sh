@@ -1,0 +1,2 @@
+(timeout 100 node rend.js e0 explode 0 8 200x200 8; timeout 50 node rend.js p0 pedra 0 4 200x200 4 1)& (timeout 100 node rend.js e1 explode 1 8 200x200 8; timeout 50 node rend.js b0 bola 0 4 200x200 8 1;timeout 50 node rend.js b1 bola 1 4 400x200 4 1 )& (timeout 100 node rend.js e2 explode 2 8 200x200 8;timeout 50 node rend.js a0 agua 0 4 200x200 4 1;timeout 50 node rend.js a1 agua 1 8 200x200 8;timeout 90 node rend.js tf tufao 0 4 300x320 4 1)& wait
+python3 mostra.py ver.png e0 e1 e2 b0 b1 tf a0 a1 p0

@@ -1,0 +1,11 @@
+// dragões elementais na luta contra um ancião: node drgt.js LxA elemento nivel → fotos t46/a/d<el>_*.png, sons e defeitos
+const[W,H]=process.argv[2].split('x').map(Number),el=+process.argv[3],nv=+process.argv[4];const olho=require('./olho.js');(async()=>{const{b,p,X}=await require('./baseI.js')(W,H,{f:26});const er=[];p.on('pageerror',e=>er.push(e.message));
+const f=await p.evaluate(()=>(0,eval)("FASES.findIndex((x,i)=>x.t==='mestre'&&i>20)"));
+await X(`localStorage.setItem('duelo-viagem12',1);raca='mago';H={f:${f},j:null,vl:[],pe:[],fl:[],nome:'Teste',rn:12};H.j=M.jornadaDe(15,FORTES());H.j.cam='xama';salvaJ();window.__som=[];escolheNivel=async()=>${nv};fase(${f},true)`);
+await X(`setInterval(()=>{if(E&&!E.__p){E.__p=1;let v=[${el},${el}];Object.defineProperty(E,'prox',{get:()=>v,set:()=>{},configurable:true})}},30)`);
+const t=Date.now();let ok=0;while(Date.now()-t<34000){ok=await p.evaluate(()=>(0,eval)('!!(E&&E.mon&&E.mon.an!=null)')).catch(()=>0);if(ok)break;await p.evaluate(()=>{const vis=b=>b.offsetWidth&&!b.disabled&&b.getAttribute('aria-disabled')!=='true';const go=document.querySelector('.pe .go');if(go&&vis(go))return go.click();const m=[...document.querySelectorAll('.mesa [data-p],.mesa .mag,.fala button,.balao button')].filter(vis);if(m.length)m[Math.random()*m.length|0].click();else document.querySelector('.arena')?.click()}).catch(()=>{});await p.waitForTimeout(160)}
+if(!ok){console.log('FALHA sem dragão');await p.screenshot({path:`t46/a/d${el}_x.png`});return b.close()}
+for(let i=0;i<5;i++){await p.waitForTimeout(i?650:350);await p.screenshot({path:`t46/a/d${el}_${i}.png`})}
+const m=await p.evaluate(olho);console.log('fase',f,await p.evaluate(()=>(0,eval)('nomeMon(E.mon)')),'defeitos',m.join(';')||0,'part',await p.evaluate(()=>(0,eval)('P.length')));
+const ult=async()=>p.evaluate(()=>(0,eval)("__som.map(s=>s[1]).filter(s=>/^dr\\d/.test(s)).join(' ')"));console.log('sons',await ult());
+await p.evaluate(()=>(0,eval)("bote(E.mon,'eu',12)")).catch(e=>console.log('bote',e.message.slice(0,200)));for(let i=0;i<1;i++)await p.screenshot({path:`t46/a/d${el}_b.png`});console.log('sons',await ult(),'erros',er.join('|')||0);await b.close()})().catch(e=>console.log('FALHA',e.message.slice(0,300)))

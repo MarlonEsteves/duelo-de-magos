@@ -1,2 +1,6 @@
-cd /tmp/claude-0/s/806285010649/scratchpad
-for lote in "2:m10:98:0 1:m02:102:0 0:m20:86:1" "3:m32:112:2 1:m01:92:1 1:m11:98:0" "2:m21:98:2 0:m31:88:1 1:m00:92:0" "1:m12:98:1 2:m22:102:0 1:m30:92:2"; do for a in $lote; do IFS=: read c m n l <<<$a; LU=$l CG=$c timeout 110 node film.js $m $n & done; wait; done; echo FIM
+# bash filma.sh : fotografa os quatro golpes na resolução do celular e monta golpes_novos.mp4
+cd /tmp/claude-0/s/806285010649/scratchpad; export DSF=2; mv golpes_novos.mp4 ultimo/golpes_$(date +%s).mp4 2>/dev/null
+bash gg.sh 125 0 1; bash gg.sh 135 2 3
+for e in 0 1 2 3;do ffmpeg -y -loglevel error -framerate 60 -i t46/g$e/%03d.png -vf "scale=780:-2,tpad=stop_mode=clone:stop_duration=0.4,fps=60" -c:v libx264 -crf 16 -pix_fmt yuv420p vg$e.mp4 & done; wait
+printf "file vg0.mp4\nfile vg1.mp4\nfile vg2.mp4\nfile vg3.mp4\n" > vgl.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i vgl.txt -c copy golpes_novos.mp4
+python3 zz.py; python3 folha.py g3.png 330 $(for i in 040 060 100 126;do echo t46/g2/$i.png;done;for i in 040 072 112 128;do echo t46/g3/$i.png;done); ls -la golpes_novos.mp4

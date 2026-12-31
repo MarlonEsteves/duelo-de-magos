@@ -1,0 +1,17 @@
+
+golpe ["[hh ele 0 você 300] > [Bh ele 0 você 300] > O Xamã caiu > [Bh ele 270 você 300] > Ele voltou no corpo do urso > [Bh ele 251 você 292] > [Bh ele 232 você 284] > Ele perdeu 100, você perdeu 16",["0,0","0,0","0,0"]]
+
+primeiro_couraca ["A Couraça dele quebrou > [hh ele 0 você 300] > [Bh ele 0 você 300] > O Xamã caiu > [Bh ele 270 você 300] > Ele voltou no corpo do urso > [Bh ele 251 você 292] > [Bh ele 232 você 284] > Ele perdeu 70, você perdeu 16",["0,0","0,0","0,0"]]
+
+espirito ["[hh ele 30 você 300] > [hh ele 22 você 297] > [hh ele 14 você 289] > O espírito que você trouxe atacou > [hh ele 0 você 289] > [Bh ele 0 você 289] > O Xamã caiu > [Bh ele 270 você 289] > Ele voltou no corpo do urso > Ele perdeu 94, você perdeu 11",["0,0","0,0","0,0"]]
+
+veneno ["[hh ele 40 você 300] > [hh ele 32 você 297] > [hh ele 24 você 289] > [hh ele 0 você 289] > O veneno faz efeito > [Bh ele 0 você 289] > O Xamã caiu > [Bh ele 270 você 289] > Ele voltou no corpo do urso > Ele perdeu 56, você perdeu 11",["0,0","0,0","0,0"]]
+
+revide ["[hh ele 0 você 379] > Seu Revide devolveu 20 > [Bh ele 0 você 379] > O Xamã caiu > [Bh ele 270 você 379] > Ele voltou no corpo da anaconda > [Bh ele 270 você 333] > Seu Revide devolveu 45 > [Bh ele 225 você 333] > [Bh ele 225 você 287] > Seu Revide devolveu 45 > [Bh ele 180 você 287] > Ele perdeu 142, você perdeu 113",["0,0","0,0","0,0"]]
+
+manto_fogo ["[hh ele 68 você 289] > Seu manto de Fogo despertou: explodiu, −40 nele > [hh ele 28 você 289] > [hh ele 24 você 271] > [hh ele 20 você 253] > Seu manto de Fogo despertou: explodiu, −40 nele > [hh ele 0 você 253] > [Bh ele 0 você 253] > O Xamã caiu > [Bh ele 270 você 253] > Ele voltou no corpo da anaconda > Ele perdeu 120, você perdeu 47",["0,0","0,0","0,0"]]
+
+voce ["[hh ele 148 você 0] > [hB ele 148 você 0] > Você caiu > [hB ele 148 você 270] > Você voltou no corpo do lobo > [hB ele 129 você 247] > [hB ele 110 você 224] > Ele perdeu 100, você perdeu 67",["0,0","0,0","0,0"]]
+
+os_dois ["[hh ele 0 você 0] > [hB ele 0 você 0] > Você caiu > [BB ele 0 você 270] > O Xamã caiu > [BB ele 270 você 270] > Você voltou no corpo do lobo > Ele voltou no corpo da anaconda > [BB ele 223 você 199] > [BB ele 176 você 128] > Ele perdeu 156, você perdeu 163",["0,0","0,0","0,0"]]
+erros []

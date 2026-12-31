@@ -1,0 +1,9 @@
+true true false
+false 1 druida
+druida 3 necromante 20
+77 51 0 false 0.25 0
+undefined 96 0 false 0.25 1
+undefined 96 0 false 0.25 2
+arc [ 7, 7, 28 ]
+{ q: 0, v: 0, vive: false, xp: 4, lv: 0, cl: 0, cu: 23 } 123
+[ 7, 10, 13, 17 ] 20 false

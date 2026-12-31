@@ -1,0 +1,24 @@
+// golpe do dragão de Terra: joga o peso no chão e ruge; o piso treme, blocos de granito se soltam em volta do alvo, giram num turbilhão e desabam sobre ele. nada sai da boca
+async function golpeTerra(a){golpeando++;const id=vezCorpo,CX=a.xp,CY=a.pe-6,H=a.alt,RX=Math.min(96,H*.36),RY=RX*.30,S=FX.fs_gran&&doChao('fs_gran');
+ const bloco=(i,x,y,w,an,al)=>{if(!S||al<=0)return;const l=S.width/3,h=S.height/2;ctx.save();soArena();ctx.translate(x,y);ctx.rotate(an);ctx.globalAlpha=Math.min(1,al);ctx.drawImage(S,i%3*l,(i/3|0)%2*h,l,h,-w/2,-w*h/l/2,w,w*h/l);ctx.restore()};
+ Cena.monstro(0,.75,-.15);toca('v3');await anda(430,k=>corpo(a.m,-a.dx*.03*sua(k),-9*sua(k),1+.03*sua(k)));
+ Cena.monstro(1,-.35,.17);await anda(120,k=>corpo(a.m,a.dx*(-.03+.05*k),-9+11*k*k,1.03));
+ toca(a.voz,Xm(a));toca('tremor',Xa(a));treme(1);Cena.golpe(null,CX,CY,'#caa06a',3);
+ const pm=a.peM-4;for(let i=0;i<8;i++)poe({k:'h',x:a.xm+R(-60,60),y:pm,vx:R(-1.8,1.8),vy:R(-.7,-.1),w:R(18,32),n:R(30,46)});
+ // blocos: nascem do chão em volta do alvo, sobem girando e fecham o cerco
+ const N=11,B=Array.from({length:N},(_,i)=>({f:i/N*6.283+R(-.2,.2),r:R(.82,1.15),t:R(0,.28),h:R(.12,.78),w:R(17,38)*(H/210),g:R(0,6),v:R(-3,3),i:i%6})),DUR=900;let fim=0,cai=0;const t0=performance.now()/1000;
+ const onde=(b,k,t)=>{const z=Math.max(0,Math.min(1,(k-b.t)/.42)),s=sua(z),an=b.f+t*(1.6+3.6*k)*1.25,R0=RX*b.r*(1.12-.22*k);return{x:CX+Math.cos(an)*R0,y:CY+Math.sin(an)*R0*.30-s*b.h*H*.86,fundo:Math.sin(an)<0,s:z,an:b.g+b.v*t}};
+ poe({k:'x',x:0,y:0,n:400,fn(p){if(fim)return p.t=p.n;const t=performance.now()/1000-t0,k=Math.min(1,t*1000/DUR);if(cai)return;
+  // faixas de poeira que mostram o giro
+  ctx.save();soArena();ctx.lineCap='round';for(let j=0;j<9;j++){const y=CY-j/9*H*.72*sua(Math.min(1,k*1.8)),an=t*(4+3*k)+j*1.9,rr=RX*(.78+.36*Math.sin(j*2.3)**2)*(.75+.35*j/9);ctx.globalAlpha=.34*Math.min(1,k*3);ctx.strokeStyle=j%2?'#d9c19a':'#a98d66';ctx.lineWidth=3.2-j*.18;ctx.beginPath();ctx.ellipse(CX,y,rr,rr*.27,0,an,an+1.5);ctx.stroke()}ctx.restore();
+  B.map(b=>[b,onde(b,k,t)]).sort((u,v)=>u[1].y-v[1].y).forEach(([b,o])=>{const tapa=o.fundo&&Math.abs(o.x-CX)<RX*.62&&o.y>CY-H*.93;bloco(b.i,o.x,o.y,b.w*(o.fundo?.8:1.06)*Math.min(1,o.s*3),o.an,tapa?0:o.s>0?1:0)})}});
+ const poS=setInterval(()=>{if(P.length<130)poe({k:'h',x:CX+R(-RX,RX),y:CY-R(0,14),vx:R(-1.6,1.6),vy:R(-1.4,-.3),w:R(16,34),n:R(28,46)})},45);
+ let ult=0;await anda(DUR,k=>{if(k-ult>.16){ult=k;treme(0)}corpo(a.m,a.dx*.02,2+R(-.5,.5),1.03)});clearInterval(poS);Cena.monstro(0,.05,.08);
+ // desabam: param no alto um instante e caem juntos
+ cai=1;const t=performance.now()/1000-t0,Q=B.map(b=>{const o=onde(b,1,t);return{...b,x0:o.x,y0:o.y,x1:CX+R(-RX*.62,RX*.62),y1:a.y2+R(-H*.05,H*.26),a0:o.an}});let ch=0;
+ poe({k:'x',x:0,y:0,n:400,fn(p){if(fim)return p.t=p.n;const k=ch;Q.forEach(b=>{const z=k*k*k,s=Math.sin(Math.min(1,k*1.6)*3.14)*H*.10;bloco(b.i,b.x0+(b.x1-b.x0)*z,b.y0+(b.y1-b.y0)*z-s*(1-z),b.w,b.a0+b.v*k*.5,1)})}});
+ await anda(300,k=>{ch=k});fim=1;toca('b3',Xa(a));
+ // depois do choque os blocos quicam, espalham no chão e somem
+ Q.forEach(b=>{let vx=R(-3.4,3.4)+(b.x1-CX)*.05,vy=R(-5.5,-1.5),x=b.x1,y=b.y1,g=b.a0,q=0;const c=CY+R(-4,12);poe({k:'x',x:0,y:0,n:R(56,78),fn(p,k){vy+=.55;x+=vx;y+=vy;if(y>c){y=c;vy*=-.32;vx*=.55;if(++q>3)vy=0}else g+=vx*.035;bloco(b.i,x,y,b.w,g,k*3.2)}})});
+ Cena.trava(65);await T(65);
+ (async()=>{await anda(420,k=>{if(id!==vezCorpo)return;const z=1-sua(k);corpo(a.m,a.dx*.02*z,2*z,1+.03*z)});Cena.monstro(0,0,.05);golpeando--})()}

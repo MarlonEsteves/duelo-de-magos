@@ -1,0 +1,15 @@
+/tmp/claude-0/s/806285010649/scratchpad/eq.js:2
+const[w,h]=process.argv[2].split('x').map(Number),pre=process.argv[3],F=+(process.argv[4]||16),R=process.argv[5]||'mago';(async()=>{const er=[];const{b,p}=await require('./baseI.js')(w,h,{f:F});p.on('pageerror',e=>er.push(e.message+(e.stack||'').split('\n')[1]));const ev=s=>p.evaluate(s=>EV(s),s),W=t=>p.waitForTimeout(t);p.setDefaultTimeout(6000);let n=0;const sh=()=>p.screenshot({path:`eq_${pre}_${++n}.png`});
+                           ^
+
+TypeError: Cannot read properties of undefined (reading 'split')
+    at Object.<anonymous> (/tmp/claude-0/s/806285010649/scratchpad/eq.js:2:28)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0

@@ -56,8 +56,11 @@ r("${M.NOME[(e+3)%4]} vence ${M.NOME[e]}.`}),","${M.NOME[(e+3)%4]} tem vantagem 
 r("p:'O que acontece com quem vence no elemento?',o:['Bate mais forte',","p:'O que a vantagem de elemento faz?',o:['Deixa o golpe mais forte',")
 r("x:`Quem vence no elemento bate com ${M.VEL} a mais.`","x:`A vantagem soma ${M.VEL} no golpe.`")
 r("d:'Qual elemento vence qual, e como lançar.'","d:'A vantagem de cada elemento, e como lançar.'")
-r("VERP=52","VERP=53") if "VERP=52" in t else None
+r("VERP=52","VERP=54") if "VERP=52" in t else None
 # trava: nenhum texto pode voltar a dizer que elemento vence
 P=r"(?i)(venc\w*|perd\w*|ganh\w*) (?:n?o elemento|"+N+r"|<b class=\"e\d|\$\{b\(|Água\b|Fogo\b|Ar\b|Terra\b)|elemento (?:vence|perde)"
 s=[t[max(0,m.start()-50):m.end()+30].replace('\n','⏎') for m in re.finditer(P,t)];assert not s,s
+# trava: nenhum texto pode usar um número das regras que não existe mais (aparecia "undefined")
+g=open('/home/user/duelo/regras.js').read()+t.replace('Level LVCJ','')
+sem=[x for x in set(re.findall(r"\bM\.([A-Z][A-Z0-9]{1,8})\b",t)) if not re.search(r"(?<![\w.])"+x+r"\s*[:=(]|(?:M|this)\."+x+r"\s*=[^=]|(?:get|async) "+x+r"\b",g)];assert not sem,('sem valor nas regras',sem)
 open(F,'w').write(t)

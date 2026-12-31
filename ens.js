@@ -1,0 +1,2 @@
+const M=require('/home/user/duelo/regras.js');const S=n=>M.NOME[n].padEnd(5);
+for(const cr of[2,3,4,6,12,20,30]){console.log('--- cristal de Fogo',cr);const d=[5,4,3],e=[2,3,1];for(let i=0;i<3;i++)console.log('dado',d[i],'ele',S(e[i]),[0,1,2,3].map(k=>{const a=M.mago(),b=M.mago();a.atk[1]=cr;a.nc[1]=1;a.nv[1]=1;const r=M.choque(d[i],k,e[i],a,b);return S(k)+' dá '+r.ele+' leva '+r.eu}).join(' | '))}

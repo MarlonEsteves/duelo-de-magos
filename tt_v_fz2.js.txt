@@ -1,0 +1,2 @@
+{"rodadas":38,"trocas":112,"cau":{"perdeu no elemento":4,"escudo":34,"águia":1},"total":0,"ruim":[]}
+erros []

@@ -1,0 +1,41 @@
+// boneco: criatura montada em partes (asa de trás, mandíbula, corpo, asa da frente). cada parte gira na sua junta, inteira, sem entortar as outras
+const PZ={eu:null,ele:null},BX=[-.24,1.22,1.5];let pB=null;
+const ssB=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+function ligaB(){const V=`#version 300 es
+in vec2 a;in vec2 t;out vec2 v;void main(){v=t;gl_Position=vec4(a,0.,1.);}`,Q=`#version 300 es
+precision highp float;in vec2 v;uniform sampler2D C,N;uniform float T,fo;layout(location=0)out vec4 A;layout(location=1)out vec4 B;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 u=v;/* só a labareda dança; o corpo fica firme */if(fo>.5){vec4 k=textureLod(C,v,3.2);float f=smoothstep(.34,.62,k.r-k.b)*smoothstep(.2,.42,k.g);u+=vec2(no(vec2(v.x*44.,v.y*30.+T*3.4))-.5,no(vec2(v.x*36.+7.,v.y*26.+T*4.))-.5)*vec2(.006,.010)*f;}
+ vec4 c=texture(C,u);if(c.a<.004)discard;A=c;B=vec4(texture(N,u).rgb*c.a,c.a);}`;
+ const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,V));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,Q));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const NX=22,NY=18,ix=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*(NX+1)+x;ix.push(i,i+1,i+NX+1,i+1,i+NX+2,i+NX+1)}
+ const vo=gl.createVertexArray();gl.bindVertexArray(vo);const b=gl.createBuffer(),e=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+ for(const[n,o]of[['a',0],['t',8]]){const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,16,o)}gl.bindVertexArray(null);
+ pB={p,vo,b,NX,NY,n:ix.length,d:new Float32Array((NX+1)*(NY+1)*4),C:gl.getUniformLocation(p,'C'),N:gl.getUniformLocation(p,'N'),T:gl.getUniformLocation(p,'T'),fo:gl.getUniformLocation(p,'fo'),fb:{}}}
+// pose de agora. ângulo positivo = contra o relógio (a criatura olha para a esquerda)
+function poseB(z,x,T){const A=Rg,dt=Math.min(.05,Math.max(0,T-(z.t??T)));z.t=T;for(let n=0;n<4;n++){const h=dt/4;
+  // a asa é pesada: o braço vai primeiro, a ponta vem atrás
+  z.va+=((A.asa-z.a)*46-z.va*8.6)*h;z.a+=z.va*h;z.vm+=((z.a-z.m)*62-z.vm*8.5)*h;z.m+=z.vm*h;
+  z.vb+=((A.boca-z.b)*210-z.vb*25)*h;z.b+=z.vb*h;z.vp+=(((A.pe||0)-z.p)*42-z.vp*9.5)*h;z.p+=z.vp*h;z.vc+=((z.p-z.c)*70-z.vc*9)*h;z.c+=z.vc*h;z.vl+=((A.la||0)-z.l)*9*h-z.vl*4.6*h;z.l+=z.vl*h}
+ const r=Math.sin(T*2.05),r2=Math.sin(T*2.05-.7),g=(w,f)=>Math.sin(T*w+f)*.65+Math.sin(T*w*.63+f*2.1)*.35,ab=a=>a>0?a*.30:a*.72;
+ // tensão de batalha: respira fundo, asa armada quase parada, cabeça baixa seguindo o outro
+ Object.assign(z,{ar:r,asaF:ab(z.a)+.022*r2+.012*g(.7,1),maoF:(ab(z.m)-ab(z.a))*1.15+.016*Math.sin(T*2.05-1.3),asaT:-(ab(z.a)*.8+.02*r2),maoT:-((ab(z.m)-ab(z.a))*.9),pesc:z.p+.016*r+.02*g(.55,.4),cab:(z.c-z.p)*1.2+.018*g(.8,2)-.05*Math.max(0,z.b),jaw:-(1-Math.max(0,Math.min(1.08,z.b)))*x.pt.fecha,
+  rabo:.05*g(.75,.6)+.10*z.vl+.03*z.va*.3,rabo2:.075*g(.75,-.35),dx:z.l,dy:-.010+.007*r-.010*Math.abs(z.l)*8+Math.max(-.02,Math.min(.03,-z.va*.006))})}
+const giraB=(p,cx,cy,a)=>{const c=Math.cos(a),s=Math.sin(a),x=p[0]-cx,y=p[1]-cy;p[0]=cx+c*x-s*y;p[1]=cy+s*x+c*y};
+// parte: 0 asa de trás, 1 mandíbula, 2 corpo, 3 asa da frente. entra e sai em alturas do quadro (x para a direita, y para cima)
+function dobraB(k,p,z,J){let f=1;if(k===3||k===0){const F=k===3,o=F?J.ombro:J.ombroT,m=F?J.punho:J.punhoT,L=Math.hypot(m[0]-o[0],m[1]-o[1]),d=Math.hypot(p[0]-o[0],p[1]-o[1])/L;giraB(p,m[0],m[1],(F?z.maoF:z.maoT)*ssB(.55,1.15,d));const a=F?z.asaF:z.asaT;giraB(p,o[0],o[1],a*ssB(.02,.3,d));const e=1+Math.max(0,F?-a:a)*.13;p[0]=o[0]+(p[0]-o[0])*e;p[1]=o[1]+(p[1]-o[1])*e}
+ if(k===1)giraB(p,J.queixo[0],J.queixo[1],z.jaw);
+ if(k===1||k===2){const X=p[0],Y=p[1],w=k===1?1:ssB(J.pesc[0]+.12,J.pesc[0]-.12,X+Math.max(0,.46-Y)*2*ssB(.24,.31,X)),c=k===1?1:ssB(J.nuca[0]+.07,J.nuca[0]-.07,X+Math.max(0,.46-Y)*2*ssB(.24,.31,X));if(c)giraB(p,J.nuca[0],J.nuca[1],z.cab*c);if(w)giraB(p,J.pesc[0],J.pesc[1],z.pesc*w);
+  if(k===2&&X>J.rabo[0]){const t=ssB(J.rabo[0],J.rabo[0]+.2,X),t2=ssB(J.rabo[0]+.12,J.rabo[0]+.34,X);giraB(p,J.rabo2[0],J.rabo2[1],z.rabo2*t2);giraB(p,J.rabo[0],J.rabo[1],z.rabo*t)}
+  if(k===2){const q=ssB(.2,.04,Math.hypot((X-J.peito[0])*1.1,(Y-J.peito[1])*1.25)*.62);p[0]+=(X-J.peito[0])*.035*z.ar*q;p[1]+=(Y-J.peito[1])*.03*z.ar*q;f=ssB(.06,.42,Y)}}
+ p[0]+=z.dx*f;p[1]+=z.dy*f;return p}
+function pintaB(q,x,T,H){const im=tex[x.pt.img+'.webp'],mm=tex[x.pt.img+'m.webp'];if(!im||!mm)return null;if(!pB)ligaB();const z=PZ[q]||(PZ[q]={a:Rg.asa,va:0,m:Rg.asa,vm:0,b:0,vb:0,p:0,vp:0,c:0,vc:0,l:0,vl:0});poseB(z,x,T);
+ const P=im.p,hh=Math.min(1100,Math.max(64,Math.round(H*BX[2]*1.25/8)*8)),ww=Math.round(hh*P*(BX[1]-BX[0])/BX[2]);let F=pB.fb[q];
+ if(!F||F.w!==ww||F.h!==hh){if(F){F.t.forEach(t=>gl.deleteTexture(t));gl.deleteFramebuffer(F.f)}F=pB.fb[q]={w:ww,h:hh,f:gl.createFramebuffer(),t:[0,1].map(()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,ww,hh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t})};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);F.t.forEach((t,i)=>gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0));gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1])}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);gl.viewport(0,0,ww,hh);for(const s of[gl.DEPTH_TEST,gl.CULL_FACE,gl.SCISSOR_TEST,gl.STENCIL_TEST])gl.disable(s);gl.colorMask(true,true,true,true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(pB.p);gl.bindVertexArray(pB.vo);gl.bindBuffer(gl.ARRAY_BUFFER,pB.b);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,im.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mm.t);gl.uniform1i(pB.C,0);gl.uniform1i(pB.N,1);gl.uniform1f(pB.T,T%600);gl.uniform1f(pB.fo,x.pt.fogo?1:0);
+ const{NX,NY,d}=pB,J=x.pt.J,e=.0012;for(const k of[0,1,2,3]){let i=0;const ox=k%2*.5,oy=(k>>1)*.5;for(let b=0;b<=NY;b++)for(let a=0;a<=NX;a++){const u=a/NX,v=b/NY,p=dobraB(k,[u*P,1-v],z,J);d[i++]=((p[0]/P-BX[0])/(BX[1]-BX[0]))*2-1;/* de cabeça para baixo de propósito: a cena lê de cima para baixo */d[i++]=1-p[1]/BX[2]*2;d[i++]=ox+e+u*(.5-2*e);d[i++]=oy+e+v*(.5-2*e)}
+  gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.drawElements(gl.TRIANGLES,pB.n,gl.UNSIGNED_SHORT,0)}
+ gl.disable(gl.BLEND);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return F}

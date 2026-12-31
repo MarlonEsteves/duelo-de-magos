@@ -1,0 +1,5 @@
+título ["capa","capa 0.349"]
+menu ["capa","capa 0.349"]
+quadros/s 24.5
+mapa ["reino","capa 0.000","reino 0.349"]
+luta [false,"capa 0.000","reino 0.000"] []

@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/806285010649/scratchpad/fxv
+(node rend.js fv_fogo explode 0 20 256x256 5; node rend.js fv_orbe agua 0 8 144x144 4 1;for i in 0 1 2 9 10;do node rend.js pd$i pedra $i 12 144x144 12 1;done)& (node rend.js fv_po explode 1 16 224x224 4;node rend.js fv_bola bola 0 12 176x176 4 1)& (node rend.js fv_ar explode 2 12 400x400 4;node rend.js fv_cometa bola 1 10 352x176 5 1)& (node rend.js fv_agua agua 1 12 384x384 4)&  wait

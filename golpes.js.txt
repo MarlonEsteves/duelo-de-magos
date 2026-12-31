@@ -1,0 +1,87 @@
+// ---- golpes dos dragões: cada efeito é um filme em quadros, desenhado em volume
+const FVI={fogo:[4,12],bola:[4,12],cometa:[4,8],ar:[4,12],orbe:[4,12],agua:[4,12],po:[4,12],pedra:[3,3]},FV={},FVP=[['orbe','agua'],['bola','cometa','fogo'],['ar','orbe'],['pedra','po','ar']];
+function carregaFV(el){if(calmo)return;for(const n of FVP[el])if(!FV[n]){const i=FV[n]=new Image();i.decoding='async';i.src='arte/fv_'+n+'.webp'}}
+const fvOk=el=>FVP[el].every(n=>FV[n]?.complete&&FV[n].naturalWidth);
+function quadro(n,i,x,y,w,o={}){const S=o.img||FV[n];if(!S||!(w>0)||o.a<=0)return;const[c,t]=FVI[n],l=(S.naturalWidth||S.width)/c,h=(S.naturalHeight||S.height)/Math.ceil(t/c);i=(Math.floor(i)%t+t)%t;const H=o.h||w*h/l;ctx.save();soArena();ctx.translate(x,y);if(o.an)ctx.rotate(o.an);if(o.vira)ctx.scale(-1,1);ctx.imageSmoothingQuality='high';ctx.globalAlpha=Math.min(1,o.a??1);ctx.drawImage(S,i%c*l,(i/c|0)*h,l,h,-w*(o.ax??.5),-H*(o.ay??.5),w,H);ctx.restore()}
+// CAMADA DOS GOLPES: tudo que os golpes dos dragões desenham passa por aqui e entra na cena recortado pelo desenho do próprio dragão.
+// assim nenhum efeito cobre o dragão nem os números da tela, nem se alguém mudar tamanho ou caminho depois
+const CAMG={L:[],c:null,g:null,a:null};
+function naCamada(a,fn){const viva=P.some(p=>p.cam&&p.t<p.n);if(!viva)CAMG.L=[];if(a)CAMG.a=a;CAMG.L.push(fn);if(viva)return;
+ poe({k:'x',cam:1,x:0,y:0,n:1e9,fn(p){const ar=app.querySelector('.arena');if(!CAMG.L.length||!ar){CAMG.L=[];Cena.tras?.(null);p.t=p.n;return}
+  const A=ar.getBoundingClientRect(),Z=app.getBoundingClientRect(),d=cv.width/LW,ox=A.left-Z.left,oy=A.top-Z.top,w=Math.round(A.width*d),h=Math.round(A.height*d);if(!CAMG.c){CAMG.c=document.createElement('canvas');CAMG.g=CAMG.c.getContext('2d')}if(CAMG.c.width!==w||CAMG.c.height!==h){CAMG.c.width=w;CAMG.c.height=h}
+  const g=CAMG.g,tela=ctx;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.setTransform(d,0,0,d,-ox*d,-oy*d);ctx=g;CAMG.f=null;try{const l=CAMG.L;CAMG.L=[];const v=l.filter(f=>{g.save();const v=f();g.restore();return!v});CAMG.L=[...v,...CAMG.L]/* quem nasceu durante o desenho não se perde */}finally{ctx=tela}
+  const F=CAMG.f;Cena.tras?.(CAMG.c,0,1,CAMG.a.m,F&&[(F[0]-ox)/A.width,(F[1]-oy)/A.height,F[2]/A.width,A.height/A.width,(F[3]-ox)/A.width,(F[4]-oy)/A.height,(F[5]-ox)/A.width,(F[6]-oy)/A.height])}})}
+// passa o filme uma vez, do primeiro ao último quadro
+const filme=(n,x,y,w,ms,o={})=>{const t0=performance.now()+(o.atraso||0),t=FVI[n][1];naCamada(o.de,()=>{const k=(performance.now()-t0)/ms;if(k<0)return;if(k>=1)return 1;const e=1-(1-k)*(1-k);quadro(n,k*t,x+(o.vx||0)*e,y-(o.sobe||0)*k+(o.vy||0)*e,w*(1+(o.cresce||0)*k),o)})};
+const naApp=p=>{const r=app.querySelector('.arena').getBoundingClientRect(),z=app.getBoundingClientRect();return[p[0]+r.left-z.left,p[1]+r.top-z.top]},bocaV=a=>{const p=Cena.boca(a.m,a.b[0],a.b[1]);return p?naApp(p):[a.x1,a.y1]};
+// fundo da boca e linha dos dentes de cima (mesmo lugar nas quatro pinturas), seguindo o pescoço
+const pontoD=(a,bx,by)=>{const p=Cena.boca(a.m,bx,by);return p?naApp(p):[a.x1,a.y1]},garganta=a=>pontoD(a,.136,.484);
+// abre a boca na camada: neste círculo o efeito fica na frente da língua e do queixo, mas atrás dos dentes de cima
+const naBoca=(a,x,y,r)=>{CAMG.f=[x,y,r,...pontoD(a,.082,.474),...pontoD(a,.224,.509)]};
+// brilhos do elemento que correm para dentro da boca
+const junta1=(a,cor,w)=>{const s=a.dx>0?1:-1,f=R(-1.25,1.25),d=R(.12,.26)*a.alt,n=R(13,20),t0=performance.now(),D=n*16.7;naCamada(a,()=>{const e=(performance.now()-t0)/D;if(e>=1)return 1;const[X,Y]=garganta(a),h=d*(1-e*e),l=h+10*(1-e),c=Math.cos(f)*s,z=Math.sin(f);ctx.globalAlpha=Math.min(1,e*4);ctx.strokeStyle=cor;ctx.lineWidth=w*(1-.4*e);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X+c*l,Y+z*l);ctx.lineTo(X+c*h,Y+z*h);ctx.stroke()})};
+const chaoDe=a=>Math.min(a.pe-6,fimDaArena()-14);
+// depois do golpe o dragão volta à postura
+function voltaD(a,id,x=.04,s=.06){(async()=>{await T(120);Cena.monstro(0,.15,.05);await anda(430,k=>{if(id!==vezCorpo)return;const z=1-sua(k);corpo(a.m,a.dx*x*z,0,1+s*z)});Cena.monstro(0,0,.05);golpeando--})()}
+// a espiral de vento tingida de terra, para o giro no chão
+const tinge=(n,cor,a)=>{const S=FV[n],c=document.createElement('canvas');c.width=S.naturalWidth;c.height=S.naturalHeight;const g=c.getContext('2d');g.drawImage(S,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=a;g.fillStyle=cor;g.fillRect(0,0,c.width,c.height);return c};
+let terraTinta=null,arTinta=null;const espiralTerra=()=>terraTinta||(terraTinta=tinge('ar','#8a5730',.72)),bolaAr=()=>arTinta||(arTinta=tinge('orbe','#e4f7ea',.74));
+// espiral que gira sem parar: um quadro só, rodado; ac achata, para deitar no chão
+const espiral=(x,y,w,g,o={})=>{ctx.save();soArena();ctx.translate(x,y);ctx.scale(o.vira?-1:1,o.ac||1);ctx.rotate(g);ctx.imageSmoothingQuality='high';ctx.globalAlpha=Math.min(1,o.a??1);const S=o.img||FV.ar,l=(S.naturalWidth||S.width)/4,n=o.n??4;ctx.drawImage(S,n%4*l,(n/4|0)*l,l,l,-w/2,-w/2,w,w);ctx.restore()};
+const FORTE=[
+// Água: as gotas do corpo sobem e se juntam numa bola só diante da boca; ele arma o pescoço e arremessa; ela cresce no caminho e estoura no alvo
+async a=>{golpeando++;const id=vezCorpo,W=a.alt*.42,w0=.50;let g=0,voo=-1,fim=0,X0=0,Y0=0;const d0=a.altM*.082,frente=()=>garganta(a),an0=()=>Math.atan2(a.y2-Y0,a.x2-X0);
+ toca('v0');Cena.monstro(1,.75,-.14);
+ naCamada(a,()=>{if(fim)return 1;const t=performance.now();if(voo<0){const[x,y]=frente(),q=d0*g*(1+.06*Math.sin(t/60));naBoca(a,x,y,q*.95);modo(1);luz('#6fd2ff',x,y,q*.95,.75*g);modo(0);ctx.globalAlpha=1;quadro('orbe',t/50,x,y,q);return}const z=voo*voo*.75+voo*.25,x=X0+(a.x2-X0)*z,y=Y0+(a.y2-Y0)*z-Math.sin(z*3.14)*a.alt*.07,an=an0();const tam=d0+(W*1.45-d0)*Math.pow(z,1.25),D=Math.hypot(x-X0,y-Y0);if(z<.62)naBoca(a,x,y,tam*.62);quadro('orbe',t/40,x,y,tam*1.02);if(z>.34&&P.length<150)for(let i=0;i<5;i++)poe({k:'d',x:x+R(-W,W)*(.10+.2*z),y:y+R(-W,W)*(.10+.2*z),vx:-Math.cos(an)*R(.5,3.5)+R(-1,1),vy:-Math.sin(an)*R(.5,3)+R(-1.4,.6),g:.16,c:um(TOM[0]),w:R(1.8,4.2),n:R(18,32)})});
+ await anda(720,k=>{g=sua(k);corpo(a.m,-a.dx*.07*sua(k),2*sua(k),1+.03*sua(k));Cena.brasa(a.m,...bocaV(a),COR[0],.22*g);if(k<.82&&CAMG.L.length<40)junta1(a,um(TOM[0]),R(1.6,3.6))});
+ Cena.monstro(1,.95,-.18);await anda(110,k=>corpo(a.m,-a.dx*(.07+.03*k),2,1.03));
+ toca(a.voz,Xm(a));toca('v1');Cena.monstro(1,-.7,.16);await anda(70,k=>corpo(a.m,a.dx*(-.10+.17*k),2-2*k,1.06));
+ [X0,Y0]=frente();voo=0;await anda(250,k=>{voo=k;corpo(a.m,a.dx*.07,0,1.06);Cena.brasa(a.m,0,0,COR[0],0);const z=k*k*.75+k*.25;Cena.magia(X0+(a.x2-X0)*z,Y0+(a.y2-Y0)*z,COR[0],.55)});fim=1;Cena.magia(0,0,COR[0],0);voltaD(a,id,.07,.06)},
+// Fogo: junta uma bola de fogo diante da boca, arma o pescoço e arremessa; ela explode no alvo
+async a=>{golpeando++;const id=vezCorpo,W=a.alt*.42,w0=.50;let g=0,voo=-1,fim=0,X0=0,Y0=0;const d0=a.altM*.082,frente=()=>garganta(a),an0=()=>Math.atan2(a.y2-Y0,a.x2-X0);
+ toca('v0');Cena.monstro(1,.75,-.14);
+ naCamada(a,()=>{if(fim)return 1;const t=performance.now();if(voo<0){const[x,y]=frente(),q=d0*g*(1+.06*Math.sin(t/60));naBoca(a,x,y,q*.95);modo(1);luz('#ffb04a',x,y,q*.95,.75*g);modo(0);ctx.globalAlpha=1;quadro('bola',t/50,x,y,q);return}const z=voo*voo*.75+voo*.25,x=X0+(a.x2-X0)*z,y=Y0+(a.y2-Y0)*z-Math.sin(z*3.14)*a.alt*.07,an=an0();const tam=d0+(W*1.45-d0)*Math.pow(z,1.25),D=Math.hypot(x-X0,y-Y0);if(z<.62)naBoca(a,x,y,tam*.62);const L=Math.min(tam*1.9,D*.95+tam*.30);quadro('cometa',t/34,x,y,L,{an,ax:.96,h:tam*.92});quadro('bola',t/30,x,y,tam*1.16);if(z>.34&&P.length<150)for(let i=0;i<3;i++)poe({k:'s',x:x+R(-W,W)*(.10+.2*z),y:y+R(-W,W)*(.10+.2*z),vx:-Math.cos(an)*R(.5,3)+R(-1,1),vy:-Math.sin(an)*R(.5,3)+R(-1.4,.6),g:-.01,c:um(['#ffd257','#ff9a3d','#ff5a24']),w:R(1.4,3.4),n:R(16,30)})});
+ await anda(720,k=>{g=sua(k);corpo(a.m,-a.dx*.07*sua(k),2*sua(k),1+.03*sua(k));Cena.brasa(a.m,...bocaV(a),COR[1],.22*g);if(k<.82&&CAMG.L.length<40)junta1(a,um(['#ffd257','#ff8a2e']),R(1.6,2.6))});
+ Cena.monstro(1,.95,-.18);await anda(110,k=>corpo(a.m,-a.dx*(.07+.03*k),2,1.03));
+ toca(a.voz,Xm(a));toca('v1');Cena.monstro(1,-.7,.16);await anda(70,k=>corpo(a.m,a.dx*(-.10+.17*k),2-2*k,1.06));
+ [X0,Y0]=frente();voo=0;await anda(250,k=>{voo=k;corpo(a.m,a.dx*.07,0,1.06);Cena.brasa(a.m,0,0,COR[1],0);const z=k*k*.75+k*.25;Cena.magia(X0+(a.x2-X0)*z,Y0+(a.y2-Y0)*z,COR[1],.55)});fim=1;Cena.magia(0,0,COR[1],0);voltaD(a,id,.07,.06)},
+// Ar: junta um branco esverdeado no fundo da boca e, na batida de asa, solta dali três espirais de vento; saem pequenas, giram, crescem no caminho e se encontram no alvo
+async a=>{golpeando++;const id=vezCorpo,H=a.alt,s=a.dx>0?1:-1,X=a.x2,Y=a.y2,d0=a.altM*.082,L=[
+  {cx:X-s*H*.50,cy:Y-H*.58,w:.86,d:0,v:15},
+  {cx:(a.xm+X)/2,cy:Y+H*.44,w:.78,d:.13,v:17},
+  {cx:X+s*H*.62,cy:Y+H*.36,w:.92,d:.26,v:14}];let k1=0,g=0,fim=0,X0=0,Y0=0;
+ toca('v0');Cena.monstro(1,.8,-.14);const t0=performance.now();
+ naCamada(a,()=>{if(fim)return 1;const t=(performance.now()-t0)/1000,ult=k1>=L[2].d;
+  // o que ainda está na boca: luz fraca e a espiral pequenina
+  if(!ult){const[x,y]=garganta(a),q=d0*g*(1+.06*Math.sin(t*16));naBoca(a,x,y,q*.95);modo(1);luz('#d9f7e6',x,y,q*.95,.6*g);modo(0);quadro('orbe',t*18,x,y,q,{img:bolaAr()});espiral(x,y,q*1.05,t*15,{n:4,a:.8})}
+  for(const o of L){const pos=k=>{const z=k*k*(1.8-.8*k),u=1-z;return[u*u*X0+2*u*z*o.cx+z*z*X,u*u*Y0+2*u*z*o.cy+z*z*Y,z]},k=Math.min(1,(k1-o.d)/(1-o.d));if(k<=0)continue;const[x,y,z]=pos(k),w=d0*1.15+(H*o.w-d0*1.15)*Math.pow(z,.85);if(ult&&o===L[2]&&z<.3)naBoca(a,x,y,w*.55);
+   // rastro: a mesma espiral um instante atrás, mais fraca
+   for(let j=2;j>0;j--){const kk=k-.055*j;if(kk>0){const[a1,b1]=pos(kk);espiral(a1,b1,w*(1-.14*j),t*o.v-j*.5,{a:.30-.10*j,n:5})}}
+   if(z<.22)quadro('orbe',t*18,x,y,w*.8,{img:bolaAr(),a:1-z/.22});espiral(x,y,w,t*o.v,{n:4});espiral(x,y,w*.60,t*o.v*1.4+1,{n:3,a:.9})}});
+ await anda(640,k=>{g=sua(k);corpo(a.m,-a.dx*.05*sua(k),-10*sua(k),1+.03*sua(k));if(k<.82&&CAMG.L.length<40)junta1(a,um(['#f4fffa','#d3f5e2','#b9ecd4']),R(1.4,2.6))});
+ toca('asa',Xm(a));Cena.monstro(1,-1,.12);await anda(130,k=>corpo(a.m,-a.dx*.05*(1-k),-10*(1-k*k),1.03));treme(0);toca(a.voz,Xm(a));toca('v2');
+ [X0,Y0]=garganta(a);Cena.monstro(1,-.5,.14);let u=0;await anda(700,k=>{k1=k;corpo(a.m,a.dx*.05*sua(Math.min(1,k*3)),0,1.05);if(k-u>.3){u=k;toca('v2',.4,.7,1+k*.4)}});
+ Cena.trava(60);await T(35);setTimeout(()=>{fim=1},40);voltaD(a,id,.05,.05)},
+// Terra: joga o peso no chão e ruge; pedra e terra se soltam em volta do alvo, giram num turbilhão e desabam sobre ele
+async a=>{golpeando++;const id=vezCorpo,CX=a.xp,CY=chaoDe(a),H=a.alt,RX=Math.min(112,H*.46),TT=espiralTerra(),TO=app.querySelector('.arena').getBoundingClientRect().top-app.getBoundingClientRect().top+84,HT=Math.min(H*1.12,CY-TO+6);
+ const bloco=(b,q,x,y,w,al)=>quadro('pedra',b.i,x,y,w,{an:b.g+q*.45,a:al});
+ Cena.monstro(0,.85,-.18);toca('v3');await anda(460,k=>corpo(a.m,-a.dx*.03*sua(k),-20*sua(k),1+.03*sua(k)));
+ Cena.monstro(1,-.55,.18);await anda(120,k=>corpo(a.m,a.dx*(-.03+.06*k),-20+22*k*k,1.03));
+ toca(a.voz,Xm(a));toca('tremor',Xa(a));toca('b3',Xm(a),.8);treme(0);Cena.golpe(null,CX,CY,'#caa06a',3);for(let i=0;i<6;i++)filme('po',a.xm+R(-.25,.25)*H,a.peM,H*R(.26,.40),R(520,700),{vx:(i-2.5)*H*.13,vy:-R(2,12),an:R(-.5,.5),de:a});racha(CX,CY,H*.75,110);
+ const N=11,B=Array.from({length:N},(_,i)=>({f:i/N*6.283+R(-.2,.2),r:R(.80,1.12),t:R(0,.30),h:R(.10,.92),w:(i%4===0?R(58,70):R(30,48))*(H/210),g:R(0,6),v:R(9,17)*um([1,-1]),q:R(0,12),i:i%3})),DUR=980;let fim=0,cai=0,ch=0,Q=null;const t0=performance.now()/1000;
+ const onde=(b,k,t)=>{const z=Math.max(0,Math.min(1,(k-b.t)/.40)),s=sua(z),an=b.f+t*(2.2+4.4*k)*1.2,R0=RX*b.r*(1.16-.26*k);return{x:CX+Math.cos(an)*R0,y:CY+Math.sin(an)*R0*.28-s*b.h*(HT-H*.12),z:Math.sin(an),s:z}};
+ naCamada(a,()=>{if(fim)return 1;const T=performance.now()/1000,t=T-t0,k=Math.min(1,t*1000/DUR);
+  if(!cai){const s=sua(Math.min(1,k*1.7));espiral(CX,CY,RX*2.7*s,T*9,{img:TT,ac:.30,a:.95*Math.min(1,k*3)});espiral(CX,CY-H*.10*s,RX*2.0*s,T*11+1,{img:TT,ac:.30,n:5,a:.7*Math.min(1,k*3)});B.map(b=>[b,onde(b,k,t)]).sort((u,v)=>u[1].y-v[1].y).forEach(([b,o])=>{const tapa=o.z<0&&Math.abs(o.x-CX)<RX*.55&&o.y>CY-H*.95;bloco(b,b.q+t*b.v,o.x,o.y,b.w*(.93+.16*o.z)*Math.min(1,o.s*3),tapa||!o.s?0:1)})}
+  else{espiral(CX,CY,RX*2.7,T*9,{img:TT,ac:.30,a:.95*(1-ch)});Q.forEach(b=>{const z=ch*ch*ch,s=Math.sin(Math.min(1,ch*1.5)*3.14)*H*.16;bloco(b,b.q+(t)*b.v,b.x0+(b.x1-b.x0)*z,b.y0+(b.y1-b.y0)*z-s*(1-z),b.w*(1+.12*z),1)})}});
+ let u=0;await anda(DUR,k=>{if(k-u>.2){u=k;treme(0)}corpo(a.m,a.dx*.03,2+R(-.5,.5),1.03);if(P.length<130)poe({k:'h',x:CX+R(-RX,RX),y:CY-R(0,10),vx:R(-1.8,1.8),vy:R(-1.2,-.2),w:R(14,30),c:'#6b4426',n:R(22,38)})});Cena.monstro(0,.05,.08);
+ const t=performance.now()/1000-t0;Q=B.map(b=>{const o=onde(b,1,t);return{...b,x0:o.x,y0:o.y,x1:CX+R(-RX*.5,RX*.5),y1:a.y2+R(-H*.12,H*.24)}});cai=1;await anda(330,k=>{ch=k});fim=1;toca('b3',Xa(a));
+ // depois do choque quicam, rolam no chão e somem
+ Q.forEach(b=>{let vx=R(-5,5)+(b.x1-CX)*.07,vy=R(-8,-2.5),x=b.x1,y=b.y1,q=b.q+t*b.v,m=0;const c=CY+R(-6,10)-b.w*.25;let vida=R(58,84),n=0;naCamada(a,()=>{const k=1-n/vida;if(++n>=vida)return 1;vy+=.55;x+=vx;y+=vy;if(y>c){y=c;vy*=-.36;vx*=.62;if(++m>3)vy=0}q+=vx*.11;bloco(b,q,x,y,b.w,k*3.2)})});
+ Cena.trava(85);await T(70);voltaD(a,id,.03,.03)}];
+// o choque dos golpes fortes: explosão grande no corpo de quem levou
+function estouraDrg(el,q,x,y,d){const r=$(q==='eu'?'eu':'ele')?.getBoundingClientRect(),H=Math.max(150,Math.min(260,(r?.height||150)*1.35)),f=Math.min(1.25,.92+d*.012),c=Math.min(fimDaArena()-12,y+H*.62);Cena.golpe(q,x,y,COR[el],Math.max(8,d*.8));treme(0);
+ if(el===1){filme('fogo',x+H*.20,y+H*.16,H*1.0*f,640,{atraso:60,an:2.1});filme('fogo',x-H*.24,y+H*.04,H*.95*f,620,{atraso:100,an:-1.3});filme('fogo',x,y-H*.04,H*1.42*f,760,{sobe:18,cresce:.10});toca('b1',.4,1,.72);
+  for(let i=0;i<34;i++){const an=R(-3.3,.2),v=R(3,11);poe({k:'s',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.16,c:um(['#ffd257','#ff9a3d','#ff5a24']),w:R(1.6,4),n:R(26,52)})}}
+ if(el===0){filme('agua',x,y,H*1.05*f,600,{atraso:70,an:2.4,vira:1});filme('agua',x,y,H*1.38*f,720);toca('b0',.4,1,.75);for(let i=0;i<30;i++){const an=R(-3,-.14),v=R(4,10);poe({k:'d',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.36,c:um(TOM[0]),w:R(2,5),n:R(28,48)})}}
+ if(el===2){filme('ar',x,y,H*1.55*f,640,{cresce:.2});filme('ar',x,y,H*.95*f,480,{atraso:70,an:1.1});faisca(x,y,'#d9fff6',18,8);toca('b2',.4,1,.75);poeira(x,c,8,70)}
+ if(el===3){filme('po',x-H*.22,y+H*.20,H*.95*f,640,{atraso:60,vira:1,an:.3});filme('po',x+H*.20,y+H*.22,H*.90*f,620,{atraso:110,an:-.3});filme('po',x,y+H*.04,H*1.6*f,800);toca('tremor',.4);for(let i=0;i<22;i++){const an=R(-3,-.14),v=R(3,9),m={i:um([0,1,2]),g:R(0,6)},w=R(9,20);let g=R(0,12);poe({k:'x',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.40,n:R(30,54),fn(p,k){g+=.5;if(p.y<c+4)quadro('pedra',m.i,p.x,p.y,w,{an:m.g+g*.4,a:k*3})}})}}}
