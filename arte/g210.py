@@ -1,0 +1,9 @@
+import json
+from PIL import Image
+from anel_perto import poe
+im=Image.open('dirf_121.png').convert('RGB');B=(116,285,306,475)
+c=im.crop(B).resize((640,640),Image.LANCZOS);k=640/190
+g=poe(c,(204-B[0])*k,(381-B[1])*k,66*k,-7,1.32);g.save('ap_g.png');g.save('../rasc.png')
+TR="Extreme close up of a finely crafted old ring worn at the base of an old wrinkled finger. Keep exactly the same ring shape, position and size and the same skin. The band and setting are polished antique gold in the upper half and dark gunmetal in the lower half, with fine engraved edges, four small claws, real metal reflections; one smooth oval cabochon gem split across the middle, upper half glowing milky pearl, lower half glossy black onyx, a bright highlight. Painterly realistic fantasy illustration, crisp focus, soft contact shadow on the skin."
+M="Painterly realistic fantasy illustration, close up. An old woman facing the viewer holds a tall vertical brown wooden staff in her right fist, thumb on top. Slender elegant elderly female hand with long thin fingers and thin wrist. Straight front view of the clenched fist pointing toward the viewer: the row of four knuckles is on the left edge, the long first segments of the four thin fingers face the viewer in the middle, stacked one above another, and the fingers bend away on the right. The forearm in a wide charcoal grey sleeve comes from behind and from the right. Bare fingers, no rings, no jewelry. Correct anatomy of a RIGHT hand: exactly four fingers and one thumb. Fine wrinkles, thin soft contours, crisp sharp focus, soft light from the upper left, plain flat light grey background, no text."
+json.dump([dict(o=f'fina_{s}.png',w=512,h=512,s=s,p=4,t=M) for s in(111,132)]+[dict(o='ap_1.png',w=512,h=512,s=141,p=4,t=TR,ref='ap_g.png')],open('l210.json','w'))
