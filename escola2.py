@@ -6,7 +6,7 @@ def r(a,b,n=1):
     global t;assert t.count(a)==n,(t.count(a),a);t=t.replace(a,b)
 def entre(a,b,novo):
     global t;i=t.index(a);j=t.index(b,i);assert t.count(a)==1,a;t=t[:i]+novo+t[j:]
-r('VERP=49','VERP=50')
+r('VERP=49','VERP=51')
 # lista das fases
 r("nome:'Magias e dados',d:'Qual elemento vence qual, e como lançar.'","nome:'Magias e dados',d:'Qual elemento vence qual, e como lançar.'")
 r("nome:'Mercado e manto',d:'Comprar, montar o ataque e a defesa.'","nome:'Mercado',d:'Comprar e ficar mais forte.'")
@@ -72,6 +72,25 @@ r("{bt:'Terminar'})}];\nasync function licao","""{bt:'Terminar'})},
 async function licao""")
 r("/* as quatro lições usam","/* as aulas usam")
 r("else if(a==='capa')capa();","else if(a==='capa')capa();else if(a==='escola'&&app.querySelector('.fim')){toca('toque');escolaJ()}")
+# o alvo cai no fim da aula, no golpe do aluno
+r("if(E.tut){for(const X of[E.eu,E.ele])X.vida=Math.max(X.vida,30);","if(E.tut){E.eu.vida=Math.max(E.eu.vida,30);if(!E.tut.mata)E.ele.vida=Math.max(E.ele.vida,30);")
+r("const AULA=[","""const alvo=v=>{E.ele.vida=E.ele.max=v;E.tut.mata=true},
+ tomba=async()=>{const e=Math.max(0,forte(E.eu));msg('<b>Você venceu o duelo</b>');toca('ganhou');queda('ele',e);await T(2600)};
+const AULA=[""")
+r("B.vida=B.max=160;await luta([6,2,4],[1,1,0]);","alvo(80);await luta([6,2,4],[1,1,1]);")
+r("await lanca('Agora lance.');\n  await fala(`É assim que se duela. A próxima","""await lanca('Agora lance.');
+  if(B.vida){await fala('Ele ainda está de pé. Vamos terminar juntos: a cor dele é de <b class="e1">Fogo</b>.');await luta([5,4,6],[1,1,1]);await magia(0,0,'Qual magia vence <b class="e1">Fogo</b>?','Quem vence Fogo é a Água.');await magia(1,0,'De novo.','Quem vence Fogo é a Água.');await magia(2,0,'E a última.','Quem vence Fogo é a Água.');await lanca('Agora termine o duelo.')}
+  await tomba();await fala(`Você venceu o seu primeiro duelo. A próxima""")
+r("await luta([5,4,3],[2,3,1],{v:true});","alvo(85);await luta([5,4,3],[2,3,1],{v:true});")
+r("  await fala('Você já sabe o bastante para jogar.","  await tomba();await fala('Mais um duelo vencido. Você já sabe o bastante para jogar.")
+r("A.vida=Math.min(A.vida,A.max-60);\n  await luta([5],[1]);await faz('Você está ferido. Beba a poção: não","A.vida=Math.min(A.vida,A.max-60);alvo(25);\n  await luta([5],[1]);await faz('Você está ferido. Beba a poção: não")
+r("  await fala('É isso: o manto","  await tomba();await fala('Duelo vencido. O manto")
+# quem perde é derrubado de verdade na cena: perde as forças, a magia o cobre e ele some na luz. Vale para aulas e lutas
+r("parte(e,x,y,14,90);faisca(x,y,COR[e],60,13);$(q).style.cssText='transition:all .7s;transform:translateY(110px) rotate(14deg);opacity:0';treme(1);if(E.fs!=null)return fimH","queda(q,e);if(E.fs!=null)return fimH")
+r("async function cai(q){",open('/tmp/claude-0/s/806285010649/scratchpad/queda.js.txt').read()+"async function cai(q){")
+r("async function abreArena(","async function abreArena(...z){if(usaGL())for(const q of['eu','ele'])Cena.desloca(q,0,0,1);return abreArena2(...z)}\nasync function abreArena2(")
+r("calmo?0:med?1100:850)","calmo?0:f.t==='licao'?850:g?2500:1300)");r("focus()},calmo?0:950)}\nasync function lutar","focus()},calmo?0:g?2500:1300)}\nasync function lutar")
+r("b.textContent=`Esperando ${n}`;const S=SALA;await troca('outra');if(SALA===S)comecaP()}},calmo?0:950)","b.textContent=`Esperando ${n}`;const S=SALA;await troca('outra');if(SALA===S)comecaP()}},calmo?0:g?2500:1300)")
 # prova
 r("/* prova: dez perguntas tiradas das quatro aulas. Nota 7 aprova; menos que isso volta para a primeira aula */","/* prova: duas perguntas de cada aula. Três certas aprovam; com menos, a pessoa revê a aula e refaz só o que errou */")
 r("{l:0,p:'O que acontece com quem vence no elemento?',o:['Soma 25 no golpe','Ganha uma carga','Ganha ouro'],x:'Quem vence soma 25 no golpe. Quem perde bate 25 a menos.'}","{l:0,p:'O que acontece com quem vence no elemento?',o:['Bate mais forte','Ganha ouro','Joga de novo'],x:'Quem vence no elemento bate bem mais forte.'}")
@@ -97,5 +116,5 @@ i=t.index("${!ok&&err.length?`<p>Reveja:");j=t.index("${ok&&novo?novaR()",i);t=t
 r("""<button class="go" data-a="mapa">${ok?'Ver o mapa':novo?'Voltar para a aula 1':'Voltar ao mapa'}</button>""","""${ok?'<button class="go" data-a="mapa">Ver o mapa</button>':`${err.map(l=>`<button class="go" data-fase="${l}">Rever a aula ${l+1}</button>`).join('')}<button class="go2" data-fase="${i}">Refazer o que errei</button><button class="leve" data-a="mapa">Voltar ao mapa</button>`}""")
 # nas duas aulas básicas a tela mostra só o que a aula ensina
 r("await AULA[l]();fimH(true)}","app.querySelector('.jogo').classList.toggle('basica',l<2);await AULA[l]();fimH(true)}")
-r("</style>",".jogo.basica .extra{display:none}.jogo.basica .merc .ct:has(.cb[data-p^=l]){display:none}.jogo.basica #msg{font-size:0}.jogo.basica #msg>b{font-size:22px}.nota b{line-height:1;padding-top:4px}.fim .go2{width:max-content;max-width:100%;padding-inline:22px}\n</style>")
+r("</style>",".vito{position:absolute;z-index:9;translate:-50% -50%;pointer-events:none;display:grid;place-items:center;animation:vitoS .35s 1.95s both}.vito>*{grid-area:1/1}.vito b{font:700 clamp(76px,25vw,112px)/1 Teko,sans-serif;padding-top:.12em;letter-spacing:.01em;color:#ffe9a8;background:linear-gradient(#fffbe6 18%,#ffd663 52%,#c9851f 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #4a2205) drop-shadow(0 0 2px #2b1200) drop-shadow(0 6px 16px #000b);animation:vitoB .5s cubic-bezier(.2,1.6,.4,1) both}.vito i{width:var(--w);height:clamp(70px,20vw,100px);background:radial-gradient(closest-side,#1a0c02d9,#1a0c0299 55%,#0000);animation:vitoI .4s ease-out both}@keyframes vitoB{from{opacity:0;transform:scale(2.3)}60%{opacity:1}}@keyframes vitoI{from{opacity:0;transform:scaleX(.2)}}@keyframes vitoS{to{opacity:0}}@media(prefers-reduced-motion:reduce){.vito,.vito *{animation:none}}.jogo.basica .extra{display:none}.jogo.basica .merc .ct:has(.cb[data-p^=l]){display:none}.jogo.basica #msg{font-size:0}.jogo.basica #msg>b{font-size:22px}.nota b{line-height:1;padding-top:4px}.fim .go2{width:max-content;max-width:100%;padding-inline:22px}\n</style>")
 open(F,'w').write(t)
