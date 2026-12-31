@@ -37,7 +37,7 @@ r("const f3=(mo.dano+6)*3;msg(","requestAnimationFrame(()=>requestAnimationFrame
 r("const f3=(mo.dano+6)*3;msg(",'''const f3=M.piorD(mo),fs=M.forcaD(mo);msg(mo.ar?`<b style="color:${d.cor}">O sopro forte vem agora</b>Tira de ${fs+1} a ${fs+6} de cada um, antes das defesas.${B.vida<=f3?' Ele pode cair.':A.vida<=f3?' Você pode cair.':''}`:''')
 r("const f=mo.dano+1+Math.floor(fd()*6);await sopro(mo);",'''if(M.puxaD(mo,P,i)){msg(`<b style="color:${d.cor}">${nm} puxou o ar</b>O próximo golpe dele é o sopro forte. Preparem-se.`);E.res[i][2].push('<i class="sgl">puxou o ar</i>');colunas();await puxaAr(mo);await T(900);break}const fo=!!mo.ar,f=M.soltaD(mo)+1+Math.floor(fd()*6);arD(mo);if(fo)msg(`<b style="color:${d.cor}">O sopro forte</b>`);await sopro(mo,fo);''')
 r("Contra ele, pode beber quantas poções quiser.</p>`]","Contra ele, pode beber quantas poções quiser.</p>`],['O sopro forte',`<p>No terceiro dado o dragão puxa o ar em vez de atacar, e a boca dele fica acesa.</p><p>O golpe seguinte é um sopro duas vezes mais forte, ou até um pouco mais. Guarde o Primordial ou o Revide para essa hora, cuide da vida dos dois, ou derrube o dragão antes.</p>`]")
-r("</style>",""".res .sgl{white-space:normal!important;margin-left:0!important;display:block;line-height:1.15}
+r("</style>",""".res .sgl{white-space:normal!important;line-height:1.15}
 .regd li{padding-block:7px!important}
 @media(orientation:portrait) and (max-height:740px){.jogo:has(.plc) .passos{margin-bottom:1px!important}.jogo:has(.plc) .extra{margin-top:3px!important}.jogo:has(.plc) .magias:has(+.extra) .mag{min-height:42px!important}}
 </style>""")

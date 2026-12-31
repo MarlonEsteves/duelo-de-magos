@@ -1,6 +1,10 @@
 # site fora do Claude: copia o jogo pronto e troca só a ponte do PVP e os textos que falam da conta
 import shutil,os
 O='/home/user/duelo/';D='/home/user/duelo_site/';S='/tmp/claude-0/s/806285010649/scratchpad/'
+import hashlib
+SELO=hashlib.sha256(b''.join(open(O+f,'rb').read() for f in('index.html','regras.js','cena.js'))).hexdigest()
+# trava: só sai versão que passou inteira pela conferência das telas (vigia.sh)
+assert os.path.exists(S+'vigia.ok') and open(S+'vigia.ok').read().strip()==SELO,'NÃO CONFERIDO: rode vigia.sh antes de atualizar'
 os.makedirs(D,exist_ok=True)
 for p in['arte','ef','som']:shutil.copytree(O+p,D+p,dirs_exist_ok=True)
 for f in['regras.js','cena.js']:shutil.copy(O+f,D+f)
