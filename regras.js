@@ -433,11 +433,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // a luta vai até o monstro cair ou o mago fugir. mo.h = ataques já usados. Fugiu: até metade do ouro básico, conforme o dano
  // ---- dragão: elemento neutro, os dois magos juntos. Celestial aguenta mais, Abissal bate mais. Os dois entram com a vida cheia e cada um volta com o prejuízo: perdeu metade na luta, fica com metade da vida que tinha
  RDRAG:11,DRAG:{celestial:{golpes:10,fr:.125,nome:'Dragão Celestial'},abissal:{golpes:8,fr:.16,nome:'Dragão Abissal'}},DOURO:75,DXP:14,DPR:{celestial:{dano:{escudo:1},fim:{refl:1},menos:{primo:1},apoio:{cura:1}},abissal:{dano:{esca:10},fim:{carga:3},menos:{selo:1},apoio:{ouro:80}}},DRJ:[.02,.08,.2],GRR:[0,1,6,11,16],CDSR:50,CDEX:70,SGV:200,SGA:30,SGC:10,VDR:.35,MDR:1.5,
- DRDA:3,DRDD:3,DRDV:[0,.13,.36],ben(X){return X.antesD?X.ben||0:0},
+ DRDA:3,DRDD:3,DRDV:[0,.05,.26],ben(X){return X.antesD?X.ben||0:0},
  regaD(P,mo){const g=[0,0];P.forEach((X,k)=>{if(X.cam==='clerigo'&&X.vida>0)g[k]+=this.curaL(X)});P.forEach((X,k)=>{if(X.cam!=='druida'||X.vida<=0)return;P.forEach((Y,j)=>{if(Y.vida<=0)return;const v=Math.min(Y.max-Y.vida,this.pcl(X,this.DRUC));Y.vida+=v;g[j]+=v;if(j!==k)mo.st.cura[k]+=v})});return g},
  ehDragao(rod){return rod===this.RDRAG},
  sorteia(rnd=Math.random){return rnd()<.5?'celestial':'abissal'},
- dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B))*(1+this.DRDV[A.ben]));return{dr:tipo,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
+ dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B))*(1+this.DRDV[A.ben]));return{dr:tipo,sf:A.jo||B.jo?this.SOPH:this.SOPF,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
  // o golpe do dragão pega os dois com a mesma força; cada um reduz com o que preparou
  sofre(X,f){let g=Math.max(1,f-this.defCl(X)-this.ben(X)*this.DRDD),bl=false,volta=0;if(X.meia)g=Math.ceil(g*(1-X.meia)-1e-9);g=this.terra(X,g);if(this.cobre(X))return{leva:0,epl:g,bl,volta,cou:0};if(X.primo&&g>this.limP(X))return{leva:0,bl:true,volta,cou:0};if(X.refl&&g>1){volta=this.volE(g,X);g-=volta}const luz=this.gastaL(X,g);g-=luz;const lv=this.voltaL(luz,X);volta+=lv;const cou=Math.min(X.cour||0,g);return{leva:g-cou,bl,volta,cou,luz,lv}},
  // fere o dragão e devolve o que saiu; k = quem bateu
@@ -485,8 +485,16 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // devolve quem lutou abaixo da própria força (0 ou 1), ou -1
  perdeDragao(A,B,mo){const f=this.esforco(mo),q=f.findIndex(v=>v<this.SABO);[A,B].forEach((X,k)=>{const v=X.antesD.p,c=X.antesD.c;X.antesD.f=1;this.sai(X);X.cargas=c;const p=q<0?this.PIG:q===k?this.PMO:1;X.ouro=q<0?Math.floor(X.ouro/2):q===k?0:X.ouro;X.vida=Math.max(1,Math.round(X.max*v*p))});return q},
  // o computador no dragão: prepara escudo, bebe e socorre
- preparaD(X,mo){this.classeMo(X);this.usa(X,'primo')||this.usa(X,'refl')},
- apoiaD(X,Y,mo,k){const pior=mo.dano+6,ev=[];for(let z=0;z<3&&X.pocoes.length;z++){if(X.vida<=pior*2&&X.vida<=Y.vida)ev.push(['bebe',this.bebe(X)]);else if(Y.vida<=pior*3&&Y.vida<X.vida)ev.push(['socorre',this.socorre(X,Y,mo,k)]);else if(X.max-X.vida>=this.qual(X)*4&&Y.vida>pior*4)ev.push(['bebe',this.bebe(X)]);else break}return ev},
+ SOPF:2.4,SOPH:2,
+ // puxa o ar no terceiro dado, a não ser que um golpe comum já derrube alguém
+ puxaD(mo,P,i){if(i!==2||mo.ar||mo.vida<=0||P.some(X=>X.vida+(X.cour||0)+(X.luz||0)<=mo.dano+3))return false;mo.ar=1;return true},
+ // força do próximo golpe, sem contar o dado; soltaD devolve a força e gasta o ar
+ forcaD(mo){return Math.round(mo.dano*(mo.ar?mo.sf||this.SOPF:1))},soltaD(mo){const f=this.forcaD(mo);mo.ar=0;return f},
+ // o maior estrago que os três próximos golpes podem fazer em cada um
+ piorD(mo){return mo.ar?this.forcaD(mo)+mo.dano+12:mo.dano*2+12},
+ // o computador guarda o escudo para o sopro forte, ou usa antes se a vida estiver no fim
+ preparaD(X,mo){this.classeMo(X);if(mo.ar||X.vida<=this.piorD(mo))this.usa(X,'primo')||this.usa(X,'refl')},
+ apoiaD(X,Y,mo,k){const pior=Math.ceil(this.piorD(mo)/3),ev=[];for(let z=0;z<3&&X.pocoes.length;z++){if(X.vida<=pior*2&&X.vida<=Y.vida)ev.push(['bebe',this.bebe(X)]);else if(Y.vida<=pior*3&&Y.vida<X.vida)ev.push(['socorre',this.socorre(X,Y,mo,k)]);else if(X.max-X.vida>=this.qual(X)*4&&Y.vida>pior*4)ev.push(['bebe',this.bebe(X)]);else break}return ev},
  magiasD(X,O,v,mo,rod,n){return this.especial(X,O,v,this.cacador(v,X,mo,1),mo,rod,1)},
  entrega(mo){return mo.vida>0&&mo.dono?{ouro:this.OUROM,xp:0,cri:this.CRIM}:null},
  premio(mo){const z=this.lugar.feras,g0=this.premioB(mo);if(z)for(const q in g0)g0[q]=Math.round(g0[q]*z);return g0},
