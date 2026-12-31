@@ -1,0 +1,9 @@
+// rodada por rodada: vida, dano, vantagem que vira vitória, viradas
+const M=require(process.env.RJ);const L=[];const mg=M.mago;M.mago=function(...a){const X=mg.apply(this,a);L.push(X);return X};
+let R=null;const fecha=r=>{(r.A.H=r.A.H||[]).push([r.A.vida,r.B.vida,...r.g,...r.d,r.m])};
+const ap=M.aplica;M.aplica=function(v,a,b,A,B,c1,c2,vb){const r=ap.apply(this,arguments);if(R&&(R.A!==A||R.B!==B)){fecha(R);R=null}if(!R)R={A,B,g:[0,0],d:[0,0],m:0};const de=r.eu+(r.cou_eu||0),dl=r.ele+(r.cou_ele||0);R.d[0]+=de;R.d[1]+=dl;R.m=Math.max(R.m,de,dl);if(r.g)R.g[r.g==='eu'?0:1]++;return r};
+const fr=M.fimRodada;M.fimRodada=function(X){if(R&&X===R.A){fecha(R);R=null}return fr.apply(this,arguments)};
+process.on('exit',()=>{if(R)fecha(R);const P=[];for(let i=0;i+1<L.length;i+=2){const A=L[i],B=L[i+1];if(A.H&&!(A.vida>0)!==!(B.vida>0))P.push([A.H,A.vida>0])}const md=l=>l.reduce((a,b)=>a+b,0)/(l.length||1);
+console.log('partidas',P.length);for(const n of[1,2,3,5,7,10,12]){const V=P.filter(p=>p[0].length>=n),h=V.map(p=>p[0][n-1]);const D=V.filter(p=>p[0][n-1][0]!==p[0][n-1][1]),li=D.filter(p=>(p[0][n-1][0]>p[0][n-1][1])===p[1]).length/D.length;const G=V.filter(p=>p[0][n-1][2]!==p[0][n-1][3]),ge=G.filter(p=>(p[0][n-1][2]>p[0][n-1][3])===p[1]).length/G.length;
+console.log('rod',n,'| em jogo',(100*V.length/P.length).toFixed(0)+'%','| dano por mago na rodada',md(h.flatMap(x=>[x[4],x[5]])).toFixed(0),'pior 5%',(q=>q.sort((a,b)=>a-b)[q.length*.95|0])(h.flatMap(x=>[x[4],x[5]])),'| vida média',md(h.flatMap(x=>[x[0],x[1]])).toFixed(0),'| diferença de vida',md(h.map(x=>Math.abs(x[0]-x[1]))).toFixed(0),'| na frente vence',(100*li).toFixed(0)+'%','| quem venceu mais elementos nesta rodada vence',(100*ge).toFixed(0)+'%')}
+let v=0;for(const[H,w]of P)if(H.some(x=>w?x[1]-x[0]>=80:x[0]-x[1]>=80))v++;console.log('viradas de 80+ de vida',(100*v/P.length).toFixed(0)+'%')});module.exports=M;

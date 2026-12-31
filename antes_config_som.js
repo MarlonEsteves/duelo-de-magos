@@ -1,0 +1,13 @@
+/* som: gravações de domínio público, misturadas ao vivo com eco de arena, lado da tela e variação de tom. Sem os arquivos, cai no som sintético */
+const SONS=['c0','c1','c2','c3','v0','v1','v2','v3','b0','b1','b2','b3','m00','m01','m02','m10','m11','m12','m20','m21','m22','m30','m31','m32','raio','pena','asa','passo','garra','tornado','tremor','feixe','sopro','dado','moeda','carta','bom','ganhou','perdeu','escudo','morre'],BUF={};let mesa=null,fundoSom=null;
+const VOL={toque:.5,dado:.5,moeda:.5,carta:.28,bom:.4,ganhou:.6,pena:.35,asa:.6,passo:.8,c0:.45,c1:.45,c2:.45,c3:.5};
+function ligaSom(){if(mesa||!som)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume?.();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;c.attack.value=.004;c.release.value=.2;c.connect(ac.destination);
+ const n=ac.sampleRate*1.7|0,i=ac.createBuffer(2,n,ac.sampleRate);for(const k of[0,1]){const d=i.getChannelData(k);for(let j=0;j<n;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/n,3.2)}const eco=ac.createConvolver(),ge=ac.createGain();eco.buffer=i;ge.gain.value=.3;eco.connect(ge);ge.connect(c);mesa={c,eco};
+ const pega=n=>fetch(`som/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((s,f)=>ac.decodeAudioData(b,s,f))).then(b=>{BUF[n]=b});for(const n of SONS)pega(n).catch(()=>{});
+ pega('ambiente').then(()=>{fundoSom=ac.createGain();fundoSom.gain.value=som?.5:0;const s=ac.createBufferSource();s.buffer=BUF.ambiente;s.loop=true;s.connect(fundoSom);fundoSom.connect(c);s.start()}).catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',ligaSom);addEventListener('keydown',ligaSom);
+document.addEventListener('visibilitychange',()=>{if(ac&&mesa)document.hidden?ac.suspend?.():ac.resume?.()});
+const tocaSint=toca,SINT={c0:'v0',c1:'v1',c2:'v2',c3:'v3',asa:'pena',garra:'b2',tornado:'v2',tremor:'b3',feixe:'raio',sopro:'v1',carta:'pena',escudo:'bom',morre:'perdeu'};
+// x = onde na tela (0 a 1); v = volume; r = tom
+toca=function(n,x=.5,v=1,r=1){if(fundoSom)fundoSom.gain.value=som?.5:0;window.__som?.push([performance.now(),n,x,v*(VOL[n]??.85),r]);if(!som)return;if(!mesa||!BUF[n]){const k=/^m\d\d$/.test(n)?(/m00|m12|m20/.test(n)?'grito':'rugido'):SINT[n]||n;return tocaSint(k)}
+ if(ac.state==='suspended')ac.resume();const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF[n];s.playbackRate.value=r*(.95+Math.random()*.1);g.gain.value=v*(VOL[n]??.85);s.connect(g);let u=g;if(ac.createStereoPanner){u=ac.createStereoPanner();u.pan.value=(x-.5)*1.1;g.connect(u)}u.connect(mesa.c);if(!/toque|dado|moeda|carta|bom/.test(n))u.connect(mesa.eco);s.start()};

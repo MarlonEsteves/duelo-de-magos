@@ -1,0 +1,4 @@
+(async()=>{const{b,p}=await require('./baseI.js')(390,844,{f:16});const er=[];p.on('pageerror',e=>er.push(e.message));const ev=s=>p.evaluate(s=>EV(s),s),W=t=>p.waitForTimeout(t),v=()=>ev("JSON.stringify([querTema,...Object.entries(temas).map(([n,x])=>n+' '+x.g?.gain.value.toFixed(3))])");
+await ev("H.nome='Ana';H.j=M.jornadaDe(H.f-LIC,FORTES());delete H.novo;guardaH();telaIni();0");await p.mouse.click(5,400);await W(3500);console.log('título',await v());await p.click('[data-a=capa]');await W(1500);console.log('menu',await v());
+const q=await p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t<2000?requestAnimationFrame(f):r(n/2)};f()}));console.log('quadros/s',q);
+await p.click('[data-a=historia]');await W(4000);console.log('mapa',await v());await ev('fase(16);0');await W(5000);console.log('luta',await v(),er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

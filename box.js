@@ -1,0 +1,4 @@
+const[W,H]=process.argv[2].split('x').map(Number),F=+process.argv[3];(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:45});const w=ms=>p.waitForTimeout(ms);
+await X("raca='mago';H={f:45,j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste'};H.j=M.jornadaDe(9,FORTES());H.j.cam='guardiao'");
+await X(`fase(${F})`);await w(1500);await X("Object.assign(AUC,{vel:3});auLiga(true)");const vi={};for(let i=0;i<260&&Object.keys(vi).length<7;i++){const k=await V("(E.fase||'?')+(E.mon?'_m':'')");if(!vi[k]){await w(150);vi[k]=await V("app.className+' :: '+[...app.querySelector('.arena').parentElement.children].map(x=>x.tagName+'.'+x.className+'#'+x.id+' '+Math.round(x.getBoundingClientRect().top)+'+'+Math.round(x.offsetHeight)).join(' | ')")}await w(80)}
+for(const k in vi)console.log(W,H,k,vi[k]);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

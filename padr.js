@@ -1,0 +1,5 @@
+// toda fase: arena e tamanho das figuras. node padr.js LxA de ate
+const[W,H]=process.argv[2].split('x').map(Number),A=+process.argv[3],B=+process.argv[4];(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:31});const w=ms=>p.waitForTimeout(ms);
+await X("raca='mago';H={f:31,j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste'};H.j=M.jornadaDe(5,FORTES());H.j.cam='guardiao'");
+for(let i=A;i<B;i++){const t=await V(`FASES[${i}]?.t`);if(!t)break;await X(`GER++;toque=null;fase(${i})`);await w(2600);const m=await V("JSON.stringify([nomeF(FASES[E.fs]),FASES[E.fs].t,E.luta,(r=>[r.width|0,r.height|0])(app.querySelector('.arena').getBoundingClientRect()),...['eu','ele','mon'].map(q=>{const r=$(q)?.getBoundingClientRect();return r?[q,r.left|0,r.top|0,r.width|0,r.height|0]:0})])").catch(e=>e.message.slice(0,80));console.log(i,m);await p.screenshot({path:`pd${W}_${String(i).padStart(2,0)}.png`})}
+await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

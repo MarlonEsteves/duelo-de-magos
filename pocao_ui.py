@@ -1,0 +1,10 @@
+F='/home/user/duelo/index.html';t=open(F).read()
+def r(a,b,n=1):
+    global t;assert t.count(a)==n,(t.count(a),a);t=t.replace(a,b)
+r("p=X.pocoes[0],pt=","p=M.qual(X),pd=p&&M.podeBeber(X),pa=E.mon?.dr?M.qual({pocoes:X.pocoes,vida:E.ele.vida,max:E.ele.max}):0,pt=")
+r("""data-c="pocao" ${es&&p&&X.vida<X.max?'':'disabled'}>${POCAO}<span>${p?`Beber +${p}`:'Poção'}<small>${p?`você tem ${X.pocoes.length}`:'nenhuma'}</small>""","""data-c="pocao" ${es&&pd&&X.vida<X.max?'':'disabled'}>${POCAO}<span>${pd?`Beber +${p}`:'Poção'}<small>${pd?`você tem ${X.pocoes.length}`:p?'já bebeu':'nenhuma'}</small>""")
+r("<small>${p?`+${p} de vida`:'sem poção'}</small>","<small>${pa?`+${pa} de vida`:'sem poção'}</small>")
+r("poção: cura ${c.cura} de vida na luta","poção: cura ${c.cura} de vida, uma por rodada")
+r("<b>Tempestade: todos os dados valem +${E.bon}</b>Aumenta a cada rodada, para os dois.","<b>Força do dragão: todos os ataques +${E.bon}</b>Aumenta a cada rodada, para os dois.")
+r("async function rodada(){E.rod++;","async function rodada(){E.rod++;E.bon=0;")
+open(F,'w').write(t)

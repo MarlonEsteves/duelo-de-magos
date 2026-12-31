@@ -1,0 +1,5 @@
+(async()=>{const er=[];const{b,p}=await require('./baseI.js')(390,780,{f:0});p.on('pageerror',e=>er.push(e.message));const ev=s=>p.evaluate(s=>EV(s),s),W=t=>p.waitForTimeout(t),S=n=>p.screenshot({path:n+'.png'});
+await ev("H={f:13,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],fl:[],pe:[],nome:'T',j:null};H.j=M.jornadaDe(3,FORTES());H.j.cam=null;H.j.pb=0;H.an=null;console.log(1);0");
+await ev("mapa();0");await W(500);console.log('antes',await ev("app.innerText.slice(0,80)"));
+await ev("H.j.pb=1;venceF(13);mapa();0");await W(900);await S('cl1');await p.click('.falaq .go');await W(1200);await S('cl2');console.log('depois',await ev("app.innerText.replace(/\\n+/g,' / ').slice(0,300)"));
+await ev("H.vl=[];H.f=5;H.fl=[];H.j.cam=null;H.j.pb=0;H.j.nj=1;fase(8);0");await W(2500);await S('cl3');await ev("H.f=28;H.j.cam='druida';H.vl=['vter','var','vfog','vagu'];fase(14);0");await W(2500);await S('cl4');console.log(er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,500));process.exit(1)})

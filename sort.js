@@ -1,0 +1,2 @@
+(async()=>{const{b,p,X,V}=await require('./base.js')(390,700,{f:24});console.log(await V(`(()=>{const o=PV,r={},q={};const conta=(k,v)=>r[k]=(r[k]||0)+(v==='celestial');for(let i=0;i<4000;i++){conta('solo',M.sorteia(sorteP('qual')))}
+E={rod:9,final:false};for(let i=0;i<4000;i++){const s=(typeof SEMEN==='function'?SEMEN():'')+[Math.random().toString(36).slice(2,8)][0];PV={s};conta('pvp',M.sorteia(sorteP('qual')))}for(let i=1000;i<5000;i++){PV={s:String(i)};conta('cod',M.sorteia(sorteP('qual')))}PV=o;return JSON.stringify(r)})()`));await b.close()})()

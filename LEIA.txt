@@ -1,0 +1,1 @@
+Peças de montagem do jogo: tudo.sh junta os pedaços e gera index.html, regras.js e cena.js. Os outros .js são testes.

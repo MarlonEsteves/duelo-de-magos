@@ -1,0 +1,2 @@
+(async()=>{for(const [f,vl] of [[5],[6],[7],[8],[10],[14]].map(x=>x)){}
+const{b,p}=await require('./baseI.js')(390,780,{f:0});const ev=s=>p.evaluate(s=>EV(s),s);let n=0;for(const f of [10,12,14,16,18,20,22,24,27]){await ev(`H={f:28,vl:['vter','var','vfog','vagu'],fl:[],pe:[],nome:'T',j:null};H.j=M.jornadaDe(3,FORTES());fase(${f});0`);await p.waitForTimeout(2200);await p.screenshot({path:`ar${n++}.png`,clip:{x:0,y:0,width:390,height:300}})}await b.close()})()

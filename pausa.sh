@@ -1,0 +1,3 @@
+# roda testes com o pintor parado e sempre solta no fim: pausa.sh "cmd" "cmd"...
+P=$(pgrep -f "lote.py l3"); kill -STOP $P 2>/dev/null; trap 'kill -CONT $P 2>/dev/null' EXIT
+for c in "$@"; do timeout 57 bash -c "$c" & done; wait

@@ -1,0 +1,2 @@
+(async()=>{const{b,p}=await require('./base.js')(390,700,{f:16});const ev=s=>p.evaluate(s=>EV(s),s);await p.waitForTimeout(500);
+console.log(await ev(`(()=>{const o=[0,0,0];const S=JSON.stringify(MU);for(let i=0;i<400;i++){MU=JSON.parse(S);const t0=Date.now();MU.d['saque/sim-kael']={por:'eu',nome:'x',g:5,t:t0};for(let k=1;k<=24;k++)for(const id in MU.s)passoS(id,MU.s[id],t0+k*PASM);const q=MU.d['saque/sim-kael'];o[!q?0:q.por==='eu'?1:2]++}MU=JSON.parse(S);return 'livre, ainda meu, invadido de novo por outro: '+o})()`));await b.close()})()

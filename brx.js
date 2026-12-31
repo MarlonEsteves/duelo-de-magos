@@ -1,0 +1,7 @@
+// Bruxo na tela: node brx.js LxA pref
+const[W,H]=process.argv[2].split('x').map(Number),pr=process.argv[3];(async()=>{const{b,p,X,V}=await require('./base.js')(W,H,{f:9});const er=[];p.on('pageerror',e=>er.push(e.message));const w=ms=>p.waitForTimeout(ms),ph=n=>p.screenshot({path:`brx_${pr}_${n}.png`});await w(300);await X("lutar(1)");await w(2500);
+const tr=async(m,s)=>{for(const e of m){await p.click(`[data-e="${e}"]`);await w(80)}if(s){await p.click('[data-c=sac]');await w(200)}};
+await X("GER++;toque=null;tiraBal();for(const X of[E.eu,E.ele]){Object.assign(X,{level:4,nv:[0,4,0,0],nc:[0,5,0,0],atk:[2,12,2,2],cam:'bruxo',cargas:[]});X.max=X.vida=1000}E.ele.cam='necromante';E.ele.mrc=2;E.rod=9;E.mon=null;rola().then(joga)");await w(2600);await ph(0);
+await tr([1,1,1],1);await ph(1);console.log('duelo antes',await V("[E.sac,E.ele.vida,E.ele.mrc]+''"));await p.click('.pe .go');for(let i=0;i<14;i++){await w(420);if(i%2===1)await ph('r'+i)}await w(7000);console.log("duelo depois",await V("[E.ele.vida,E.ele.mrc]+''"));await ph(2);
+await X("GER++;toque=null;tiraBal();E.solo=1;E.fera=M.monstro(2,2,9);E.fera.vida=E.fera.max=400;E.eu.vida=1000;caca()");await w(3500);await tr([1,1,1],0);await ph(3);await p.click('.pe .go');await w(7000);await ph(4);console.log('monstro',await V("[E.mon&&E.mon.vida,E.mon&&E.mon.mrc]+''"));
+console.log('erros',er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,400));process.exit(1)})

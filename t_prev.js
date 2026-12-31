@@ -1,0 +1,2 @@
+// o número da tela tem de bater com o golpe que sai, na terceira posição do Arcanista
+const M=require('/home/user/duelo/regras.js');let ruim=0;for(let n=0;n<3000;n++){const A=M.mago(),B=M.mago();A.vida=B.vida=B.max=9999;A.cam=M.CAMINHOS[n%4];A.level=3+n%4;A.atk=[0,1,2,3].map(()=>Math.random()*30|0);const e=Math.random()*4|0;for(let i=0;i<3;i++){A.pos=i;const pr=M.bate(4,0,e,A,{def:[0,0,0,0],cam:null});A.pos=i?i-1:null;const q=M.aplica(4,e,(e+1)%4,A,B);if(Math.abs(q.ele+(q.cou_ele||0)-M.VEL-pr)>0&&!B.pedra)ruim++}M.guarda(A,[0,0,0],[1,1,1])}console.log('prévia errada',ruim)

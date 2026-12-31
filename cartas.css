@@ -1,0 +1,20 @@
+/* carta pintada: a arte ocupa a carta toda, texto embaixo sobre sombra */
+.carta button.m.pint{background:linear-gradient(#0000 40%,#050d12cc 62%,#050d12 80%),var(--a) 50% 0/auto 78% no-repeat,#070b12;color:#fff8e6;text-shadow:0 2px 3px #000;align-content:end;padding:4px 6px 6px}
+.carta button.m.pint .nm{color:#ffe9b0}.carta button.m.pint small{color:#e6efe9;opacity:1}
+.carta button.m.pint .gr{position:absolute;top:5px;left:7px;font-size:32px;color:#ffd663}
+.carta button.m.d.pint{background:linear-gradient(90deg,#050d1200 35%,#050d12c9 78%),var(--a) 50% 42%/cover no-repeat;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:4px 9px 2px 4px}
+.carta button.m.d.pint svg{display:none}.carta button.m.d.pint span{font-size:42px;line-height:.85}.carta button.m.d.pint small{font-size:19px;color:var(--c)}
+.carta button.m.d.pint:only-of-type{background:linear-gradient(#0000 40%,#050d12e0 82%),var(--a) 50% 0/cover no-repeat;align-items:center;justify-content:flex-end;padding:4px 6px 8px}.carta button.m.d.pint:only-of-type span{font-size:50px}
+.carta button.m.d.pint+.m.d.pint{border-top:2px solid #d3a04c}
+.carta:has(.pint){border:3px solid #d3a04c;background:#050d12;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #5e3d14,0 7px 14px #0009}.carta.sel:has(.pint){border-color:#fff;box-shadow:0 0 0 3px #ffd663,0 0 22px #ffd66399}
+.carta:has(.pint) .p{white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px;background:linear-gradient(#f4cf6a,#b9832a);color:#241400;font-size:24px;border-top:1px solid #fff3}.carta:has(.pint) .p::before{content:"";width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe0,#e9a92c 60%,#8a5711);box-shadow:0 0 0 1.5px #5e3d14;margin-top:-3px}
+.loja button.lp{background:linear-gradient(90deg,#0000 0,#0d3038 36%),var(--a) -14px 32%/96px auto no-repeat,#0d3038}.loja button.lp svg{opacity:0;width:44px}
+/* caminhos: retrato de cada um */
+.cam .mag.pint{background:linear-gradient(#0000 38%,#050d12e6 74%,#050d12),var(--a) 50% 12%/cover no-repeat;height:clamp(118px,23vh,190px);align-content:end;border:2px solid currentColor;padding:6px!important;grid-template-columns:1fr!important;text-align:center}.cam .mag.pint span{color:inherit;text-shadow:0 2px 3px #000;font-size:24px}.cam .mag.pint small{color:#fff!important}.cam .mag.pint[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 22px currentColor}
+@media (orientation:landscape) and (max-height:540px){.cam:has(.pint){grid-template-columns:repeat(4,minmax(0,1fr))!important}.cam .mag.pint{height:46vh}.cam .mag.pint span{font-size:20px}}
+.carta button.m.pint small{font-size:13px;line-height:1.1}.carta button.m.pint .nm{font-size:22px;line-height:.9}.carta button.m.pint .nm.lg{font-size:20px}
+@media(min-height:661px){.carta button.m.pint small{font-size:14.5px}.carta button.m.pint .nm{font-size:25px}.carta button.m.pint .nm.lg{font-size:23px}}
+/* a bag e os cajados usam as mesmas pinturas */
+.lugares button.pint{background:linear-gradient(#0000 45%,#050d12e6 82%),var(--a) 50% 20%/cover no-repeat!important;color:#fff!important;border:2px solid #d3a04c;box-shadow:none!important}.lugares button.pint svg{visibility:hidden}.lugares button.pint span{text-shadow:0 1px 3px #000}.lugares button.pint[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #ffd663!important}.lugares button.vz.pint{filter:grayscale(.85) brightness(.5);border-color:#fff2}
+@media (orientation:landscape) and (max-height:540px){.mercado .carta{height:clamp(150px,49vh,190px)}.carta:has(.pint) .p{font-size:20px;padding:3px 4px 1px}.mercado .carta button.m.pint small{font-size:12.5px}.mercado .carta button.m.d.pint:not(:only-of-type) span{font-size:32px}.mercado .carta button.m.d.pint:not(:only-of-type) small{font-size:16px}}
+@media (orientation:landscape) and (max-height:540px){.mercado>div:not(.prox){position:relative}.mercado .quem{position:absolute;left:0;right:0;bottom:-15px;display:flex;justify-content:center;gap:6px;font-size:15px;line-height:1;margin:0;padding:0}.mercado .quem em{margin:0;padding:0;line-height:1}.loja{margin-top:17px!important}}

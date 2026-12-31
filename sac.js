@@ -1,0 +1,7 @@
+const[W,H]=process.argv[2].split('x').map(Number),pr=process.argv[3]||'';(async()=>{const{b,p,X,V}=await require('./base.js')(W,H,{f:9});const w=ms=>p.waitForTimeout(ms),ph=n=>p.screenshot({path:`sac_${W}_${n}.png`});await w(300);await X("lutar(1)");await w(2500);
+await X("GER++;toque=null;tiraBal();for(const X of[E.eu,E.ele]){Object.assign(X,{level:4,nv:[0,4,0,0],nc:[0,5,0,0],atk:[2,12,2,2],cam:'feiticeiro',cargas:[4]});X.max=X.vida=1000}E.rod=9;window.SO=M.sacSo;M.sacSo=(a,b,v,m)=>m.findIndex(e=>e<4);E.mon=null;rola().then(joga)");await w(2600);
+await ph(0);await p.click('[data-e="1"]');await w(200);const a=await V("document.querySelector('[data-e=\"1\"] b').textContent");await p.click('[data-c=sac]');await w(250);const c=await V("document.querySelector('[data-e=\"1\"] b').textContent+' sac '+E.sac");await ph(1);
+await p.click('[data-c=sac]');await w(150);const d=await V("E.sac");await p.click('[data-c=sac]');await p.click('[data-e="1"]');await p.click('[data-e="0"]');await w(200);await ph(2);
+const v0=await V("[E.eu.vida,E.ele.vida]");await p.evaluate(()=>{EV("window.LG=[];{const a=M.aplica;M.aplica=function(...z){const s=[z[3].sacF||0,z[4].sacF||0],v=[z[3].vida,z[4].vida],r=a.apply(this,z);LG.push({m:[z[1],z[2]],s,v,r:[r.eu,r.ele,r.sac_eu,r.sac_ele],d:[z[3].vida,z[4].vida]});return r}}0")});
+revela:await X("revela()");for(let i=0;i<+(process.env.RR||0);i++){await w(420);await ph('r'+i)}await w(process.env.RR?5000:100);
+console.log(W,'antes',a,'com',c,'desfez',d,v0,await V("JSON.stringify(LG)"));await b.close()})()

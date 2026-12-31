@@ -1,0 +1,4 @@
+// força quem vence os critérios do dragão. G: '40','31','22','00'
+const GD=process.env.G,Q=['dano','fim','menos','apoio'],AT=process.env.AT,ZZ={};
+const pd0=M.pagaDragao;M.pagaDragao=function(A,B,mo,...r){const t=A.tr?0:1,X=[A,B][t],O=[A,B][1-t],po=M.premios;if(GD)M.premios=()=>{const n=+GD[0],m=+GD[1],o=Q.slice().sort(()=>Math.random()-.5),p={};o.forEach((q,i)=>p[q]=i<n?t:i<n+m?1-t:-1);return p};else M.premios=m2=>po.call(M,m2);const at=X.antesD.p-O.antesD.p;X.sit=at<-.2?'atras':at>.2?'frente':'igual';X.dr=mo.dr;const q=pd0.call(this,A,B,mo,...r);M.premios=po;return q};
+process.on('exit',()=>{const o={};for(const X of L)if(X.sit){for(const k of['todos',X.sit,X.dr]){const z=o[k]=o[k]||[0,0];z[1]++;z[0]+=+(X.vida>0)}}require('fs').appendFileSync('dg_out.txt',(process.env.NM||'')+' '+Object.entries(o).map(([k,[a,b]])=>`${k} ${(100*a/b).toFixed(0)}% (${b})`).join(' | ')+'\n')});

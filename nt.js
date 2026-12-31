@@ -1,0 +1,11 @@
+// telas novas: node nt.js LxA
+const er=[];(async()=>{const[w,h]=(process.argv[2]||'390x700').split('x').map(Number),{b,p,X,V}=await require('./base.js')(w,h,{f:15});p.on('pageerror',e=>er.push(e.message));p.setDefaultTimeout(9000);const sh=async n=>{await p.waitForTimeout(450);await p.screenshot({path:`nt_${w}_${n}.png`})};
+const ar=async(c,o='')=>{await X(`abreArena({luta:1,riv:{nome:'Rival',n:1}}).then(()=>{window.PR=1;E.rod=6;E.eu.level=4;E.ele.level=4;E.eu.atk=[3,8,0,0];E.eu.nv=[1,3,1,1];E.ele.va=[0,0,6,0];E.ele.atk=[0,0,6,0];E.eu.pocoes=[60];M.segueCam(E.eu,'${c}');E.eu.vida=200;${o};pinta();vidas()})`);await p.waitForFunction('window.PR===1',null,{timeout:20000});await p.evaluate(()=>{window.PR=0})};
+await ar('xama');await X("preparo()");await p.waitForSelector('.esps');await sh(1);await p.click('[data-p="2"]');await sh(2);await p.click('.go');await p.waitForTimeout(900);await X('rola()');await p.waitForFunction("EV(\"E.fase==='escolhe'\")");await sh(3);
+await ar('bruxo');await X("preparo()");await p.waitForSelector('.mons');await sh(4);await p.click('.go');await p.waitForTimeout(900);await X('rola()');await p.waitForFunction("EV(\"E.fase==='escolhe'\")");await sh(5);
+for(let i=0;i<3;i++){await p.click('[data-e="1"]')}await X("E.dele=[1,1,1]");await p.click('.pe .go');await p.waitForTimeout(3500);await sh(6);
+await ar('necromante',"E.prox=[1,0];E.rod=5");await X('caca()');await p.waitForSelector('.niv button');await p.click('.niv button');await sh(7);await p.click('.pe .go');await p.waitForFunction("EV(\"E.fase==='escolhe'\")",null,{timeout:20000});await sh(8);for(let i=0;i<3;i++)await p.click('[data-e="0"]');await p.click('.pe .go');await p.waitForTimeout(5200);await sh(9);
+await ar('alquimista',"E.eu.buf=1");await X('rola()');await p.waitForFunction("EV(\"E.fase==='escolhe'\")");await sh(10);
+await ar('cronomante',"E.eu.r0=5");await X("minhaClasse.x=1;escolheMon(7)");await p.waitForSelector('.mons');await p.click('[data-p="2"]');await sh(11);
+await ar('xama','E.eu.cam=null;E.ele.cam="druida";E.eu.level=3');await X('caminhos()');await p.waitForSelector('#cols .cam');await p.click('[data-p=xama]');await sh(12);
+console.log('erros',JSON.stringify(er));await b.close()})().catch(e=>{console.log('FALHA',e.message,er);process.exit(1)})

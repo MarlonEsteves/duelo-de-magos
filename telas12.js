@@ -1,0 +1,7 @@
+const[W,H]=process.argv[2].split('x').map(Number),pf=process.argv[3],f=+process.argv[4];(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f});const w=ms=>p.waitForTimeout(ms);
+await X(`raca='mago';H={f:${f},j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste',rn:12};H.j=M.jornadaDe(9,FORTES());H.j.cam='guardiao';localStorage.setItem('viu-mapa','1')`);
+await X("mapa()");await w(900);await p.evaluate(()=>[...document.querySelectorAll("button")].find(b=>b.innerText.trim()==="Pular")?.click());await w(1600);await p.screenshot({path:pf+'_mapa.png'});
+const rol=await p.evaluate(()=>{const t=document.querySelector('.terra');let e=t;while(e&&e.scrollHeight<=e.clientHeight+4)e=e.parentElement;window.ROL=e;return[e.className,e.scrollHeight,e.clientHeight]});console.log(rol);
+const N=+process.argv[5]||6;for(let i=0;i<N;i++){await p.evaluate(([i,N])=>{ROL.scrollTop=i*(ROL.scrollHeight-ROL.clientHeight)/(N-1)},[i,N]);await w(700);await p.screenshot({path:`${pf}_m${i}.png`})}
+for(const s of['perfil()','muralJ()']){await X(s);await w(1200);await p.screenshot({path:`${pf}_${s.slice(0,3)}.png`});await p.evaluate(()=>{for(const e of[app,...app.querySelectorAll("*")])if(e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY))e.scrollTop=520});await w(300);await p.screenshot({path:`${pf}_${s.slice(0,3)}2.png`})}
+await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

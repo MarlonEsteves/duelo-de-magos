@@ -1,0 +1,4 @@
+// vitória por classe em duelos de classes diferentes
+const M=require('/tmp/claude-0/s/806285010649/scratchpad/antigas/raro/regras.js');if(process.env.OP)eval(process.env.OP);const L=[];let g=null,k=0;const mg=M.mago;M.mago=function(...a){const X=mg.apply(this,a);if(k++%2===0){g=[X];L.push(g)}else g.push(X);return X};
+const S={n:0,s:0};const me=M.montaEscudo;M.montaEscudo=function(...a){const r=me.apply(this,a);if(r)S.s++;return r};let cb=0;const pc=M.poeC;M.poeC=function(X){cb++;return pc.call(this,X)};
+process.on('exit',()=>{const W={};for(const[a,b]of L){if(!a.cam||!b?.cam||a.cam===b.cam||!(a.vida>0)===!(b.vida>0))continue;for(const X of[a,b]){const w=W[X.cam]=W[X.cam]||[0,0];w[1]++;w[0]+=X.vida>0}}console.log(Object.entries(W).map(([c,w])=>c+' '+(100*w[0]/w[1]).toFixed(1)+'% de '+w[1]).join(' | '),'selos/partida',(S.s/L.length).toFixed(2),'couraças',(cb/L.length).toFixed(2))});module.exports=M;

@@ -1,0 +1,6 @@
+Object.assign(M.DRAG.celestial,{golpes:10,fr:.125});M.DRAG.abissal.fr=.16;M.DRDA=M.DRDD=3;
+const SB=process.env.SB,RG=process.env.RGR||'0';
+{const o=M.dragao;M.dragao=function(t,A,B){const X=A.tr?A:B,O=A.tr?B:A,r=X.vida/X.max-O.vida/O.max;X.sit=r<-.15?'atras':r>.15?'frente':'igual';for(const Z of[A,B])Z.ouD=Z.ouro;return o.call(this,t,A,B)}}
+if(SB){const o=M.magiasD;M.magiasD=function(X,...r){return X.tr&&(SB==='1'||X.sit===SB)?{m:[4,4,4],s:-1}:o.call(this,X,...r)};const a=M.apoiaD;M.apoiaD=function(X,...r){return X.tr?[]:a.call(this,X,...r)};const p=M.preparaD;M.preparaD=function(X,...r){return X.tr?0:p.call(this,X,...r)}}
+{const o=M.perdeDragao;M.perdeDragao=function(A,B,mo){for(const X of[A,B])X.perdeu=1;if(RG==='0')return o.call(this,A,B);for(const X of[A,B]){const v=X.antesD.p;X.ouro=RG==='z'?0:Math.floor(X.ouro/2);X.antesD.f=1;this.sai(X);X.vida=Math.max(1,Math.round(X.max*v*.5))}}}
+process.on('exit',()=>{const o={};for(let j=0;j+1<L.length;j+=2){const X=L[j].tr?L[j]:L[j+1],O=L[j].tr?L[j+1]:L[j];if(!X.sit||(X.vida>0)===(O.vida>0))continue;for(const k of[X.sit,X.sit+(X.perdeu?' derrota':' vitoria')]){const z=o[k]=o[k]||[0,0];z[1]++;z[0]+=+(X.vida>0)}}require('fs').appendFileSync('dg_out.txt',(process.env.NM||'').padEnd(14)+Object.keys(o).sort().map(k=>`${k} ${(100*o[k][0]/o[k][1]).toFixed(0)}% (${o[k][1]})`).join(' | ')+'\n')});

@@ -1,0 +1,4 @@
+// poção: uma por rodada; força depois do dragão. node po.js LxA
+const [W,H]=process.argv[2].split('x').map(Number);(async()=>{const{b,p,X,V}=await require('./base.js')(W,H,{f:99});await p.waitForTimeout(700);await X("lutar(1)");await p.waitForTimeout(2200);
+await X("Object.assign(E.eu,{max:220,vida:60,pocoes:[60,30,30]});E.ele.vida=90;E.rod=12;toque=null;rola()");await p.waitForFunction("EV('E.fase')==='escolhe'",null,{timeout:15000});
+const t=()=>p.$eval('.extra [data-c=pocao]',x=>[x.innerText.replace(/\n/g,' / '),x.disabled]);const a=await t();await p.screenshot({path:`po_${W}_1.png`});await p.click('.extra [data-c=pocao]');const c=await t();await p.screenshot({path:`po_${W}_2.png`});console.log(W,await V("E.bon+' vida '+E.eu.vida"),a,c,await V("$('msg').innerText"));await X("M.fimRodada(E.eu);colunas()");console.log('rodada nova',await t());await b.close()})()

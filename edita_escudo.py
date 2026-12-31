@@ -1,0 +1,47 @@
+import shutil
+D='/home/user/duelo/';S='/tmp/claude-0/s/806285010649/scratchpad/'
+for f in('index.html','regras.js'):shutil.copy(D+f,S+'v3/'+f)
+def s(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+r=open(D+'regras.js').read()
+r=s(r,"escudo:false,arma:null","escudo:false,selo:null,arma:null")
+r=s(r,"escudo=metade do dano na rodada,","escudo=metade do dano na rodada, elem=escudo elemental (anula golpes de um elemento, à escolha, só nesta rodada; o outro vê a compra, não o elemento),")
+r=s(r,"{escudo:true,v:15},","{escudo:true,v:15},{elem:true,v:this.VELEM},")
+r=s(r,"MAXC:3,","MAXC:3,VELEM:15,")
+r=s(r,"else if(c.escudo)X.escudo=true;","else if(c.escudo)X.escudo=true;else if(c.elem)X.selo=op;")
+r=s(r,"return{...X,atk:a,def:d,nv:X.vn}}","""return{...X,atk:a,def:d,nv:X.vn,selo:null}},
+ // chance de o escudo elemental do outro (O) segurar cada elemento meu: o palpite é o meu elemento mais forte
+ palpite(X,O){if(O.selo===null)return[0,0,0,0];const t=X.atk.indexOf(Math.max(...X.atk));return[0,1,2,3].map(e=>e===t?.7:.1)}""")
+r=s(r,"if(!c.ops){const am","if(c.elem){const f=[0,1,2,3].map(e=>Math.max(0,3.5+this.forca(O,e)-X.def[e])),t=f.indexOf(Math.max(...f)),so=O.atk.reduce((a,b)=>a+b,0);return{op:t,onde:'def',v:X.selo!==null?0:f[t]*.25*(O.atk[t]+1)/(so+1)+O.cargas.length*.4}}if(!c.ops){const am")
+# choque -> com bloqueio
+r=s(r," choque(v,a,b,A,B,ca=0,cb=0){"," choque(v,a,b,A,B,ca=0,cb=0){const r=this.choque1(v,a,b,A,B,ca,cb);if(a<4&&B.selo===a){r.ele=0;r.bEle=true;if(r.g==='eu')r.g=null}if(b<4&&A.selo===b){r.eu=0;r.bEu=true;if(r.g==='ele')r.g=null}return r},\n choque1(v,a,b,A,B,ca=0,cb=0){")
+r=s(r,"[0,1,2,3].map(e=>this.golpe(v+this.carga(V,e),e,V,X))","[0,1,2,3].map(e=>e===X.selo?0:this.golpe(v+this.carga(V,e),e,V,X))")
+r=s(r,"X.escudo=false;","X.escudo=false;X.selo=null;")
+r=s(r,"if(nc&&(mata","if(nc&&!(O.selo!==null&&this.palpite(X,O)[m[h]]>.5)&&(mata")
+open(D+'regras.js','w').write(r)
+# pensa: recebe o palpite pelo próprio "visto", que guarda se há escudo
+r=open(D+'regras.js').read()
+r=s(r,"nv:X.vn,selo:null}}","nv:X.vn,selo:null,temSelo:X.selo!==null}}")
+r=s(r,"if(O.selo===null)return","if(O.selo===null&&!O.temSelo)return")
+r=s(r,"return vals.map(v=>{if(vicio","const W=this.palpite(A,B);return vals.map(v=>{if(vicio")
+r=s(r,"return r.ele-r.eu+(r.g==='eu'?bon(A,a)","return r.ele*(1-W[a])-r.eu+(r.g==='eu'?bon(A,a)*(1-W[a])")
+open(D+'regras.js','w').write(r)
+t=open(D+'index.html').read()
+t=s(t,"const nomeCarta=c=>c.ops?'cristais':","const nomeCarta=c=>c.ops?'cristais':c.elem?'um escudo elemental':")
+t=s(t,"const it=c.ops?0:item(c);","const it=c.ops||c.elem?0:item(c);")
+t=s(t,"</small></button>`:c.ops.map(","</small></button>`:c.elem?`<div class=\"m esel\"><span class=\"nm\">Escudo elemental</span><small>anula um elemento, só nesta rodada</small><div>${[0,1,2,3].map(o=>`<button class=\"b${o} ${sel[i]!==null&&sel[i]!==o?'outro':''}\" data-p=\"${i}${o}\" aria-label=\"Escudo contra ${M.NOME[o]}\" aria-pressed=\"${sel[i]===o}\" ${cabe(i)?'':'disabled'}>${IC[o]}</button>`).join('')}</div></div>`:c.ops.map(")
+t=s(t,"oc=dele.some(m=>cs[m.i].ops?.length>1)","oc=dele.some(m=>cs[m.i].elem||cs[m.i].ops?.length>1)")
+t=s(t,"m.escudo?'<span>escudo</span>':'',","m.escudo?'<span>escudo</span>':'',m.selo===null?'':q==='eu'?`<span class=\"e${m.selo}\">escudo de ${M.NOME[m.selo]}</span>`:'<span>escudo elemental</span>',")
+t=s(t,"  if(r.g){const eu=r.g==='eu',q=eu?","""  if(r.bEu||r.bEle){msg(`<b>${r.bEle&&r.bEu?'Os dois escudos seguraram':r.bEu?`Seu escudo anulou ${ART[b]} ${M.NOME[b]} dele`:`O escudo dele anulou ${a===0||a===3?'sua':'seu'} ${M.NOME[a]}`}</b>`);await Promise.all([a===4?carga('eu'):voa(a,'eu',1,3),b===4?carga('ele'):voa(b,'ele',1,3)]);for(const[q,bl,e]of[['eu',r.bEu,b],['ele',r.bEle,a]])if(bl){const[x,y]=ponto(q);toca('bom');for(const k of[60,95,130])onda(x,y,COR[e],k);numero(x,y-20,'anulou',COR[e],1)}if(r.eu)await fere('eu',r.eu,b);if(r.ele)await fere('ele',r.ele,a);await T(700)}
+  else if(r.g){const eu=r.g==='eu',q=eu?""")
+t=s(t,"+5 de ouro por rodada ou escudo</span>","+5 de ouro por rodada, escudo ou escudo elemental</span>")
+t=s(t,".extra{display:grid",".esel{display:grid;align-content:center;justify-items:center;gap:4px;background:#e9e2cf;color:#06181e;height:100%;padding:6px 5px;text-align:center}.esel>div{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}.esel button{border:0;border-radius:8px;min-height:44px;display:grid;place-items:center;color:#06181e;cursor:pointer}.esel button svg{width:22px;height:22px}.esel button[aria-pressed=true]{outline:3px solid #06181e}.esel .outro{opacity:.35}.extra{display:grid")
+open(D+'index.html','w').write(t)
+m=open(S+'mk.js').read()
+m=s(m,"c.ops||c.mina?c:","c.ops||c.mina?c:")
+m=s(m,"M.montaSo(A,B)&&","for(const X of[A,B])if(X.selo!==null)S.es=(S.es||0)+1;M.montaSo(A,B)&&")
+m=s(m,"S.mx=Math.max(S.mx||0,","if(r.bEu||r.bEle)S.bl=(S.bl||0)+1;S.mx=Math.max(S.mx||0,")
+m=s(m,"'| pulos'","'| escudos/partida',(S.es/S.J).toFixed(2),'anulados por escudo',(S.bl/S.es).toFixed(2),'| pulos'")
+m=s(m,"if(est==='semarma')","if(est==='semelem')return M.compras(X,O,cs.map(c=>c.elem?{...c,v:999}:c),rod,1,px);if(est==='semarma')")
+m=s(m,"['semarma','bem'],","['semarma','bem'],['semelem','bem'],['semelem','mesmo'],['fogo','mesmo'],")
+open(S+'mk.js','w').write(m);print('ok')

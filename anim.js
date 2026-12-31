@@ -1,0 +1,2 @@
+// quadros seguidos de um momento: node anim.js LxA "js" esperaMs n passo nome
+(async()=>{const[sz,js,e,n,ps,nm]=process.argv.slice(2),[W,H]=sz.split('x').map(Number),{b,p,X,V}=await require('./base.js')(W,H,{f:4});await X(js);if(process.env.ATE)await p.waitForFunction(process.env.ATE,null,{timeout:40000});await p.waitForTimeout(+e);for(let i=0;i<+n;i++){await p.screenshot({path:`an_${nm}_${i}.png`});await p.waitForTimeout(+ps)}await b.close()})()

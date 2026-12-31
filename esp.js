@@ -1,0 +1,7 @@
+// espectros na tela: node esp.js LxA pref
+const[W,H]=process.argv[2].split('x').map(Number),pr=process.argv[3];(async()=>{const{b,p,X,V}=await require('./base.js')(W,H,{f:9});const er=[];p.on('pageerror',e=>er.push(e.message));const w=ms=>p.waitForTimeout(ms),ph=n=>p.screenshot({path:`esp_${pr}_${n}.png`});await w(300);await X("lutar(1)");await w(2000);
+const pr0="GER++;toque=null;tiraBal();for(const X of[E.eu,E.ele]){Object.assign(X,{level:5,atk:[2,22,2,2],cam:'necromante',cargas:[]});X.max=X.vida=900}E.rod=9;E.mon=null;";
+await X(pr0+"rola().then(joga)");await w(2600);await ph(0);await p.waitForSelector('[data-e="1"]:not([disabled])');for(let i=0;i<3;i++){await p.click('[data-e="1"]');await w(80)}await p.click('.pe .go');await w(1500);await ph(1);
+for(let i=0;i<40&&!await V("!!document.querySelector('.espc')&&document.querySelector('.espc').getAnimations().length>1");i++)await w(120);await w(330);await ph(2);await w(3500);
+await X(pr0+"E.rod=11;E.drag='abissal';lutaDragao()");await w(2300);for(let k=0;k<12&&!await p.$('.golpes [data-e="1"]:not([disabled])');k++){const g=await p.$('.pe .go:not(:disabled)');if(g)await g.click().catch(()=>{});await w(400)}await ph(3);await p.waitForSelector('[data-e="1"]:not([disabled])');for(let i=0;i<3;i++){await p.click('[data-e="1"]');await w(80)}await p.click('.pe .go');await w(1500);await ph(4);
+console.log('erros',er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

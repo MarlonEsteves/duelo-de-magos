@@ -1,0 +1,4 @@
+const[W,H]=process.argv[2].split('x').map(Number),pf=process.argv[3],L=process.argv[4].split(',').map(Number);(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:45});const w=ms=>p.waitForTimeout(ms);
+for(const f of L){await X("raca='mago';H={f:45,j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste',rn:12};H.j=M.jornadaDe(19,FORTES());H.j.cam='feiticeiro'");await X(`fase(${f})`);await w(1500);
+await X("E.eu.vida=E.eu.max=1500;E.ele.vida=E.ele.max=1500;E.drag='celestial';E.rod=11;Object.assign(AUC,{vel:1});auLiga(true);lutaDragao().catch(()=>{});0");await w(3500);for(let i=0;i<150;i++){if(await V("!!(E.mon&&E.mon.dr&&document.querySelector('.jogo.luta'))"))break;await w(100)}await w(900);await p.screenshot({path:`${pf}${f}.png`});await X("auLiga(false);sai()");await X("mapa()");await w(300)}
+await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

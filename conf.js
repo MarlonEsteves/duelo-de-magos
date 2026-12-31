@@ -1,0 +1,3 @@
+let C={v:0,n:0,sa:[0,0],ou:0};{const o=M.pagaDragao;M.pagaDragao=function(...a){C.v++;C.n++;return o.apply(this,a)};const q=M.perdeDragao;M.perdeDragao=function(A,B,mo){C.n++;const r=q.call(this,A,B,mo);if(r>=0){([A,B][r].tr)?C.sa[0]++:C.ou++}return r}}
+if(process.env.SB){const o=M.magiasD;M.magiasD=function(X,...r){return X.tr?{m:[4,4,4],s:-1}:o.call(this,X,...r)};const a=M.apoiaD;M.apoiaD=function(X,...r){return X.tr?[]:a.call(this,X,...r)}}
+process.on('exit',()=>require('fs').appendFileSync('dg_out.txt',`${process.env.NM} vence dragão ${(100*C.v/C.n).toFixed(0)}% | das derrotas: culpa minha ${(100*C.sa[0]/(C.n-C.v)).toFixed(1)}% do outro ${(100*C.ou/(C.n-C.v)).toFixed(1)}% n${C.n}\n`));

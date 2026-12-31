@@ -1,0 +1,1 @@
+const{joga,PARES}=require('./dupla.js');const B={cam:1,luta:'bom',comp:'mix'},L=[];const a=+process.argv[2];for(let i=a;i<a+130;i++)if(PARES.every(p=>[0,1,2,3].some(()=>joga('d'+i,p,B)===3)))L.push('d'+i);console.log(L.join(' '));

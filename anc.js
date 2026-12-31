@@ -1,0 +1,4 @@
+// abre várias fases e fotografa a cena de preparar e a de golpe
+const F=process.argv[3].split(',').map(Number),[W,H]=process.argv[2].split('x').map(Number),pf=process.argv[4];(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:45});const w=ms=>p.waitForTimeout(ms);
+for(const f of F){await X("raca='mago';H={f:45,j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste'};H.j=M.jornadaDe(9,FORTES());H.j.cam='guardiao'");await X(`fase(${f})`);await w(2600);await p.screenshot({path:`${pf}${f}a.png`});await X("Object.assign(AUC,{vel:1});auLiga(true)");for(let i=0;i<200;i++){if(await V("app.className.includes('luta')||!!document.querySelector('.jogo.luta')"))break;await w(80)}await w(300);await p.screenshot({path:`${pf}${f}b.png`});await X("auLiga(false)");await X("try{mapa()}catch(e){}");await w(300)}
+await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

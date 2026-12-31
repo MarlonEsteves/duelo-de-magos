@@ -1,0 +1,1 @@
+(async()=>{for(const[w,h]of[[390,740],[740,360],[360,640]]){const{b,p}=await require('./base.js')(w,h,{f:16});await p.waitForTimeout(1500);await p.screenshot({path:`cp_${w}.png`});await b.close()}})()

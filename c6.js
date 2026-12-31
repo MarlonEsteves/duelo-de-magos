@@ -1,0 +1,1 @@
+const M=require('./clreg.js');let ap=0,dn=0,tot=0;const f=M.fimRodada;M.fimRodada=function(X){const v=X.veneno?X.vf:0;if(v){ap++;dn+=v}tot++;return f.call(this,X)};process.on('exit',()=>console.log('rodadas de mago',tot,'com veneno',ap,'dano medio',(dn/ap).toFixed(1)));module.exports=M;

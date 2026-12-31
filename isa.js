@@ -1,0 +1,1 @@
+(async()=>{const{b,p,X}=await require('./base.js')(390,700,{f:25});await p.waitForTimeout(300);for(const i of[20,24]){await X(`fase(${i})`);await p.waitForFunction("EV('E&&E.rod')>=1",null,{timeout:40000});await p.waitForTimeout(3500);await p.screenshot({path:`isa_${i}.png`})}await b.close()})()

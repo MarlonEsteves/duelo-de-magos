@@ -1,0 +1,6 @@
+// as contas fecham: magos com sets sorteados, tudo inteiro, as parcelas somam o golpe e a peça segura no máximo o que promete
+const M=require('/home/user/duelo/regras.js');const R=n=>Math.floor(Math.random()*n);let mau=0,n=0,ex=[];const inte=(o,p='')=>{for(const k in o){const v=o[k];if(typeof v==='number'&&!Number.isInteger(v)&&k!=='mc'){mau++;if(ex.length<8)ex.push(p+k+'='+v)}}};
+const mk=()=>{const j=M.jornada({rg:1+R(4),nj:1+R(19)});j.cam=j.nj>5?M.CAMINHOS[R(9)]:null;j.arma=M.ARMAS?M.ARMAS[R(M.ARMAS.length)]:['critico','vampiro','perfurante','veneno','mercenario'][R(5)];j.caj[j.arma]=1+R(16);for(const s of M.EQS){const c=R(3)?M.EQC[R(15)]:j.cam||'critico';if(R(5)){j.eq[s+c]=1+R(16);j.us[s]=s+c}}const X=M.veste(j);X.vida=1+R(X.max);X.pos=R(3);X.r0=R(12);return X};
+for(let i=0;i<40000;i++){const A=mk(),B=mk(),e=R(4),v=1+R(M.topo(A));n++;inte({max:A.max},'');inte(A.eqd||{},'eqd');inte(A.eqe||{},'eqe');inte({c:A.eqc,v:A.eqf?.vampiro,k:A.eqf?.critico},'');const c=R(3)*5,t=M.bate(v,c,e,A,B),s=M.partes(v,c,e,A,B).reduce((a,x)=>a+x[1],0);if(t!==s||!Number.isInteger(t)){mau++;if(ex.length<8)ex.push('soma '+t+' '+s)}
+ const d=1+R(90),q=M.seguraQ(A,e,d);if(!Number.isInteger(q)||q<1||d-q>(A.eqd?.[e]||0)||(d>(A.eqd?.[e]||0)&&d-q!==(A.eqd?.[e]||0))){mau++;ex.push('seg')}if(A.cam)inte({f:M.forcaCl(A),d:M.defCl(A)},'cl_')}
+console.log('casos',n,'mau',mau,ex)

@@ -1,0 +1,6 @@
+// Bruxo contra o dragão, tela real: marca, estoura e soma
+(async()=>{const{b,p,X,V}=await require('./base.js')(390,740,{f:9});const er=[];p.on('pageerror',e=>er.push(e.message));const w=ms=>p.waitForTimeout(ms);await w(300);await X("lutar(1)");await w(2000);
+await X("GER++;toque=null;tiraBal();for(const X of[E.eu,E.ele]){Object.assign(X,{level:5,atk:[2,22,2,2],cam:'bruxo',cargas:[]});X.max=X.vida=900}E.rod=11;E.mon=null;E.drag='abissal';window.L=[];{const f=M.marcaB;M.marcaB=function(...a){const r=f.apply(this,a);L.push([a[4],a[1][a[4]],r]);return r}}lutaDragao()");await w(2500);
+for(let n=0;n<2;n++){for(let k=0;k<12&&!await p.$('.golpes [data-e="1"]:not([disabled])');k++){const g=await p.$('.pe .go:not(:disabled)');if(g)await g.click().catch(()=>{});await w(500)}
+for(let i=0;i<3;i++){await p.click('[data-e="1"]');await w(120)}if(n===1){await p.click('[data-c=sac]');await w(150);await p.screenshot({path:'drb_1.png'})}await p.click('.pe .go');await w(n?9500:9000);await p.screenshot({path:`drb_${n?2:0}.png`})}
+console.log(await V("JSON.stringify([L,E.mon&&[E.mon.vida,E.mon.mr0,E.mon.mr1,E.mon.st.dano]])"),'erros',er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

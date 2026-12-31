@@ -1,0 +1,1 @@
+S=100 timeout 112 node lic.js $1 $2 > lp_$1_$2.txt 2>&1; echo "$1 $2 saida $? cobertos $(grep -c COBERTO lp_$1_$2.txt) $(grep FIM lp_$1_$2.txt | cut -c1-90)"; grep COBERTO lp_$1_$2.txt | sort | uniq -c | cut -c1-150; tail -2 lp_$1_$2.txt | cut -c1-120

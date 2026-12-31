@@ -1,0 +1,2 @@
+// mapa de cinco reinos: node mp.js LxA fase f
+const [W,H]=process.argv[2].split('x').map(Number),i=+process.argv[3],f=+process.argv[4];(async()=>{const{b,p,X}=await require('./base.js')(W,H,{f});await p.waitForTimeout(500);await X(`mapa(${i})`);await p.waitForTimeout(900);await p.screenshot({path:`mp_${W}_${i}_${f}.png`});if(process.argv[5]){await X('perfil()');await p.waitForTimeout(500);await p.screenshot({path:`mp_${W}_perfil.png`,fullPage:true})}await b.close()})()

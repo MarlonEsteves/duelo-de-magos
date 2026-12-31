@@ -1,0 +1,11 @@
+const M=require('/home/user/duelo/regras.js');let g=null;const L=[];let par=0,ap=0,dr=0;
+const fim=()=>{if(g&&g.rod>1)L.push(g)};
+const mg=M.mago;M.mago=function(...a){const X=mg.apply(this,a);if(par++%2===0){fim();g={rod:0,P:[X],bebe:0,suga:0,esc:0,dano:0,v:{},cl:{},drt:0}}else g.P.push(X);return X};
+const bo=M.bonus;M.bonus=function(r){if(g&&r>g.rod){g.rod=r;g.v[r]=g.P.map(X=>X.vida/X.max)}return bo.call(this,r)};
+const bb=M.bebe;M.bebe=function(X){const v=X.vida,r=bb.call(this,X);if(g)g.bebe+=Math.max(0,X.vida-v);return r};
+const su=M.suga;M.suga=function(X,...a){const v=X.vida,r=su.call(this,X,...a);if(g)g.suga+=Math.max(0,X.vida-v);return r};
+const al=M.aplica;M.aplica=function(v,a,b,X,Y,ca=0,cb=0){const q=M.choque1(v,a,b,X,Y,ca,cb),x=X.vida,y=Y.vida,s0=g.suga;const r=al.call(this,v,a,b,X,Y,ca,cb);g.dano+=q.eu+q.ele;const p=(X.primo||X.refl||X.escudo||X.seloOn)?Math.max(0,q.eu-(x-X.vida)):0,p2=(Y.primo||Y.refl||Y.escudo||Y.seloOn)?Math.max(0,q.ele-(y-Y.vida)):0;g.esc+=p+p2;return r};
+const dg=M.dragao;M.dragao=function(...a){if(g)g.dr=g.rod;return dg.apply(this,a)};
+process.on('exit',()=>{fim();const N=L.length,md=(q,f)=>q.length?(q.reduce((a,x)=>a+f(x),0)/q.length):0,h={};L.forEach(x=>h[x.rod]=(h[x.rod]||0)+1);console.log('rodadas',Object.keys(h).map(k=>k+':'+(100*h[k]/N).toFixed(0)+'%').join(' '));
+for(const[n,q]of[['ate 13',L.filter(x=>x.rod<=13)],['14 e 15',L.filter(x=>x.rod>13&&x.rod<16)],['16 a 18',L.filter(x=>x.rod>15&&x.rod<19)],['19 ou mais',L.filter(x=>x.rod>18)]])console.log(n.padEnd(11),(100*q.length/N).toFixed(0)+'%','| dano dos golpes',md(q,x=>x.dano).toFixed(0),'escudos barraram',md(q,x=>x.esc).toFixed(0),'pocao',md(q,x=>x.bebe).toFixed(0),'cajado curou',md(q,x=>x.suga).toFixed(0),'| vida max final',md(q,x=>(x.P[0].max+x.P[1].max)/2).toFixed(0),'| vida% de cada um rod 11/12/13/15',[11,12,13,15].map(r=>md(q.filter(x=>x.v[r]),x=>(x.v[r][0]+x.v[r][1])*50).toFixed(0)).join('/'),'| Vampiro em jogo',(100*md(q,x=>+(x.P.some(X=>X.arma==='vampiro')))).toFixed(0)+'%','Guardião',(100*md(q,x=>+(x.P.some(X=>X.cam==='guardiao')))).toFixed(0)+'%')});
+module.exports=M;

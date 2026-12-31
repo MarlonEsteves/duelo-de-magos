@@ -1,0 +1,1 @@
+(async()=>{const{b,p,X,V}=await require('./base.js')(390,700,{f:16,semgl:true});await X('fase(8)');await p.waitForFunction("EV('E.fase')==='carta'",null,{timeout:48000}).catch(()=>console.log('nao abriu'));await p.waitForTimeout(500);await p.screenshot({path:'sg.png'});await b.close()})()

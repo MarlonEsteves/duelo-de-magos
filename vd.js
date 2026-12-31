@@ -1,0 +1,7 @@
+// luta do dragão na tela: node vd.js LxA vence|perde
+const [W,H]=process.argv[2].split('x').map(Number),perde=process.argv[3]==='perde';
+(async()=>{const{b,p,X,V}=await require('./base.js')(W,H,{f:99});await p.waitForTimeout(800);await X("lutar(1)");await p.waitForTimeout(2500);
+await X(`Object.assign(E.eu,{arma:'vampiro',nl:3,cam:'guardiao',max:220,vida:110,ouro:60,atk:[0,3,0,14],nv:[0,1,0,3],pocoes:[],primos:0});Object.assign(E.ele,{cam:'arcanista',arma:'veneno',nl:2,max:200,vida:160,atk:[0,0,16,0],nv:[0,0,3,0],pocoes:[]});E.rod=11;E.drag='abissal';toque=null;window.FIMD=0;lutaDragao().then(()=>window.FIMD=1)`);
+await p.waitForTimeout(1200);await p.screenshot({path:`vd_${W}_1.png`});await p.click('.go');await X(perde?'E.eu.vida=9':'E.eu.vida=110;E.ele.vida=150;E.mon.vida=12');
+const t=Date.now();let visto=0;while(Date.now()-t<34e3){const s=await p.evaluate(()=>{const E=EV('E'),v=[...document.querySelectorAll('#app button:not(:disabled)')].filter(x=>x.offsetParent&&!x.matches('.som,.bagb')),go=v.find(x=>x.matches('.go'));if(document.querySelector('.prd')||document.querySelector('#passos')?.textContent==='Derrota')return 1;if(E.fase==='escolhe'){if(go)go.click();else v.filter(x=>x.dataset.e)[3]?.click()}return 0});if(s){visto=1;break}await p.waitForTimeout(120)}
+await p.waitForTimeout(900);await p.screenshot({path:`vd_${W}_2.png`});console.log(W,perde?'perde':'vence',visto,await V("[E.eu.vida,E.eu.max,E.ele.vida,E.ele.max,$('msg').textContent].join(' | ')"));await b.close()})()

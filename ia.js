@@ -1,0 +1,21 @@
+// duelo entre duas cabeças: node ia.js N 'jsonA' nA 'jsonB' nB [jeito de A]
+const M=require(process.env.RG||'./regf.js');const d=()=>1+(Math.random()*6|0),rn=n=>Math.random()*n|0;
+const D9={n:0,ok:0,fim:[0,0],nv4:0};
+function lutaD(A,B,na,nb){const mo=M.dragao(M.sorteia(),A,B),P=[A,B];P.forEach(X=>M.entra(X));D9.n++;for(;;){const v=[d(),d(),d()];P.forEach(X=>M.preparaD(X,mo));const z=P.map((X,k)=>M.magiasD(X,P[1-k],v,mo,9,1));P.forEach((X,k)=>M.apoiaD(X,P[1-k],mo,k));let i=0;for(;i<3;i++){for(const k of[0,1]){const X=P[k],e=z[k].m[i],c=z[k].s===i?M.gasta(X,e):0;if(e<4)M.suga(X,M.fereDragao(mo,X,k,M.caca(v[i],e,9.5,X,1,c).dano));if(mo.vida<=0)break}if(mo.vida<=0)break;const f=mo.dano+d();P.forEach((X,k)=>{const r=M.sofre(X,f);M.tira(X,r.leva);mo.st.tomou[k]+=r.leva;if(r.volta)M.fereDragao(mo,X,k,r.volta)});if(!A.vida||!B.vida){M.perdeDragao(A,B);return}if(mo.vida<=0)break}
+ P.forEach((X,k)=>{M.guarda(X,z[k].m.slice(0,i+1),v);X.salvo=X.primo=X.refl=X.escudo=false});if(mo.vida<=0){D9.ok++;M.pagaDragao(A,B,mo);if(A.nl>3||B.nl>3)D9.nv4++;return}}}
+function luta(a,na,b,nb,jeito){const A=M.mago(),B=M.mago(),P=[[A,na],[B,nb]];A.ia=a;B.ia=b;A.hv=[];B.hv=[];let k=M.baralho(),rod=0,fin=false,pr=[0,0];
+ for(;;){rod++;if(rod>60)return[.5,rod];if(!fin){
+  if(M.ehDragao&&M.ehDragao(rod)&&!process.env.SEMD)lutaD(A,B,na,nb);else if(M.temMonstro(rod)){const L=[];for(const q of[0,1]){const[X,n]=P[q],mo=M.monstro(M.nivel(X,pr[q],rod,n),pr[q],rod);for(let w=0;;w++){M.bebeSo(X);const{v,gs}=L[w]||(L[w]={v:[d(),d(),d()],gs:M.golpes()}),p=M.cacador(v,X,mo,n),z=M.especial(X,P[1-q][0],v,p,mo,rod,n);let i=0,fg=0;for(;i<3;i++){if(M.risco(v[i],z.m[i],X,mo,z.s===i?M.carga(X,z.m[i]):0)){fg=1;break}const e=z.m[i],r=M.caca(v[i],e,mo.el,X,mo.dano+gs[i],z.s===i?M.gasta(X,e):0);if(r.dano&&e<4)M.mostra(X,e,'atk');mo.vida-=r.dano;mo.h++;if(mo.vida<=0)break;X.vida=Math.max(1,X.vida-r.leva)}M.guarda(X,mo.vida>0?z.m.slice(0,i):z.m,v);if(mo.vida<=0||fg||!M.segue(X,mo,n))break}const g=M.premio(mo);M.recebe(X,g,mo.el,'atk');ES[X===A?0:1][mo.nivel-1]++;X.mon=null}}
+  for(const q of[0,1])if(M.podeCam(P[q][0]))M.camSo(P[q][0],P[1-q][0],P[q][1]);
+  if(rod>1)for(const X of[A,B])X.ouro+=X.renda;
+  if(M.temMonstro(rod+1)){pr=[M.solta(A,rod+1,nb),M.solta(B,rod+1,na)];A.mon=pr[0];B.mon=pr[1]}
+  if(k.length<8)k=[...M.baralho(),...k];const cs=M.oferta?M.oferta(k,Math.random,rod):[k.pop(),k.pop()],px=Math.min(k.at(-1).v,k.at(-2).v),c=[M.compras(A,B,cs,rod,na,px),M.compras(B,A,cs,rod,nb,px)];
+  for(const q of[0,1])for(const m of c[q])M.compra(P[q][0],cs[m.i],m.op,m.onde);
+  for(const q of[0,1]){const[X,n]=P[q],O=P[1-q][0];M.lojaSo(X,n);M.desmontaSo(X,O);if(!M.montaSo(X,O))M.sobe(X);M.escudaSo(X,O,n);M.ativaSo(X,O,n);M.usaSo(X,O,n);M.transSo(X,O,n)}}
+  const v=Array.from({length:fin?1:3},()=>d()+(A.bon=B.bon=M.bonus(rod))),f=A.atk.indexOf(Math.max(...A.atk));
+  let x=jeito==='forte'?v.map(()=>Math.random()<.7?f:rn(4)):M.pensa(v,A,M.visto(B),na,B.hv),y=M.pensa(v,B,M.visto(A),nb,A.hv);A.ve=B.ve=false;
+  M.bebeSo(A);M.bebeSo(B);let za={m:x,s:-1},zb={m:y,s:-1};if(!fin){za=M.especial(A,B,v,x,null,rod,na);zb=M.especial(B,A,v,y,null,rod,nb)}A.hv.push(...za.m.filter(e=>e<4));B.hv.push(...zb.m.filter(e=>e<4));
+  const aA=M.alvo(A,B,v,za.m,zb.m,zb.s),aB=M.alvo(B,A,v,zb.m,za.m,za.s);for(let i=0;i<v.length&&A.vida&&B.vida;i++){A.seloOn=i===aA;B.seloOn=i===aB;const ca=za.s===i?M.gasta(A,za.m[i]):0,cb=zb.s===i?M.gasta(B,zb.m[i]):0;M.aplica(v[i],za.m[i],zb.m[i],A,B,ca,cb)}M.guarda(A,za.m,v);M.guarda(B,zb.m,v);if(A.vida&&B.vida){M.fimRodada(A);M.fimRodada(B)}
+  if(!A.vida&&!B.vida){M.desempate(A,B);fin=true;continue}if(!A.vida||!B.vida)return[A.vida?1:0,rod]}}
+const ES=[[0,0,0],[0,0,0]];process.on('exit',()=>D9.n&&console.log('  dragão: vencem',(100*D9.ok/D9.n).toFixed(0)+'%','alguém com cajado nível 4',(100*D9.nv4/D9.n).toFixed(0)+'%'));module.exports=(N,a,na,b,nb,j)=>{let w=0,R=0;for(let i=0;i<N;i++){const r=luta(a,na,b,nb,j);w+=r[0];R+=r[1]}return[100*w/N,R/N]};
+if(require.main===module){const g=process.argv,J=x=>x==='0'?null:{...M.IA0,...JSON.parse(x)},t=Date.now(),r=module.exports(+g[2],J(g[3]),+g[4],J(g[5]),+g[6],g[7]);console.log(g[3].slice(0,60),g[4],'x',g[5].slice(0,60),g[6],g[7]||'',r.map(x=>x.toFixed(1)).join(' rodadas '),((Date.now()-t)/1000).toFixed(0)+'s')}

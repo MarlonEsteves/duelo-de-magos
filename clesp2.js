@@ -1,0 +1,1 @@
+const M=require('./clsac2.js');if(process.env.AT)M.EPAT=+process.env.AT;if(process.env.HF){M.EPVD=+process.env.HF;const m=M.mago;M.mago=function(...a){const X=m.apply(this,a);X.epv=M.EPVD;return X}}require('./espreal.js')(M);module.exports=M

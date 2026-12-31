@@ -1,0 +1,5 @@
+// quadros da capa viva. node filma_capa.js LxA tela n fps
+const[w,h]=process.argv[2].split('x').map(Number),T=process.argv[3],N=+process.argv[4],F=+process.argv[5],D=process.argv[6]||'qv';(async()=>{const er=[];const{b,p}=await require(process.env.V2?'./baseV2.js':'./baseI.js')(w,h,{f:16});p.on('pageerror',e=>er.push(e.message));p.on('console',m=>/capa/.test(m.text())&&er.push(m.text()));const ev=s=>p.evaluate(s=>EV(s),s);
+await ev(`H.nome='Fantasma';H.j=M.jornadaDe(H.f-LIC,FORTES());H.j.moedas=230;delete H.novo;0`);await p.evaluate(()=>{window.__t=1000;performance.now=()=>window.__t});await ev(T+';0');await p.waitForTimeout(1200);
+for(let i=+(process.env.OFF||0);i<N+ +(process.env.OFF||0);i++){await p.evaluate(t=>{window.__t=t;for(const a of document.getAnimations()){a.pause();a.currentTime=t}},4000+i*1000/F);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.screenshot({path:`${D}/${String(i).padStart(4,'0')}.png`})}
+console.log(await ev("JSON.stringify([!!VIV,VIV?.n,VIV?.c.width,VIV?.c.style.opacity,querTema])"),er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,400));process.exit(1)})

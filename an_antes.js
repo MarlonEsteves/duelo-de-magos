@@ -1,0 +1,24 @@
+const fs=require('fs'),M=require(process.env.RJ||'/home/user/duelo/regras.js'),[T,K]=(process.env.E||'controle').split(':');if(process.env.OP)eval(process.env.OP);const L=[];let i=0,lado=0;
+const mg=M.mago;M.mago=function(...a){if(i%2===0&&process.uptime()>+(process.env.SEG||48)){process.exit(0)}const X=mg.apply(this,a);if(i%2===0)lado=Math.random()<.5?0:1;X.tr=(i%2)===lado;X.st={co:{},cam:0,ar:[]};L.push(X);i++;return X};
+const wrap=(n,f)=>{const o=M[n];M[n]=function(...a){return f.call(this,o.bind(this),...a)}};
+const zera={primo:X=>{X.primos=0;X.primo=false;X.pede.primo=0},refl:X=>{X.bag.refl=0;X.refl=false},cour:X=>{X.cour=0},selo:X=>{X.pesc=0;X.selo=null},pocao:X=>{X.pocoes.length=0},trans:X=>{X.bag.trans=0},carga:X=>{X.cargas=[]},ouro:()=>{}};
+const limpa=X=>{if(T==='sem'&&X.tr&&zera[K])zera[K](X)};
+const it=X=>({primo:X.primos,refl:X.bag.refl,cour:X.cour,selo:X.pesc,pocao:X.pocoes.length,trans:X.bag.trans,mina:X.renda});
+const conta=(X,a)=>{const b=it(X);for(const k in b)if(b[k]>a[k])X.st.co[k]=(X.st.co[k]||0)+1};
+for(const n of['compra','lojaSo'])wrap(n,function(o,X,...r){const a=it(X),g=X.ouro,q=o(X,...r);conta(X,a);if(T==='sem'&&X.tr&&zera[K]){const b=it(X);if(b[K]>a[K]){zera[K](X);if(n==='compra')X.ouro=g}}return q});
+for(const n of['espolio','guarda','fimRodada','entra'])wrap(n,function(o,X,...r){const q=o(X,...r);limpa(X);return q});
+wrap('pagaDragao',function(o,A,B,...r){const q=o(A,B,...r);for(const X of[A,B]){limpa(X);if(T==='caj'&&X.tr&&X.arma)X.arma=K;X.st.drag=1}return q});
+let ro=null;
+wrap('montaSo',function(o,X,...r){if(T==='sem'&&K==='arma'&&X.tr)return false;const q=o(X,...r);if(q){if(T==='caj'&&X.tr)X.arma=K;X.st.ar.push(X.arma)}return q});
+if(T==='sem'&&K==='arma')wrap('pagaDragao',function(o,A,B,...r){const q=o(A,B,...r);for(const X of[A,B])if(X.tr){X.arma=null;X.nl=0}return q});
+wrap('camSo',function(o,X,O,n,...r){if(T==='cam'&&X.tr&&this.abre(X).includes(K)){this.segueCam(X,K,X.atk.indexOf(Math.max(...X.atk)));return K}return o(X,O,n,...r)});
+if(T==='sem'&&K==='classe')wrap('podeCam',function(o,X){return X.tr?false:o(X)});
+wrap('ativaSo',function(o,X,...r){if(T==='primo'&&X.tr){if(K==='sempre'||K==='compra')return X.primos&&!X.primo&&this.ativa(X)}return o(X,...r)});
+if(T==='sempre'){const QZ={refl:'refl',selo:'pesc',cour:'escudo'}[K];wrap('lojaSo',function(o,X,...r){if(X.tr&&this.VIT===QZ&&!(K==='cour'&&this.inteira(X))&&this.podePrat(X,'esc')){const a=it(X);this.pega(X,'esc');conta(X,a)}return o(X,...r)});
+ if(K==='refl')wrap('usaSo',function(o,X,...r){if(X.tr&&!X.primo&&X.bag.refl)this.usa(X,'refl');return o(X,...r)});
+ if(K==='selo')wrap('escudaSo',function(o,X,O,...r){if(X.tr&&X.pesc>=this.PESC&&X.selo===null){const V=this.visto(O);return this.montaEscudo(X,V.atk.indexOf(Math.max(...V.atk)))}return o(X,O,...r)})}
+if(T==='pl')wrap('pensa',function(o,v,X,O,...r){const q=o(v,X,O,...r);if(!X.tr)return q;const f=a=>a.indexOf(Math.max(...a)),e=K==='forte'?f(X.atk):K==='contra'?(f(O.atk)+3)%4:Math.random()*4|0;return q.map(m=>this.calado(X,O,e)?m:e)});
+if(T==='primo'&&K==='compra')wrap('lojaSo',function(o,X,...r){if(X.tr&&this.VIT==='primo')while(X.primos<1&&this.podePrat(X,'esc')&&X.ouro>=this.custa('esc'))if(!this.pega(X,'esc'))break;return o(X,...r)});
+const S={v:0,t:0,bl:0,g:0,n:0};wrap('aplica',function(o,v,a,b,A,B,...r){A.st.rn=(A.st.rn||0)+1;const q=o(v,a,b,A,B,...r);S.n++;S.t+=q.eu+q.ele+(q.cou_eu||0)+(q.cou_ele||0);if(q.g){S.g++;S.v+=Math.min(25,q[q.g==='eu'?'ele':'eu']+(q[q.g==='eu'?'cou_ele':'cou_eu']||0))}if(q.peu||q.pele)S.bl++;return q});
+process.on('exit',()=>{const R={E:(process.env.NM||'')+(process.env.E||'controle'),n:0,w:0,cla:{},mat:{},arma:{},el:{},conc:{},buy:{},cb:0,dur:0,d2:0,clR:[0,0]};const P=(o,k,g)=>{const z=o[k]=o[k]||[0,0];z[1]++;z[0]+=g};
+for(let j=0;j+1<L.length;j+=2){const A=L[j],B=L[j+1];if(!(A.vida>0)===!(B.vida>0))continue;R.n++;R.dur+=(A.st.rn||0);for(const[X,O]of[[A,B],[B,A]]){const g=+(X.vida>0);if(X.tr)R.w+=g;if(X.cam){R.cb++;if(O.cam!==X.cam)P(R.cla,X.cam,g);if(O.cam&&O.cam!==X.cam)P(R.mat,X.cam+'>'+O.cam,g)}P(R.arma,X.arma||'nenhum',g);const s=X.atk.reduce((a,b)=>a+b,0),m=Math.max(...X.atk);P(R.el,X.atk.indexOf(m),g);P(R.conc,s?Math.min(9,Math.floor(10*m/s)):0,g);for(const k in X.st.co){R.buy[k]=R.buy[k]||[0,0,0];R.buy[k][0]+=g;R.buy[k][1]++;R.buy[k][2]+=X.st.co[k]}P(R.cla,'tem:'+!!X.cam,g)}}R.S=S;fs.appendFileSync('an_out.jsonl',JSON.stringify(R)+'\n')});module.exports=M;

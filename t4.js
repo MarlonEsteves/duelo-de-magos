@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');
+const srv=http.createServer((q,r)=>{const f=q.url==='/motor.js'?'motor.js':'index.html';r.setHeader('content-type',f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');r.end(fs.readFileSync('/home/user/padaria/'+f))}).listen(8125);
+(async()=>{const b=await chromium.launch();const errs=[];const p=await(await b.newContext({viewport:{width:360,height:700}})).newPage();p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8125/');await p.click('[data-a=solo]');const k=a=>p.click(`[data-a=${a}]`),t=()=>p.$eval('#app h1,#app h2',e=>e.textContent);
+await k('op1');await k('recomecar');await p.screenshot({path:'r.png'});await k('naorec');console.log(await t(),await p.getAttribute('[data-a=op1]','aria-pressed'));
+await k('fechar');await k('recomecar');await k('simrec');console.log(await t());await p.selectOption('#tempo','0');await k('solo');console.log(await t(),await p.textContent('#seg'));await k('recomecar');await k('simrec');await p.reload();await p.waitForTimeout(500);console.log(await t(),await p.evaluate(()=>document.documentElement.scrollWidth),errs);await b.close();srv.close()})();

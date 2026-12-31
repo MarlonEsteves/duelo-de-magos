@@ -1,0 +1,23 @@
+/* a história em pedaços: cada pessoa vencida conta uma parte e entrega uma peça do mural */
+const PCA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7h4.500a2.600 2.600 0 1 1 5 0H18v4.500a2.600 2.600 0 1 1 0 5V21h-4.500a2.600 2.600 0 1 0-5 0H4v-4.500a2.600 2.600 0 1 0 0-5z"/></svg>',
+FALA={chamado:'Quatro vilas caíram na mesma noite. Quem devia proteger cada uma agora ataca o próprio povo, sem lembrar quem é. Ninguém viu quem fez isso. Você vai libertar as vilas e descobrir.',
+ vter:'Ele não veio atrás das pessoas. Mandou a gente cavar dia e noite, até achar uma pedra com um dragão gravado.',
+ var:'Do alto do moinho eu vi quatro grupos saírem, um para cada cidade. Todos obedeciam a alguém de capuz.',
+ vfog:'Alguém de capuz tocou na minha forja, e o fogo ficou roxo. Depois disso, só lembro de obedecer.',
+ vagu:'Ele jogou algo na nascente. Quem bebeu da água perdeu a vontade. Eu fui a primeira.',
+ cter:'Ele sabia onde cada pedra estava. Só os cinco anciãos dos reinos conheciam esse segredo.',
+ cagu:'As pedras foram feitas pelos quatro magos da guerra: o Druida, o Feiticeiro, o Arcanista e o Guardião. O nome de um quinto mago foi raspado da parede.',
+ car:'Quebrar as pedras não basta. Para abrir o selo ele precisa da força dos cinco anciãos. Por isso foi para os reinos.',
+ cfog:'Cada cidade guarda uma pedra do selo. São as quatro juntas que prendem os dois dragões há mais de mil anos. A nossa ele já quebrou.',
+ r0:'Fui o primeiro ancião a cair. Ele me chamou pelo nome que eu tinha quando era aprendiz. Quase ninguém vivo sabe esse nome.',
+ r1:'O poder dele vem do abismo, o mesmo do dragão da escuridão. Nenhum mago vivo deveria ter essa força.',
+ r2:'Os mortos têm medo dele. Perguntei quem ele é, e nenhum espectro quis responder.',
+ r3:'Olhei para trás no tempo dele. Ele já estava lá no dia em que os dragões foram selados.',
+ r4:'Você chegou tarde. O selo rachou, e um dos dragões vai se soltar. Quem usa o capuz viu a nossa luta inteira e foi embora sorrindo.'},
+ // recorte de quebra-cabeça: 4 colunas, 3 linhas e o selo no centro, que é a última peça
+ pecaM=n=>{if(n===12)return'M200 104a46 46 0 1 0 .1 0z';const c=n%4,l=n>>2,x=c*100,y=l*100,s=(a,b)=>(a*7+b*5)%2?1:-1,H1=(x0,y0,d,k)=>k?`h${38*d}c${-6*d} ${-22*k} ${30*d} ${-22*k} ${24*d} 0h${38*d}`:`h${100*d}`,V1=(d,k)=>k?`v${38*d}c${22*k} ${-6*d} ${22*k} ${30*d} 0 ${24*d}v${38*d}`:`v${100*d}`;return`M${x} ${y}${H1(x,y,1,l?s(c,l):0)}${V1(1,c<3?s(c+9,l):0)}${H1(0,0,-1,l<2?s(c,l+1):0)}${V1(-1,c?s(c+8,l):0)}z`},
+ muralS=nova=>`<svg class="mrl" viewBox="-2 -2 404 304" role="img" aria-label="Mural antigo, ${HUMV.filter(f=>feita(FASES.indexOf(f))).length} de ${HUMV.length} peças"><defs>${HUMV.map((f,n)=>`<clipPath id="pm${n}"><path d="${pecaM(n)}"/></clipPath>`).join('')}</defs><rect width="400" height="300" fill="#0a171c"/>${HUMV.map((f,n)=>feita(FASES.indexOf(f))?`<g class="${f.id===nova?'pnova':''}"><image href="arte/mural.webp" width="400" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#pm${n})"/><path d="${pecaM(n)}" fill="none" stroke="#0009" stroke-width="1.600"/></g>`:`<path d="${pecaM(n)}" fill="${n===12?'#122a31':'#0d2027'}" stroke="#35525a" stroke-width="1.200"/>`).join('')}</svg>`;
+function telaFala(id){sai();musica(true);const f=FASES.find(x=>x.id===id),n=HUMV.filter(x=>feita(FASES.indexOf(x))).length,fu=f?palF(f)??f.k:3;
+ app.innerHTML=`<div class="falaq" style="background-image:linear-gradient(#06181e22,#06181e55 45%,#06181ef2 72%),url(arte/fundo${fu}.webp)"><div class="fpe">${f?`<img src="arte/r${figF(f)}.webp" alt="">`:[0,1].map(z=>`<img src="arte/${fig2('prof_aponta',z)}.webp" alt="">`).join('')}</div><div class="fcx"><b>${f?quemF(f):`${PROF[0]} e ${PROF[1]}`}<small>${f?tituloF(f):'Escola de Magia'}</small></b><p>“${FALA[id]}”</p></div>${f?`<div class="fmu">${muralS(id)}<small>Peça ${n} de ${HUMV.length}</small></div>`:''}<button class="go" data-a="mapa">${f?'Seguir viagem':'Começar a viagem'}</button></div>`;toca(f?'ganhou':'bom');app.querySelector('.go').focus()}
+function muralJ(){sai();musica(true);const L=HUMV.filter(f=>feita(FASES.indexOf(f)));
+ app.innerHTML=`<div class="mapa bolsaj murj"><div class="rolo"><div class="corpoj">${muralS()}<p class="pcl">${L.length===HUMV.length?'O mural está completo.':L.length?`${L.length} de ${HUMV.length} peças. Quem você liberta conta o que viu.`:'Quem você liberta conta o que viu e entrega uma peça deste mural.'}</p><ul class="cacl">${L.map(f=>`<li><span class="rtm" style="background-image:url(arte/r${figF(f)}.webp)"></span><span><b>${quemF(f)}</b><small class="sol">${tituloF(f)}, ${f.nome||REINO[f.k].nome}</small><small>${FALA[f.id]}</small></span></li>`).join('')}</ul></div></div>${topC('mapa','O inimigo sem nome')}</div>`}

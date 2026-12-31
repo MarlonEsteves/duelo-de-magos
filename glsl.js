@@ -1,0 +1,2 @@
+// compila os shaders no Chromium
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('console',m=>console.log(m.text()));await p.setContent('<body></body>');await p.addScriptTag({content:'const calmo=false;'+fs.readFileSync('/home/user/duelo/cena.js','utf8')+';window.C=Cena'});console.log('prepara',await p.evaluate(()=>C.prepara([])));await b.close()})()

@@ -1,0 +1,2 @@
+// os sons do arquivo único abrem todos?
+(async()=>{const{b,p,X,V}=await require('./baseI.js')(390,780,{f:3});const er=[];p.on('pageerror',e=>er.push(e.message));await p.mouse.click(200,300);await X("som=true;ligaSom();0").catch(e=>console.log(e.message));await p.waitForTimeout(5000);console.log('sons abertos',await V("Object.keys(BUF).length"),'de',await V("SONS.length+1"),await V("ac.state+' '+(BUF.raio?.duration||0).toFixed(2)"),er);await b.close()})()

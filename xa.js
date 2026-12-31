@@ -1,0 +1,7 @@
+// filme da transformação: node xa.js LxA bicho lado
+const [w,h]=process.argv[2].split('x').map(Number),e=+process.argv[3],q=process.argv[4];(async()=>{const er=[];const{b,p}=await require('./base.js')(w,h,{f:15});p.on('pageerror',x=>er.push(x.message));const ev=s=>p.evaluate(s=>EV(s),s);await ev("abreArena({luta:1,riv:{nome:'Rival',n:1},fig:9}).then(()=>{window.PR=1})");await p.waitForFunction('window.PR===1',null,{timeout:20000});
+await ev(`M.segueCam(E.${q},'xama');E.pveu=E.pvele=0;pinta();vidas();E.fase='revela';E.res=[];E.dados=[4,2,6];E.dadosE=[4,2,6];E.meu=[1,1,1];E.dele=[2,1,3];E.vez=1;colunas();botao();0`);await p.waitForTimeout(900);
+// câmera: guarda quadros pela própria página, no tempo do jogo
+await ev(`{const X=E.${q};X.vida=X.max;M.tira(X,X.max);X.esp=${e};const d0=Date.now();window.Q=[];escolheB;0}`);
+await ev(`window.F2=0;setInterval(()=>{if(toque){const f=toque;toque=null;f('${e}');setTimeout(()=>{if(toque){const g=toque;toque=null;g('go')}},60)}},400);trocaC().then(()=>{window.F2=1});0`);
+let i=0;const t0=Date.now();while(!(await p.evaluate('window.F2'))&&i<26&&Date.now()-t0<50000){await p.screenshot({path:`xa_${e}${q}_${String(i++).padStart(2,'0')}.png`,clip:{x:0,y:0,width:w,height:Math.round(h*.62)}})}await p.waitForTimeout(700);await p.screenshot({path:`xa_${e}${q}_99.png`,clip:{x:0,y:0,width:w,height:Math.round(h*.62)}});console.log(e,q,i,Date.now()-t0,er);await b.close()})().catch(x=>console.log('FALHA',x.message.slice(0,300)))

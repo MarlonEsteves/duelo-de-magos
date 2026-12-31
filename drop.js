@@ -1,0 +1,8 @@
+// joga de verdade no automático e compara a bolsa antes e depois: node drop.js fase H.f
+const FS=+process.argv[2],F=+process.argv[3];(async()=>{const er=[];const{b,p}=await require('./baseI.js')(390,760,{f:F});p.on('pageerror',e=>er.push(e.message));const ev=s=>p.evaluate(s=>EV(s),s),W=t=>p.waitForTimeout(t);
+await p.addInitScript(F=>{if(!sessionStorage.i2){sessionStorage.i2=1;localStorage.setItem('duelo-hist',JSON.stringify({f:F,nome:'Fantasma'}))}const s=setTimeout;window.setTimeout=(f,m,...a)=>s(f,m>20?m/8:m,...a)},F);await p.reload();await W(600);
+const inv="JSON.stringify([H.j.ped,H.j.bag,H.j.primos,H.j.pesc,H.j.eq,H.j.eqp,H.j.rac,H.j.moedas])",sal="JSON.stringify((j=>j&&[j.ped,j.bag,j.primos,j.pesc,j.eq,j.eqp,j.rac,j.moedas])(JSON.parse(localStorage['duelo-hist']).j))";
+await ev(`raca='mago';H.j=M.jornadaDe(${F}-LIC,FORTES());H.j.cam='guardiao';salvaJ();0`);console.log('antes ',await ev(inv));
+await ev(`fase(${FS});0`);await W(400);await ev('Object.assign(AUC,{vel:14});auLiga(true);window.L=[];let u="";new MutationObserver(()=>{const e=document.querySelector(".esp");const t=e?e.textContent:"";if(t&&t!==u){L.push(t.slice(0,220))}u=t}).observe(document.body,{subtree:true,childList:true});0');
+const t0=Date.now();let v=1;while(Date.now()-t0<42000){await W(200);if(await ev("E&&(E.eu.vida=Math.max(E.eu.vida,260),E.eu.atk=E.eu.atk.map(x=>Math.max(x,14)));!!document.querySelector('.fim')"))break}
+console.log((await ev("document.querySelector('.fim')?.innerText||'sem fim'")).replace(/\n/g,' '));console.log((await ev('L.join("\\n")')));console.log('depois',await ev(inv));console.log('salvo ',await ev(sal),er);await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

@@ -1,0 +1,3 @@
+# du.sh 'json' TT L est...
+J=$1;T=$2;L=$3;shift 3
+for e in "$@"; do INI=5 TT=$T L=$L timeout 57 node mc.js ${N:-300} "$J" $e,bem > du_$$_$e 2>&1; echo "$J tt$T rival$L $e: $(head -1 du_$$_$e | grep -o '[0-9]\+ *rod')% $(grep -o 'na rodada [0-9.]*' du_$$_$e | head -1) $(grep '^CAJ' du_$$_$e)"; done

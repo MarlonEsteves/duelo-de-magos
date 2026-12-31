@@ -1,0 +1,7 @@
+// fim da rodada (jogo manual), menu, som, sair, conta e aula
+const [w,h]=process.argv[2].split('x').map(Number);(async()=>{const er=[];const{b,p}=await require('./base.js')(w,h,{f:15});p.on('pageerror',e=>er.push(e.message));const ev=s=>p.evaluate(s=>EV(s),s),W=t=>p.waitForTimeout(t);const sh=n=>p.screenshot({path:`lb_${w}_${n}.png`});
+await ev(`abreArena({luta:1,riv:{nome:'Rival',n:1},fig:9}).then(()=>{E.rod=6;M.segueCam(E.eu,'guardiao');E.eu.vida=220;E.eu.max=400;E.eu.primo=true;E.eu.cour=40;vidas();rola();window.PR=1})`);
+await p.waitForFunction("EV(\"window.PR&&E.fase==='escolhe'\")",null,{timeout:20000});await W(300);await sh(1);for(let i=0;i<3;i++)await p.click('[data-e="0"]');await p.click('.pe .go');await W(2300);await sh(2);await p.click('#msg');await W(200);const c1=await p.evaluate(()=>document.querySelector('.jogo').className);await sh(3);await p.click('#msg');
+await p.waitForFunction("EV(\"E.vez===9\")",null,{timeout:40000});await W(300);await sh(4);
+await p.click('.rdb');await p.click('[data-sai=som]');await W(300);await sh(5);const s=await p.evaluate(()=>!!document.querySelector('#sai'));await p.keyboard.press('Escape');await p.evaluate(()=>{document.querySelectorAll('#som,#psom').forEach(x=>x.remove())});
+await ev("menuP()");await p.click('[data-sai=sair]');await W(200);const t=await p.textContent('#sai h2');await p.click('[data-sai=sim]');await W(700);console.log(w,c1,'sai aberto no som:',s,t,await p.evaluate(()=>!!document.querySelector('.arena')),'erros',er);await b.close()})().catch(e=>console.log('FALHA',e.message.slice(0,300)))

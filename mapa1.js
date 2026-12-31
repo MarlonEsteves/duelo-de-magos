@@ -1,0 +1,1 @@
+(async()=>{const{b,p}=await require('./baseI.js')(390,780,{f:7});await p.waitForTimeout(500);await p.evaluate(()=>EV('mapa();0'));await p.waitForTimeout(900);await p.screenshot({path:'mapa1.png'});console.log(await p.evaluate(()=>EV("document.querySelector('.mapa,.mp,#mapa')?.outerHTML.slice(0,1500)||app.innerHTML.slice(0,2500)")));await b.close()})()

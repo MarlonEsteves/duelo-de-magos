@@ -1,0 +1,12 @@
+// confere se o automático obedece: node aut2.js CLASSE PF fase CFG SEG
+const [cj,PF,FS,CFG,S]=[process.argv[2],+process.argv[3],process.argv[4],process.argv[5]||'{}',+(process.argv[6]||45)];(async()=>{const er=[];const{b,p,X}=await require('./base.js')(390,700,{f:15});p.on('pageerror',e=>er.push(e.message+' '+(e.stack||'').split('\n')[1]));const ev=s=>p.evaluate(s=>EV(s),s);
+await p.evaluate(()=>localStorage.setItem('duelo-hist','{}'));
+await ev(`(()=>{H.f=LIC+${PF}+1;H.nome='Ana';H.j=M.jornadaDe(${PF},FORTES());H.j.cam='${cj}'==='-'?null:'${cj}';if('${cj}'==='-')H.j.nj=Math.min(H.j.nj,3);H.j.primos=4;H.j.bag.refl=4;H.j.pesc=6;H.j.pocoes=[30,60,30];Object.assign(AUC,{vel:14},${CFG});
+ window.C={carga:0,cargaV:[],solta:0,bebe:[],primo:0,refl:0,selo:0,ali:0,foge:0,compra:{},fim:[],drag:0};
+ const h=(o,n,f)=>{const g=o[n];o[n]=function(...a){f.apply(this,a);return g.apply(this,a)}};
+ h(M,'guarda',function(X,m,v){if(X===E.eu)m.forEach((e,i)=>{if(e===4){C.carga++;C.cargaV.push(v[i]+(E.mon?'m':''))}})});h(M,'gasta',function(X,e){if(X===E.eu)C.solta++});h(M,'bebe',function(X,k){if(X===E.eu)C.bebe.push(Math.round(100*X.vida/X.max))});h(M,'ativa',function(X){if(X===E.eu&&X.primos)C.primo++});h(M,'usa',function(X,k){if(X===E.eu&&k==='refl')C.refl++});h(M,'montaEscudo',function(X){if(X===E.eu)C.selo++});h(M,'socorre',function(X){if(X===E.eu)C.ali++});h(M,'perdeDragao',()=>{C.drag+=100});h(M,'pagaDragao',()=>{C.drag++});h(M,'compra',function(X,c,o){if(X===E.eu){const k=c.ops?'cris'+c.ops[o][0]:Object.keys(c).filter(k=>k!=='v')[0];C.compra[k]=(C.compra[k]||0)+1}});h(M,'pega',function(X,q){if(X===E.eu)C.compra['l'+q]=(C.compra['l'+q]||0)+1});
+ if(${+(process.env.PULA||0)}){let z=0;setInterval(()=>{if(!z&&E&&E.rod===2&&E.ele){z=1;E.rod=8;for(const q of['eu','ele']){E[q].vida=E[q].max}}},30)}
+ let u=null;setInterval(()=>{const f=document.querySelector('.fim');if(f&&f!==u){u=f;C.fim.push(E.fs+':'+f.querySelector('h1').textContent.slice(0,16)+' r'+E.rod)}},20);
+ window.PRS=[];let q='',t0=performance.now();setInterval(()=>{const s=[E.fs,E.rod,E.fase,E.vez,E.eu.vida,E.ele.vida,E.eu.ouro,document.querySelector("#msg")?.textContent].join("|");if(s!==q||!AU){q=s;t0=performance.now()}else if(performance.now()-t0>5000){PRS.push(s);t0=performance.now()}},200);
+ auLiga(true);fase(${FS==='x'?`LIC+${PF}`:`FASES.findIndex((f,i)=>i<=H.f&&f.t==='${FS}'&&i>=LIC+${PF}-3)`})})()`);
+await p.waitForTimeout(S*1000);console.log(cj,FS,CFG,await ev('JSON.stringify([C,"parado",PRS,"AU",AU,AUV])'),'erros',er.slice(0,3));await b.close()})()

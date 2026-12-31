@@ -1,0 +1,1 @@
+const oo=M.pagaDragao;const ZA={ap:0,n:0,pl:0,v:0};M.pagaDragao=function(A,B,mo,...r){const t=A.tr?0:1,q=oo.call(this,A,B,mo,...r);ZA.n++;ZA.ap+=(q.p.apoio===t);ZA.pl+=q.pl[t]>q.pl[1-t];return q};process.on('exit',()=>require('fs').appendFileSync('dg_out.txt',process.env.NM+` apoio ${(100*ZA.ap/ZA.n).toFixed(0)}% leva mais prêmios ${(100*ZA.pl/ZA.n).toFixed(0)}% n${ZA.n}\n`));

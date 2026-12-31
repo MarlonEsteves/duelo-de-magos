@@ -1,0 +1,1 @@
+const c=M.caiMt;let n=0,s=0,h={};M.caiMt=function(X,T,k){const m=T['mef'+(k||'')],f=c.call(this,X,T,k);if(f&&T.cam!==undefined&&T.atk){n++;s+=f;h[m]=(h[m]||0)+1}return f};process.on('exit',()=>console.log('MT',n,(s/n).toFixed(1),JSON.stringify(h)))

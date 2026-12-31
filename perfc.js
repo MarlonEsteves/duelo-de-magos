@@ -1,0 +1,2 @@
+const PC=[0,0,0,0];{const a=M.aplica;M.aplica=function(v,x,y,A,B,...r){const q=a.call(this,v,x,y,A,B,...r);for(const[X,O,d]of[[A,B,q.eu],[B,A,q.ele]])if(d>0&&M.manto(X)>=0){PC[0]++;if(O.arma==='perfurante')PC[1]++;if(q.abs[X===A?'eu':'ele'])PC[2]++}return q}}
+process.on('exit',()=>{let s=0,p=0;for(const X of L){if(X.arma)s++;if(X.arma==='perfurante')p++}require('fs').appendFileSync('mv_out.txt','HOJE golpes em quem tem manto '+PC[0]+', de Perfurante '+(100*PC[1]/PC[0]|0)+'%, viraram carga '+(100*PC[2]/PC[0]).toFixed(1)+'%; magos com Perfurante no fim '+(100*p/s|0)+'%\n')});

@@ -1,0 +1,5 @@
+// carga de bônus: valor do dado, diferença de dano (com teto) ou fixa; mede quanto vale por carga solta
+const M=require('./clr.js'),K=process.env.K||'nada',V=+process.env.V||0;let n=0,b=0,dif=0,val=0,che=0,usoN=0,usoS=0;
+const ga=M.gasta;M.gasta=function(X,e){const k=X.cargas.length,r=ga.apply(this,arguments);if(k&&!X.cargas.length){usoN+=k;usoS+=r}return r};
+const ap=M.aplica;M.aplica=function(v,a,b0,A,B,ca,cb,vb){const r=ap.apply(this,arguments);if(!r.g)return r;const de=r.eu+(r.cou_eu||0),dl=r.ele+(r.cou_ele||0),eu=r.g==='eu',Z=eu?A:B,d=eu?de-dl:dl-de;if(d>0&&Z.vida>0){n++;dif+=d;if(K!=='nada'){if(Z.cargas.length>=M.MAXC)che++;else{const c=K==='dado'?(eu?v:vb):K==='dif'?Math.max(1,Math.min(V,Math.round(d/2))):V;Z.cargas=[...Z.cargas,c];b++;val+=c}}}return r};
+process.on('exit',()=>console.log(K,V,'casos/partida (2 magos)',(n/2500).toFixed(1),'perda média',(dif/n).toFixed(1),'| bônus dado',b,'valor médio',(val/b).toFixed(1),'cheio',(100*che/n).toFixed(0)+'%','| ao soltar, cada carga vale',(usoS/usoN).toFixed(1)));module.exports=M;

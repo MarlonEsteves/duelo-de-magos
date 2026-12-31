@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),fs=require('fs');const D='/home/user/duelo/';
+(async()=>{const b=await chromium.launch();await Promise.all([[390,700],[740,340]].map(async([W,H])=>{const p=await b.newPage({viewport:{width:W,height:H}});p.on('pageerror',e=>console.log(W,e.message));
+await p.route('http://d/**',r=>{let f=new URL(r.request().url()).pathname.slice(1)||'index.html';if(!fs.existsSync(D+f))return r.fulfill({status:404,body:''});let q=fs.readFileSync(D+f);if(f==='index.html')q=q.toString().replace('function vidas(){','window.EV=c=>eval(c);function vidas(){');r.fulfill({contentType:f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html;charset=utf-8':f.endsWith('wasm')?'application/wasm':f.endsWith('webp')?'image/webp':'application/octet-stream',body:q})});
+await p.goto('http://d/');await p.click('[data-a=zero]');for(const a of['regras','niveis','valores','comeca'])await p.click(`[data-a=${a}]`);await p.waitForSelector('.cam');
+await p.evaluate(()=>{EV("Object.assign(E.eu,{arma:'furia',nl:1,cam:'druida',vida:120,ouro:60,atk:[0,14,0,3],nv:[0,3,0,1],nc:[0,6,0,1]});Object.assign(E.ele,{cam:'guardiao',def:[0,0,0,8]});E.rod=5;pinta();vidas();oferta();0")});
+await p.waitForTimeout(3500);await p.screenshot({path:`v${W}_0.png`});await p.click('[data-p=lcri]');await p.waitForTimeout(500);await p.screenshot({path:`v${W}_1.png`});
+await p.evaluate(()=>{EV("M.tira(E.eu,999);vidas();segunda('eu');0")});await p.waitForTimeout(500);await p.screenshot({path:`v${W}_2.png`})}));await b.close()})()

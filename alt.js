@@ -1,0 +1,4 @@
+// altura da arena ao longo de uma partida no automático: node alt.js LxA fase
+const[W,H]=process.argv[2].split('x').map(Number),F=+process.argv[3];(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:31});const w=ms=>p.waitForTimeout(ms);
+await X("raca='mago';H={f:31,j:null,vl:['vter','var','vfog','vagu','vpir','vcle','vtem'],pe:[],fl:[],nome:'Teste'};H.j=M.jornadaDe(9,FORTES());H.j.cam='bruxo'");
+await X(`fase(${F})`);await w(1500);await X("window.AH={};Object.assign(AUC,{vel:6});setInterval(()=>{const a=app.querySelector('.arena');if(!a||!E)return;const k=(E.fase||'?')+(E.mon?'+m':'')+(E.mon?.dr?'d':'')+' '+a.clientHeight;AH[k]=(AH[k]||0)+1;const t=E.fase+a.clientHeight;if(!window['z'+t]){window['z'+t]=1}},60);auLiga(true)");await w(45000);console.log(W,H,F,await V("JSON.stringify(AH)"));await p.screenshot({path:`alt_${W}_${H}.png`});await b.close()})().catch(e=>{console.log('FALHA',e.message.slice(0,300));process.exit(1)})

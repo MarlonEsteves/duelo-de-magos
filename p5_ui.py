@@ -1,0 +1,21 @@
+# Alquimista: até 5 poções por rodada, as iguais somam
+F='/home/user/duelo/index.html';t=open(F).read()
+def r(a,b,n=1):
+    global t;assert t.count(a)==n,(t.count(a),a[:90]);t=t.replace(a,b)
+r("VERP=16","VERP=17")
+r("'elx','ativ','atE','bst'","'elx','nfo','nca','esm','nb','bst'");r("PARTE.slice(0,35)","PARTE.slice(0,37)")
+r("X.hoje={};vidas();await oferta();await montar();if(await caca())return;X.bebeu=false}","X.hoje={};vidas();await oferta();await montar();if(await caca())return;M.zeraB(X)}")
+r("if(!M.podeSang(X))return;X.bebeu=true;","if(!M.podeSang(X))return;M.contaB(X);")
+a=t.index("m.ativ?`<span");b=t.index(",...ativos(E[q===",a)
+t=t[:a]+"m.nfo?`<span style=\"color:${ELXN.fo[1]}\">+${M.XFO*m.nfo} por golpe</span>`:'',m.nca?`<span style=\"color:${ELXN.ca[1]}\">toma ${M.XCA*m.nca} a menos</span>`:'',m.esm?`<span style=\"color:${ELXN.es[1]}\">protegido de ${prote(m).join(' e ')}</span>`:''"+t[b:]
+r("const tiposP=X=>","const prote=X=>M.NOME.filter((_,e)=>(X.esm||0)>>e&1),tiposP=X=>")
+r("function viuE(q,k){","function viuE(q,k,e){");r("k==='fo'?`+${M.XFO} por golpe`:k==='ca'?`−${M.XCA} por golpe`:k==='es'?`Protegido de ${M.NOME[X.atE]}`","k==='fo'?`+${M.XFO*X.nfo} por golpe`:k==='ca'?`−${M.XCA*X.nca} por golpe`:k==='es'?`Protegido de ${e==null?prote(X).join(' e '):M.NOME[e]}`")
+r("mb=E.tut||PV?null:E.ele.bst===M.XMR&&E.ele.bebeu?'mu':E.ele.ativ;if(mb&&!E.final){viuE('ele',mb);if(mb==='mu')await virouM('ele');else await T(500)}","mb=E.tut||PV||E.final||!E.ele.nb?[]:[E.ele.bst===M.XMR&&'mu',E.ele.nfo&&'fo',E.ele.nca&&'ca',E.ele.esm&&'es'].filter(Boolean);for(const k of mb){viuE('ele',k);if(k==='mu')await virouM('ele');else await T(500)}")
+r("viuE('eu',q);if(q==='mu')await virouM('eu')}if(E.fase==='escolhe'){colunas();botao()}","viuE('eu',q,+k[2]||0);if(q==='mu')await virouM('eu')}if(E.fase==='escolhe'){colunas();botao();if(M.alq(X)&&!X.bebeu&&variasP(X)&&!$('bolsa'))pocoesD()}")
+r("""data-beb="${sg?'sg':'es'}${e}" ${ok?'':'disabled'}""","""data-beb="${sg?'sg':'es'}${e}" ${ok&&!(k==='es'&&(X.esm||0)>>e&1)?'':'disabled'}""")
+r("X.bebeu&&!X.antesD&&!X.livre?'Você já bebeu nesta rodada.'","M.alq(X)&&!X.antesD&&!X.livre?(X.bebeu?`Você já bebeu ${M.MXB} nesta rodada.`:`Você pode beber mais ${M.MXB-(X.nb||0)} nesta rodada. As iguais somam.`):X.bebeu&&!X.antesD&&!X.livre?'Você já bebeu nesta rodada.'")
+r("X.bebeu&&!X.antesD&&!X.livre?'já bebeu':'escolher'","X.bebeu&&!X.antesD&&!X.livre?'já bebeu':M.alq(X)&&!X.antesD&&!X.livre?`${X.nb||0} de ${M.MXB}`:'escolher'")
+r("de vida, uma por rodada`]","de vida${M.alq(E?.eu||{})?'':', uma por rodada'}`]")
+r("alquimista:['Alquimista',l=>`poções: ganha uma por rodada, sorteada, e troca de elemento sem gastar nada`","alquimista:['Alquimista',l=>`poções: ganha uma por rodada e bebe até ${M.MXB} de uma vez`")
+r("Ataque, Defesa, Proteção ou Mutação. As de cura rendem 25% a mais.","Ataque, Defesa, Proteção ou Mutação. Ele pode guardar e beber até ${M.MXB} na mesma rodada, e as iguais somam.")
+open(F,'w').write(t)
