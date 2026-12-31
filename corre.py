@@ -10,5 +10,5 @@ r("</style>","""#folq li b>svg{width:20px;height:20px;vertical-align:-3px;margin
 .ficha .pula{position:static;color:#a9c3bd;background:none;text-decoration:underline;justify-self:center;padding:0 8px}
 @media(max-width:400px){.clj .corpoj h2{font-size:29px;padding-inline:48px 0}.clj .cam .mag.pint span{font-size:clamp(14px,4.3vw,17px)!important}.clj .cam .mag.pint small{font-size:11.5px!important}}
 </style>""")
-t,n=re.subn(r"\bVERP=46\b","VERP=47",t);print('versão',n)
+t,n=re.subn(r"\bVERP=46\b","VERP=48",t);print('versão',n)
 open(F,'w').write(t)
