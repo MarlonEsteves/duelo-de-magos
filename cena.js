@@ -7,7 +7,7 @@ const FS=`#version 300 es
 precision highp float;in vec2 q;out vec4 O;
 uniform vec2 R;uniform float T,L,Es;uniform vec4 V;uniform sampler2D F,A,B,Am,Bm,Ka,Kb;uniform vec4 Ha,Hb,Ja,Jb;
 uniform vec4 Pc,Jc,Hc,Aw,Ae,Ra,Rb,Rc;uniform vec2 Tc;uniform vec3 Cc;uniform sampler2D C0,C1,C2;uniform vec4 Pa,Pb,Au,Av;uniform vec4 Ac,Ad;uniform vec4 Ga,Gb;uniform vec2 Ta,Tb;uniform vec3 Ca,Cb;uniform vec4 Lu[4];uniform vec3 Lc[4];uniform vec4 Cl;uniform vec3 Bf;uniform vec4 Br;
-uniform vec4 Oa[27];uniform vec3 Ob[27];uniform vec4 Rq[3],Bc;int Jo=0;vec4 Rz;uniform sampler2D Bo;
+uniform vec4 Oa[27];uniform vec3 Ob[27];uniform vec4 Rq[3],Bc;int Jo=0;vec4 Rz;uniform sampler2D Bo;uniform vec3 Vs;uniform vec4 Sa,Sb;uniform sampler2D Tr;uniform vec3 To;uniform vec4 Fr,Fl;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*no(p);p=p*2.03+17.;a*=.5;}return s;}
@@ -33,15 +33,15 @@ float gPx,Lz;vec4 tl(sampler2D S,vec2 u){return textureLod(S,u,Lz);}
 vec4 caj(sampler2D K,vec4 J,vec4 I,vec2 p){if(I.w<.5)return vec4(0);vec2 d=p-J.xy;float c=cos(J.z),e=sin(J.z);d=vec2(c*d.x+e*d.y,-e*d.x+c*d.y)/J.w;vec2 k=vec2(d.x/I.x+.5,1.-(d.y+I.y));if(k.x<.01||k.x>.99||k.y<.005||k.y>.995)return vec4(0);return tl(K,k);}
 vec4 fig(sampler2D X,sampler2D M,sampler2D K,vec4 J,vec4 I,vec4 P,vec4 G,vec2 E,vec3 ce,vec2 s,vec2 bz,out float ag){Lz=max(0.,log2(720.*gPx/P.z));
  // P: x, chão, altura, lado (1 olha para a direita). G: empurrão, clarão, respiro, inclinação
- ag=0.;vec2 l=vec2((s.x-P.x-G.x)*P.w,P.y-s.y);l.x-=l.y*G.w*.01;float H=P.z*(1.+.012*sin(T*1.7+P.x));vec2 u=vec2(l.x/(H*E.y)+.5,l.y/H);
+ ag=0.;vec2 l=vec2((s.x-P.x-G.x)*P.w,P.y-s.y);l.x-=l.y*G.w*.01;float H=P.z*(E.x<-7.5?1.:1.+.012*sin(T*1.7+P.x));vec2 u=vec2(l.x/(H*E.y)+.5,l.y/H);
  if(u.x<-.15||u.x>1.15||u.y<-.05||u.y>1.2)return vec4(0);
  float bx=1.-u.y,m0=tl(M,vec2(u.x,bx)).r,at=smoothstep(.62,.02,u.y);
- u.x+=(sin(T*1.5+u.y*7.+P.x)*.012+sin(T*2.3+u.y*12.)*.005)*at*(.35+m0)*step(-1.5,E.x);u.x+=sin(T*1.1+P.x)*.0035*u.y;
+ u.x+=(sin(T*1.5+u.y*7.+P.x)*.012+sin(T*2.3+u.y*12.)*.005)*at*(.35+m0)*step(-1.5,E.x);if(E.x>-7.5)u.x+=sin(T*1.1+P.x)*.0035*u.y;
  // monstro vivo: respira, balança, mexe cabeça, cauda, asas ou tentáculos. E.x = -2 comum, -3 com asas, -4 tentáculos; menos 3 se for de fogo
- float fo=0.;if(E.x<-1.5){float kd=-2.-E.x;if(kd>2.5){fo=1.;kd-=3.;}float pf=smoothstep(.1,.42,u.y),dx=u.x-.5,o=smoothstep(.16,.5,abs(dx))*(kd>1.5?smoothstep(.02,.25,u.y):pf),sd=sign(dx),re=sin(T*2.1);
+ float fo=E.x<-8.5?1.:0.,asa=0.;bool bon=E.x<-7.5;if(E.x<-1.5&&!bon){float kd=-2.-E.x;if(kd>2.5){fo=1.;kd-=3.;}float pf=smoothstep(.1,.42,u.y),dx=u.x-.5,o=smoothstep(.16,.5,abs(dx))*(kd>1.5?smoothstep(.02,.25,u.y):pf),sd=sign(dx),re=sin(T*2.1);
   // esqueleto: cada junta gira a sua parte em volta de um ponto (pescoço, ombro, raiz da asa, da cauda). Os pés não saem do lugar
   {float q=smoothstep(.06,.62,u.y);u.x-=Rz.x*q;u.y/=1.+Rz.y*smoothstep(0.,.3,u.y)+.02;u.y*=1.02;u.x=.5+(u.x-.5)*(1.-Rz.z*smoothstep(.3,.55,u.y)*smoothstep(.95,.62,u.y)*smoothstep(.45,.1,abs(u.x-.5)));
-   vec2 z=vec2(u.x*E.y,u.y);for(int i=0;i<9;i++){vec4 a=Oa[i+Jo*9];vec3 b=Ob[i+Jo*9];if(b.x<=0.)continue;vec2 d=a.zw-a.xy;float k=dot(z-a.xy,d)/dot(d,d);float f=length(z-a.xy-d*clamp(k,0.,1.));float w=smoothstep(b.x,b.x*.45,f)*smoothstep(-.05,.75,k);if(w<=0.)continue;float g=-(b.y+b.z*(k-.5))*w,C=cos(g),S=sin(g);vec2 v=z-a.xy;z=a.xy+vec2(C*v.x-S*v.y,S*v.x+C*v.y);}u=vec2(z.x/E.y,z.y);}
+   vec2 z=vec2(u.x*E.y,u.y);for(int i=0;i<9;i++){vec4 a=Oa[i+Jo*9];vec3 b=Ob[i+Jo*9];float sg=0.,cau=0.;if(b.x>25.){b.x-=30.;sg=1.;cau=1.;}else if(b.x>15.){b.x-=20.;sg=-1.;}else if(b.x>5.){b.x-=10.;sg=1.;}if(b.x<=0.)continue;vec2 d=a.zw-a.xy;float k=dot(z-a.xy,d)/dot(d,d);float f=length(z-a.xy-d*clamp(k,0.,1.));float w=smoothstep(b.x,b.x*.45,f)*smoothstep(-.05,.75,k);if(cau>.5)w*=1.-smoothstep(.70,.78,z.x/E.y)*(1.-smoothstep(.60,.72,z.y));if(w<=0.)continue;if(sg!=0.){asa=max(asa,w);}float g=-(b.y+b.z*(k-.5))*w,C=cos(g),S=sin(g);vec2 v=z-a.xy;z=a.xy+vec2(C*v.x-S*v.y,S*v.x+C*v.y);}u=vec2(z.x/E.y,z.y);}
   if(kd>1.5){float o2=smoothstep(.14,.4,abs(u.x-.5));u.x+=sin(T*1.5+u.y*8.+dx*7.)*.02*o2;u.y+=sin(T*1.8+dx*13.)*.02*o2*smoothstep(.02,.3,u.y);}
   if(fo>.5)u+=vec2(no(vec2(u.x*22.,u.y*16.-T*4.))-.5,no(vec2(u.x*18.+7.,u.y*14.-T*4.6))-.5)*vec2(.016,.026)*smoothstep(.35,.95,u.y+o*.4);bx=1.-u.y;}
  // o braço do cajado sobe e avança: a pintura estica em volta da mão
@@ -58,8 +58,8 @@ vec4 fig(sampler2D X,sampler2D M,sampler2D K,vec4 J,vec4 I,vec4 P,vec4 G,vec2 E,
    if(nl>.5){vec2 g=fract(vec2(u.x*E.y,u.y)*(26.-nl))-.5;float z=smoothstep(.36,.22,abs(g.x)+abs(g.y))*f2;float pu=.75+.25*sin(T*2.4+u.y*10.);al=mix(al,mix(me,ce*1.3+.15,nl>2.5?.75:.2)*(nl>2.5?1.25*pu:bri),z*.9);br=max(br,z*max(.6,nl-1.)*.3);}
    if(nl>.5&&Jo!=1){vec2 g=vec2((u.x-.6)*E.y,u.y-.5);float d=length(g),an=atan(g.y,g.x),R0=.062+.011*nl,li=smoothstep(.006,.002,abs(d-R0))+smoothstep(.005,.0015,abs(d-R0*.8))*.7,es=abs(cos(an*(nl>3.5?4.:2.)+T*.25));li+=smoothstep(.007,.0015,abs(d-R0*(.28+.42*es)))*.9;if(nl>3.5)li+=smoothstep(.02,.0,abs(d-R0*1.22)*step(.6,sin(an*12.-T*.5)))*step(R0*1.1,d)*step(d,R0*1.34)*.8;li=min(1.,li)*m.r;float pu=.8+.3*sin(T*2.1);al=mix(al,mix(me,ce,.35)*1.35*pu+.15,li*.92);al+=ce*exp(-d*d/(R0*R0)*.9)*m.r*.3*pu*max(.6,nl-2.);br=max(br,li*.95);}
    if(nl>3.5){float ra=pow(max(0.,sin(u.x*22.+fb(vec2(u.x*6.,u.y*3.-T*.5))*6.)),7.)*smoothstep(.0,.5,u.y)*(.5+.5*sin(T*1.3+u.y*6.));al+=(ce*.6+.25)*ra*m.r*.55;br=max(br,ra*m.r*.5);}}}
- vec3 am=L<.5?vec3(.6,.75,.92):L<1.5?vec3(1.,.8,.7):vec3(.85,.6,.62);vec3 o=al*(am*1.32+luz(s,n,2600.)*1.15);o=mix(o,al*1.25,br*.75);
- float ri=pow(1.-clamp(n.z,0.,1.),2.)*max(0.,-n.y*.6+.5);o+=(L<.5?vec3(.35,.75,.9):L<1.5?vec3(1.,.6,.3):vec3(1.,.32,.15))*ri*.55;
+ vec3 am=L<.5?vec3(.6,.75,.92):L<1.5?vec3(1.,.8,.7):vec3(.85,.6,.62);vec3 lt=am*1.32+luz(s,n,2600.)*1.15;/* os dois dragões principais guardam a própria cor em qualquer arena */if(E.x<-7.5&&E.x>-7.9)lt=mix(vec3(dot(lt,vec3(.3,.45,.25))),lt,.24);vec3 o=al*lt;if(asa>.01){vec3 q=vec3(0);for(int i=0;i<4;i++){float d=length(Lu[i].xy-s);q+=Lc[i]*Lu[i].w*exp(-d*d/11000.);}float fi=smoothstep(.16,.5,dot(al,vec3(.3,.5,.2)));o+=al*q*fi*asa*.85;}o=mix(o,al*1.25,br*.75);
+ float ri=pow(1.-clamp(n.z,0.,1.),2.)*max(0.,-n.y*.6+.5);o+=(L<.5?vec3(.35,.75,.9):L<1.5?vec3(1.,.6,.3):vec3(1.,.32,.15))*ri*(E.x<-7.5?.16:.55);if(E.x<-7.5){float lu=dot(o,vec3(.3,.59,.11));o=mix(vec3(lu),o,1.08);o=max(o-.045,0.)*1.07;}
  // contorno do elemento fora do corpo: labaredas, névoa, brisa
  float a=c.a;if(e>=0&&m.a<2.){float w=0.;for(int i=1;i<6;i++){float z=float(i)*.022;vec2 d=e==1?vec2((no(vec2(u.x*16.+float(i),u.y*9.-T*2.6))-.5)*.05,z*1.15):e==2?vec2(sin(T*1.5+u.y*9.+z*20.)*z*1.1,z*.25):vec2(sin(float(i)*2.4+T)*z*.55,cos(float(i)*2.4+T)*z*.5);vec2 y=t+d;if(y.y<1.&&y.x>0.&&y.x<1.)w=max(w,tl(M,y).r*(1.-float(i)/6.5));}
   w*=1.-a;float nz=fb(vec2(u.x*11.,u.y*8.-T*(e==1?2.1:.5)));if(e==1)w*=smoothstep(.28,.62,nz+w*.35);else w*=.45*nz;w*=.8+.16*floor(fract(E.x)*5.);ag=w;vec3 kc=e==1?mix(vec3(.9,.14,.02),vec3(1.,.72,.2),w):ce;o=mix(kc*1.1,o,a);a=max(a,min(1.,w*(e==1?1.25:.8)));if(e==1)ag=w*.7;}
@@ -68,6 +68,25 @@ vec4 fig(sampler2D X,sampler2D M,sampler2D K,vec4 J,vec4 I,vec4 P,vec4 G,vec2 E,
 float vulto(sampler2D M,vec4 P,vec2 E,vec2 s){Lz=2.;float y=(s.y-P.y+5.)/P.z*3.1;if(y<-.03||y>1.)return 0.;vec2 u=vec2((s.x-P.x-y*26.*P.w*-1.)*P.w/(P.z*E.y)+.5,1.-max(y,0.));if(u.x<0.||u.x>1.)return 0.;return tl(M,u).a*(1.-y*.75);}
 float toque(sampler2D M,vec4 P,vec2 E,vec2 s,float lift){float y=(s.y-P.y)/P.z;if(abs(y)>.09)return 0.;Lz=3.5;vec2 u=vec2((s.x-P.x)*P.w/(P.z*E.y)+.5,.0);if(u.x<.02||u.x>.98)return 0.;float a=0.;a+=tl(M,vec2(u.x,.985)).a;a+=tl(M,vec2(u.x,.96)).a*.8;a+=tl(M,vec2(u.x,.92)).a*.5;return min(1.,a*.75)*exp(-y*y/(y<0.?.0009:.0004))/(1.+lift*.06);}
 uniform vec3 Al2;
+// sopro: massa que corre da boca ao alvo, rasgada por ruído que anda junto com ela. cobre o que está atrás em vez de somar luz, por isso não apaga o cenário
+vec4 sopro(vec2 s){vec2 e=Sa.zw-Sa.xy,d=s-Sa.xy;float L2=dot(e,e),Lg=sqrt(L2),u=dot(d,e)/L2,v=(d.x*e.y-d.y*e.x)/L2;if(u<-.06||u>1.3)return vec4(0);int k=int(Sb.w+.5);
+ float vel=k==0?8.:k==2?9.:k==3?6.:6.5,ab=k==0?.11:k==2?.17:k==3?.18:.2,w=mix(k==1?.03:.024,ab,pow(clamp(u,0.,1.3),.72));if(abs(v)>w*2.4)return vec4(0);
+ float q=v/w;vec2 p=k==2?vec2(u*2.6-T*vel*.55,q*2.6):k==0?vec2(u*4.2-T*vel*.8,q*2.1):vec2(u*3.4-T*vel*.62,q*1.7);
+ // a massa se dobra enquanto anda; perto da boca é lisa, no fim é toda rasgada
+ vec2 z=vec2(fb(p*.9+vec2(T*.7,3.)),fb(p*.9+vec2(9.,-T*.9)))-.47;p+=z*(k==2?1.:1.9);q+=(z.y*1.5+sin(u*9.-T*13.)*.16)*smoothstep(.05,.7,u);
+ float n=fb(p*1.5),n2=fb(p*3.6+7.),r=smoothstep(.0,.8,u);
+ float m=1.-q*q*.92+(n-.47)*(k==1?.8+1.7*r:1.1+2.6*r)+(n2-.47)*(.5+1.1*r)+(k==1?.18:0.);
+ float ev=(1.-smoothstep(Sb.x-.22,Sb.x,u+(n-.5)*.3))*smoothstep(Sb.y-.1,Sb.y+.22,u+(n-.5)*.35+(Sb.y>0.?0.:.4))*(1.-smoothstep(1.02,1.28,u+(n-.5)*.3));m*=ev;m-=Sb.y*.35*(1.-n);
+ float a=smoothstep(.04,.62,m),h=clamp(m*(1.12-.5*u)+(n2-.5)*.5,0.,1.);vec3 c;
+ if(k==1){float n3=fb(vec2(p.x*2.2+3.,p.y*3.4+n*2.));h=clamp(.36+.34*m-.30*u-.16*q*q+(n-.47)*1.5+(n3-.47)*1.7,0.,1.);c=mix(vec3(.38,.05,.02),vec3(.86,.2,.03),smoothstep(.02,.3,h));c=mix(c,vec3(1.,.47,.06),smoothstep(.26,.56,h));c=mix(c,vec3(1.,.76,.26),smoothstep(.54,.84,h));c=mix(c,vec3(1.,.93,.66),smoothstep(.84,1.02,h)*(1.-u*.7));a=max(a*(.62+.38*smoothstep(.05,.4,h)),.0);
+  // calor em volta da chama, fraco, só na borda
+  float g=exp(-q*q*.9)*.22*ev*smoothstep(-.05,.1,u)*smoothstep(2.3,1.4,abs(v/w))*(1.-Sb.y*.6);c=mix(vec3(.95,.3,.05),c,a/(a+g*(1.-a)+.001));a=a+g*(1.-a);}
+ else if(k==0){float f=smoothstep(.5,.86,n2+.1*r)*.75;c=mix(vec3(.03,.2,.48),vec3(.12,.5,.82),smoothstep(.2,.75,h));c=mix(c,vec3(.45,.8,.95),smoothstep(.7,1.,h)*.7);c=mix(c,vec3(.88,.97,1.),max(f*.85,smoothstep(.5,.1,m)*.35));a*=.93;}
+ else if(k==2){float f=smoothstep(.42,.66,n);c=mix(vec3(.45,.72,.7),vec3(.93,1.,.98),f);a*=.3+.55*f;}
+ else{c=mix(vec3(.2,.13,.08),vec3(.56,.4,.24),smoothstep(.15,.8,h));c=mix(c,vec3(.8,.62,.38),smoothstep(.75,1.,h)*.6);a*=.88;}
+ return vec4(c,a);}
+/* dentro da boca: círculo da bola, só abaixo da linha dos dentes de cima */
+float dentro(vec2 p){if(Fr.z<=0.)return 0.;float d=length((p-Fr.xy)*vec2(1.,Fr.w)),l=mix(Fl.y,Fl.w,(p.x-Fl.x)/(Fl.z-Fl.x));return (1.-smoothstep(Fr.z*.96,Fr.z*1.04,d))*smoothstep(-.002,.004,p.y-l);}
 void main(){vec2 s=vec2(V.x+q.x*V.z,V.y+(1.-q.y)*V.w);
  gPx=length(dFdx(s));vec2 f=(s-Bf.xy)/Bf.z+.5+Cl.xy*.006;float hz=Bf.y;
  vec3 b=texture(F,clamp(f,.001,.999)).rgb;
@@ -81,19 +100,20 @@ void main(){vec2 s=vec2(V.x+q.x*V.z,V.y+(1.-q.y)*V.w);
  vec2 c=(s-vec2(200.,mix(hz,Pa.y,.45)))/vec2(150.,34.);float r=length(c),an=atan(c.y,c.x);float w=fwidth(r)*1.4;b+=(L<.5?vec3(.25,.95,.85):L<1.5?vec3(1.,.72,.25):vec3(1.,.3,.1))*(smoothstep(w,0.,abs(r-1.)-.006)+smoothstep(w,0.,abs(r-.82)-.003)*.7+step(.84,r)*step(r,.98)*smoothstep(.55,.7,no(vec2(an*17.+T*.5,3.)))*.45)*Cl.w*.8;
  float ga,gb;Jo=0;Rz=Rq[0];vec4 x=fig(A,Am,Ka,Ja,Ha,Pa,Ga,Ta,Ca,s,Br.xy,ga);Jo=1;Rz=Rq[1];vec4 y=fig(B,Bm,Kb,Jb,Hb,Pb,Gb,Tb,Cb,s,Br.zw,gb);{b=1.-(1.-min(b,1.))*(1.-min(porte(s,Pb,Rb),.9));vec3 u=aura(s,Av,Ad);b=sobre(b,u);b=mix(b,y.rgb+u*.3,y.a);}b+=Cb*gb*.6;{b=1.-(1.-min(b,1.))*(1.-min(porte(s,Pa,Ra),.9));vec3 u=aura(s,Au,Ac);b=sobre(b,u);b=mix(b,x.rgb+u*.3,x.a);}b+=Ca*ga*.6;
  if(Pc.z>0.){float gc;{vec4 qc=Pc;qc.y+=Al2.z;b*=1.-.72*toque(C1,qc,Tc,s,Al2.z);}Jo=2;Rz=Rq[2];vec4 y=fig(C0,C1,C2,Jc,Hc,Pc,vec4(0),Tc,Cc,s,vec2(0),gc);b=1.-(1.-min(b,1.))*(1.-min(porte(s,Pc,Rc),.9));vec3 u=aura(s,Aw,Ae);b=sobre(b,u);b=mix(b,y.rgb+u*.3,y.a)+Cc*gc*.6;}
+ if(Sb.z>0.){vec4 k=sopro(s);b=mix(b,k.rgb,k.a);}
  // brilho no ar em volta de cada luz
  for(int i=0;i<4;i++)if(Lu[i].w>.01){float d=length(Lu[i].xy-s);b+=Lc[i]*Lu[i].w*(.17*exp(-d*d/900.)+.06*exp(-d*.028));}
  // partículas soltas no ar: vagalumes, poeira, brasas
  for(int i=0;i<16;i++){float k=float(i),v=.35+h1(vec2(k,1.))*.7;vec2 o=vec2(mod(h1(vec2(k,2.))*400.+sin(T*v+k)*22.+T*3.*v,400.),L>1.5?mod(260.-T*15.*v-k*37.,400.)-140.:150.+sin(T*v*.7+k*2.)*46.+h1(vec2(k,3.))*50.);float d=length(s-o);b+=(L<.5?vec3(.7,1.,.55):L<1.5?vec3(1.,.8,.45):vec3(1.,.42,.12))*exp(-d*d/2.2)*(.4+.6*sin(T*v*3.+k*5.));}
- b=clamp(b,0.,1.);b=mix(b,b*b*(3.-2.*b),.2);vec2 z=q-.5;b*=1.-.22*dot(z,z);b=mix(b,Lc[3],Cl.z);O=vec4(b,1);}`;
+ b=clamp(b,0.,1.);b=mix(b,b*b*(3.-2.*b),.2);vec2 z=q-.5;b*=1.-.22*dot(z,z);b=mix(b,Lc[3],Cl.z);if(To.x>.5&&(q.x-To.y)*To.z>=0.){vec4 k=texture(Tr,vec2(q.x,1.-q.y))*(1.-(To.x<1.5?x.a:y.a)*(1.-dentro(vec2(q.x,1.-q.y))));b=b*(1.-k.a)+k.rgb;}O=vec4(b,1);}`;
 let antes=false,extra=null,va,gl,cv,pr,U={},tex={},ok=false,vivo=0,est=null,t0=performance.now(),raf=0,ul=0,res=(navigator.deviceMemory||8)<=4?.8:1,mede=[],pronto={};
-const lz=[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],G={eu:[0,0,0,0],ele:[0,0,0,0]},Al={eu:[0,0,0,0],ele:[0,0,0,0]};const Ds={eu:[0,0,1],ele:[0,0,1]},Rg={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:0},Gs={eu:[0,0,0],ele:[0,0,0]};let clar=0,circ=0,treme=[0,0];
+const lz=[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],G={eu:[0,0,0,0],ele:[0,0,0,0]},Al={eu:[0,0,0,0],ele:[0,0,0,0]};const Ds={eu:[0,0,1],ele:[0,0,1]},Rg={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:0},Gs={eu:[0,0,0],ele:[0,0,0]};const Bz={eu:null,ele:null};let Tr=null,Tt=null,Tv=0,clar=0,circ=0,treme=[0,0];
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
 function liga(){cv=document.createElement('canvas');gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return false;
  try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr))}catch(e){console.warn('cena',e.message);return false}
  gl.useProgram(pr);va=gl.createVertexArray();gl.bindVertexArray(va);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- const meu=cv;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(cv!==meu)return;ok=false;meu.remove();cv=null;extra=null;vz=null;tex={};pronto={};U={};est=null;document.dispatchEvent(new Event('cena'))});return true}
+ const meu=cv;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(cv!==meu)return;ok=false;meu.remove();cv=null;extra=null;vz=null;pB=null;PZ.eu=PZ.ele=null;tex={};pronto={};U={};est=null;document.dispatchEvent(new Event('cena'))});return true}
 const u=n=>U[n]??(U[n]=gl.getUniformLocation(pr,n));
 const masc=i=>{const W=i.width>>1,H=i.height>>1,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);const im=x.getImageData(0,0,W,H),p=im.data,N=W*H,A=new Float32Array(N),B=new Float32Array(N);for(let k=0;k<N;k++)A[k]=p[k*4+3];
  const bor=(s,R)=>{const o=new Float32Array(N),m=2*R+1;for(let y=0;y<H;y++){let z=0;for(let q=-R;q<=R;q++)z+=q>=0&&q<W?s[y*W+q]:0;for(let q=0;q<W;q++){o[y*W+q]=z/m;z+=(q+R+1<W?s[y*W+q+R+1]:0)-(q-R>=0?s[y*W+q-R]:0)}}const f=new Float32Array(N);for(let q=0;q<W;q++){let z=0;for(let y=-R;y<=R;y++)z+=y>=0&&y<H?o[y*W+q]:0;for(let y=0;y<H;y++){f[y*W+q]=z/m;z+=(y+R+1<H?o[(y+R+1)*W+q]:0)-(y-R>=0?o[(y-R)*W+q]:0)}}return f};
@@ -109,40 +129,96 @@ const vista=(w,h)=>{const s=Math.max(w/400,h/400);return[200-w/s/2,260-h/s,w/s,h
 // ponta do cajado agora, em coordenadas da cena, já com o gesto
 function orbe(q,pe){const x=est?.[q],c=x?.caj;if(!c)return x?.orbe;const k=c.f,g=Gs[q]||[0,0,0],D=Ds[q]||[0,0,1],an=c.mao[2]+g[0],tam=c.mao[3],dx=pe?0:(k.orb[0]-.5)*k.lar*tam,dy=(pe?.04-c.pega:k.orb[1]-c.pega)*tam,co=Math.cos(an),z=Math.sin(an),h=x.h*D[2];return[x.x+D[0]+(c.mao[0]+g[1]+co*dx-z*dy)*h*x.lado,x.y+D[1]-(c.mao[1]+g[2]+z*dx+co*dy)*h]}
 // posição de cada junta agora: um vaivém lento e irregular, cada parte no seu tempo, mais o que o golpe pede (boca e asas)
-const osA=new Float32Array(108),osB=new Float32Array(81),rzQ=new Float32Array(12),QQ=['eu','ele','al'],Rs={};
-function juntas(T){osB.fill(0);rzQ.fill(0);QQ.forEach((q,n)=>{const x=est[q];if(!x||!x.rig||!(x.manto<-1.5))return;const p=tx(x.img+'.webp').p,mon=x.id==='mon',A=mon?Rg:Rs[q]||(Rs[q]={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:T}),dt=Math.min(.05,Math.max(0,T-A.t));A.t=T;
+const osA=new Float32Array(108),osB=new Float32Array(81),rzQ=new Float32Array(12),vsQ=new Float32Array(3),QQ=['eu','ele','al'],Rs={};
+const sv=k=>{k=Math.max(0,Math.min(1,(k-.4)/.22));return k*k*(3-2*k)};let So=null;
+// boneco: criatura montada em partes (asa de trás, mandíbula, corpo, asa da frente). cada parte gira na sua junta, inteira, sem entortar as outras
+const PZ={eu:null,ele:null},BX=[-.24,1.22,1.5];let pB=null;
+const ssB=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+function ligaB(){const V=`#version 300 es
+in vec2 a;in vec2 t;out vec2 v;void main(){v=t;gl_Position=vec4(a,0.,1.);}`,Q=`#version 300 es
+precision highp float;in vec2 v;uniform sampler2D C,N;uniform float T,fo;layout(location=0)out vec4 A;layout(location=1)out vec4 B;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 u=v;/* só a labareda dança; o corpo fica firme */if(fo>.5){vec4 k=textureLod(C,v,3.2);float f=smoothstep(.34,.62,k.r-k.b)*smoothstep(.2,.42,k.g);u+=vec2(no(vec2(v.x*44.,v.y*30.+T*3.4))-.5,no(vec2(v.x*36.+7.,v.y*26.+T*4.))-.5)*vec2(.006,.010)*f;}
+ vec4 c=texture(C,u);if(c.a<.004)discard;A=c;B=vec4(texture(N,u).rgb*c.a,c.a);}`;
+ const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,V));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,Q));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const NX=22,NY=18,ix=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*(NX+1)+x;ix.push(i,i+1,i+NX+1,i+1,i+NX+2,i+NX+1)}
+ const vo=gl.createVertexArray();gl.bindVertexArray(vo);const b=gl.createBuffer(),e=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+ for(const[n,o]of[['a',0],['t',8]]){const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,16,o)}gl.bindVertexArray(null);
+ pB={p,vo,b,NX,NY,n:ix.length,d:new Float32Array((NX+1)*(NY+1)*4),C:gl.getUniformLocation(p,'C'),N:gl.getUniformLocation(p,'N'),T:gl.getUniformLocation(p,'T'),fo:gl.getUniformLocation(p,'fo'),fb:{}}}
+// pose de agora. ângulo positivo = contra o relógio (a criatura olha para a esquerda)
+function poseB(z,x,T){const A=Rg,dt=Math.min(.05,Math.max(0,T-(z.t??T)));z.t=T;for(let n=0;n<4;n++){const h=dt/4;
+  // a asa é pesada: o braço vai primeiro, a ponta vem atrás
+  z.va+=((A.asa-z.a)*46-z.va*8.6)*h;z.a+=z.va*h;z.vm+=((z.a-z.m)*62-z.vm*8.5)*h;z.m+=z.vm*h;
+  z.vb+=((A.boca-z.b)*210-z.vb*25)*h;z.b+=z.vb*h;z.vp+=(((A.pe||0)-z.p)*42-z.vp*9.5)*h;z.p+=z.vp*h;z.vc+=((z.p-z.c)*70-z.vc*9)*h;z.c+=z.vc*h;z.vl+=((A.la||0)-z.l)*9*h-z.vl*4.6*h;z.l+=z.vl*h}
+ const r=Math.sin(T*2.05),r2=Math.sin(T*2.05-.7),g=(w,f)=>Math.sin(T*w+f)*.65+Math.sin(T*w*.63+f*2.1)*.35,ab=a=>a>0?a*.30:a*.72;
+ // tensão de batalha: respira fundo, asa armada quase parada, cabeça baixa seguindo o outro
+ Object.assign(z,{ar:r,asaF:ab(z.a)+.022*r2+.012*g(.7,1),maoF:(ab(z.m)-ab(z.a))*1.15+.016*Math.sin(T*2.05-1.3),asaT:-(ab(z.a)*.8+.02*r2),maoT:-((ab(z.m)-ab(z.a))*.9),pesc:z.p+.016*r+.02*g(.55,.4),cab:(z.c-z.p)*1.2+.018*g(.8,2)-.05*Math.max(0,z.b),jaw:-(1-Math.max(0,Math.min(1.08,z.b)))*x.pt.fecha,
+  rabo:.05*g(.75,.6)+.10*z.vl+.03*z.va*.3,rabo2:.075*g(.75,-.35),dx:z.l,dy:-.010+.007*r-.010*Math.abs(z.l)*8+Math.max(-.02,Math.min(.03,-z.va*.006))})}
+const giraB=(p,cx,cy,a)=>{const c=Math.cos(a),s=Math.sin(a),x=p[0]-cx,y=p[1]-cy;p[0]=cx+c*x-s*y;p[1]=cy+s*x+c*y};
+// parte: 0 asa de trás, 1 mandíbula, 2 corpo, 3 asa da frente. entra e sai em alturas do quadro (x para a direita, y para cima)
+function dobraB(k,p,z,J){let f=1;if(k===3||k===0){const F=k===3,o=F?J.ombro:J.ombroT,m=F?J.punho:J.punhoT,L=Math.hypot(m[0]-o[0],m[1]-o[1]),d=Math.hypot(p[0]-o[0],p[1]-o[1])/L;giraB(p,m[0],m[1],(F?z.maoF:z.maoT)*ssB(.55,1.15,d));const a=F?z.asaF:z.asaT;giraB(p,o[0],o[1],a*ssB(.02,.3,d));const e=1+Math.max(0,F?-a:a)*.13;p[0]=o[0]+(p[0]-o[0])*e;p[1]=o[1]+(p[1]-o[1])*e}
+ if(k===1)giraB(p,J.queixo[0],J.queixo[1],z.jaw);
+ if(k===1||k===2){const X=p[0],Y=p[1],w=k===1?1:ssB(J.pesc[0]+.12,J.pesc[0]-.12,X+Math.max(0,(J.pp?J.pp[0]:.46)-Y)*2*ssB(J.pp?J.pp[1]:.24,J.pp?J.pp[2]:.31,X)),c=k===1?1:ssB(J.nuca[0]+.07,J.nuca[0]-.07,X+Math.max(0,(J.pp?J.pp[0]:.46)-Y)*2*ssB(J.pp?J.pp[1]:.24,J.pp?J.pp[2]:.31,X));if(c)giraB(p,J.nuca[0],J.nuca[1],z.cab*c);if(w)giraB(p,J.pesc[0],J.pesc[1],z.pesc*w);
+  if(k===2&&X>J.rabo[0]){const t=ssB(J.rabo[0],J.rabo[0]+.2,X),t2=ssB(J.rabo[0]+.12,J.rabo[0]+.34,X);giraB(p,J.rabo2[0],J.rabo2[1],z.rabo2*t2);giraB(p,J.rabo[0],J.rabo[1],z.rabo*t)}
+  if(k===2){const q=ssB(.2,.04,Math.hypot((X-J.peito[0])*1.1,(Y-J.peito[1])*1.25)*.62);p[0]+=(X-J.peito[0])*.035*z.ar*q;p[1]+=(Y-J.peito[1])*.03*z.ar*q;f=ssB(.06,.42,Y)}}
+ p[0]+=z.dx*f;p[1]+=z.dy*f;return p}
+function pintaB(q,x,T,H){const im=tex[x.pt.img+'.webp'],mm=tex[x.pt.img+'m.webp'];if(!im||!mm)return null;if(!pB)ligaB();const z=PZ[q]||(PZ[q]={a:Rg.asa,va:0,m:Rg.asa,vm:0,b:0,vb:0,p:0,vp:0,c:0,vc:0,l:0,vl:0});poseB(z,x,T);
+ const P=im.p,hh=Math.min(1100,Math.max(64,Math.round(H*BX[2]*1.25/8)*8)),ww=Math.round(hh*P*(BX[1]-BX[0])/BX[2]);let F=pB.fb[q];
+ if(!F||F.w!==ww||F.h!==hh){if(F){F.t.forEach(t=>gl.deleteTexture(t));gl.deleteFramebuffer(F.f)}F=pB.fb[q]={w:ww,h:hh,f:gl.createFramebuffer(),t:[0,1].map(()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,ww,hh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t})};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);F.t.forEach((t,i)=>gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0));gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1])}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);gl.viewport(0,0,ww,hh);for(const s of[gl.DEPTH_TEST,gl.CULL_FACE,gl.SCISSOR_TEST,gl.STENCIL_TEST])gl.disable(s);gl.colorMask(true,true,true,true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(pB.p);gl.bindVertexArray(pB.vo);gl.bindBuffer(gl.ARRAY_BUFFER,pB.b);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,im.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mm.t);gl.uniform1i(pB.C,0);gl.uniform1i(pB.N,1);gl.uniform1f(pB.T,T%600);gl.uniform1f(pB.fo,x.pt.fogo?1:0);
+ const{NX,NY,d}=pB,J=x.pt.J,e=.0012;for(const k of[0,1,2,3]){let i=0;const ox=k%2*.5,oy=(k>>1)*.5;for(let b=0;b<=NY;b++)for(let a=0;a<=NX;a++){const u=a/NX,v=b/NY,p=dobraB(k,[u*P,1-v],z,J);d[i++]=((p[0]/P-BX[0])/(BX[1]-BX[0]))*2-1;/* de cabeça para baixo de propósito: a cena lê de cima para baixo */d[i++]=1-p[1]/BX[2]*2;d[i++]=ox+e+u*(.5-2*e);d[i++]=oy+e+v*(.5-2*e)}
+  gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.drawElements(gl.TRIANGLES,pB.n,gl.UNSIGNED_SHORT,0)}
+ gl.disable(gl.BLEND);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return F}
+function juntas(T){osB.fill(0);rzQ.fill(0);vsQ.fill(0);QQ.forEach((q,n)=>{const x=est[q];if(!x||!x.rig||!(x.manto<-1.5))return;const p=tx(x.img+'.webp').p,mon=x.id==='mon',A=mon?Rg:Rs[q]||(Rs[q]={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:T}),dt=Math.min(.05,Math.max(0,T-A.t));A.t=T;
  // mola: vai um pouco além e volta, como um corpo de verdade
- for(let n=0;n<3;n++){const h=dt/3;A.va+=((A.asa-A.a)*160-A.va*15)*h;A.a+=A.va*h;A.vb+=((A.boca-A.b)*320-A.vb*30)*h;A.b+=A.vb*h}
+ for(let n=0;n<3;n++){const h=dt/3;A.va+=((A.asa-A.a)*160-A.va*15)*h;A.a+=A.va*h;A.vb+=((A.boca-A.b)*320-A.vb*30)*h;A.b+=A.vb*h;if(mon){A.vp=(A.vp||0)+(((A.pe||0)-(A.p||0))*90-(A.vp||0)*13)*h;A.p=(A.p||0)+A.vp*h;A.l=(A.l||0)+((A.la||0)-(A.l||0))*2.6*h}}
  const L=x.lento||1,on=(w,f)=>Math.sin(T*w*L+f)*.72+Math.sin(T*w*L*.618+f*2.3)*.28;
- x.rig.forEach((j,i)=>{const[px,py,tx,ty,r,am,w,f,tipo]=j;osA.set([px*p,py,tx*p,ty],(n*9+i)*4);let a=tipo===3?am*(Math.sin(T*w+f)-.6):1.5*am*on(w,f);const s=Math.sign(am);if(tipo===1)a+=.13*A.b;if(tipo===2)a+=s*.34*A.a;osB.set([r,a,am*.8*Math.cos(T*w*L+f)*.7],(n*9+i)*3)});
- const bo=Math.max(0,Math.min(1,A.b)),tb=x.boca&&tex[x.img+'b.webp'];rzQ.set([.03*on(1.05,0)*(x.peso||1),.011*Math.sin(T*2.1*L)-.016*Math.abs(on(1.05,0)),.03*Math.sin(T*2.1*L-.5),tb?bo:0],n*4);
+ x.rig.forEach((j,i)=>{const[px,py,tx,ty,r,am,w,f,tipo]=j;osA.set([px*p,py,tx*p,ty],(n*9+i)*4);let a=tipo===3?am*(Math.sin(T*w+f)-.6):1.5*am*on(w,f);const s=Math.sign(am);if(tipo===1)a+=(mon?.03:.13)*A.b+(A.p||0);if(tipo===2)a+=s*.34*A.a;osB.set([r+(tipo===2?(j[9]?30:s<0?20:10):0),a,am*.8*Math.cos(T*w*L+f)*.7],(n*9+i)*3)});
+ const bo=Math.max(0,Math.min(1,A.b)),tb=x.boca&&tex[x.img+'b.webp'];vsQ[n]=.34*A.va*.022;rzQ.set([.03*on(1.05,0)*(x.peso||1)+(mon?A.l||0:0),(mon?.011:.011)*Math.sin(T*2.1*L)-.016*Math.abs(on(1.05,0)),(mon?.03:.03)*Math.sin(T*2.1*L-.5),tb?sv(bo):0],n*4);
  if(tb){gl.uniform4fv(u('Bc'),x.boca.length?x.boca:[0,0,1,1]);gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,tb.t)}});
- gl.uniform4fv(u('Rq'),rzQ);gl.uniform4fv(u('Oa'),osA);gl.uniform3fv(u('Ob'),osB)}
+ gl.uniform4fv(u('Rq'),rzQ);gl.uniform3fv(u('Vs'),vsQ);gl.uniform4fv(u('Oa'),osA);gl.uniform3fv(u('Ob'),osB)}
 // quem voa fica acima do piso, sobe quando a asa bate e a sombra fica no chão
 const alto=(x,T)=>x?.voa?x.h*(x.voa+.022*Math.sin(T*(x.bate||5)+2.2)+.014*Math.sin(T*.9)):0;
+const pts=e=>['eu','ele'].flatMap(q=>e[q]?.pt?[e[q].pt.img+'.webp',e[q].pt.img+'m.webp']:[]);
+function bocaS(q,bx,by){const x=est?.[q],n=QQ.indexOf(q),D=Ds[q];if(!x?.rig||n<0||!D)return null;const p=tx(x.img+'.webp').p;if(x.pt&&PZ[q]){const o=dobraB(2,[bx*p,by],PZ[q],x.pt.J),h=x.h*D[2];return[x.x+D[0]+(o[0]-.5*p)*h*x.lado,x.y+D[1]-o[1]*h]}const j=x.rig[0],an=osB[n*27+1],vx=(bx-j[0])*p,vy=by-j[1],c=Math.cos(an),z=Math.sin(an),h=x.h*D[2];return[x.x+D[0]+((j[0]-.5)*p+c*vx-z*vy)*h*x.lado,x.y+D[1]-alto(x,Tv)-(j[1]+z*vx+c*vy)*h]}
 function pintaCena(){if(!ok||!est||!cv||!cv.isConnected)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2)*res,W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}if(est.w!==w||est.hh!==h){est.w=w;est.hh=h;est.mede?.(w,h)}
- const N=nomes(est);if(!tex[N[0]])return;const T=calmo?1.5:(performance.now()-t0)/1000;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(va);gl.useProgram(pr);for(const z of[gl.BLEND,gl.DEPTH_TEST,gl.CULL_FACE])gl.disable(z);gl.viewport(0,0,W,H);N.forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+(i>6?i+1:i));gl.bindTexture(gl.TEXTURE_2D,tx(tex[n.replace(/m?\.webp$/,'.webp')]&&tex[n.replace(/m?\.webp$/,'m.webp')]||/^(caj|fundo)/.test(n)?n:'').t)});gl.uniform1i(u('F'),0);gl.uniform1i(u('A'),1);gl.uniform1i(u('Am'),2);gl.uniform1i(u('Ka'),3);gl.uniform1i(u('B'),4);gl.uniform1i(u('Bm'),5);gl.uniform1i(u('Kb'),6);gl.uniform1i(u('Bo'),7);gl.uniform1i(u('C0'),8);gl.uniform1i(u('C1'),9);gl.uniform1i(u('C2'),10);juntas(T);
- gl.uniform2f(u('R'),W,H);gl.uniform1f(u('T'),T%600);gl.uniform1f(u('L'),est.luta);gl.uniform4fv(u('V'),vista(w,h));gl.uniform3fv(u('Bf'),est.fundo||[200,60,400]);
- for(const[q,P,GG,Ta,Ca,n]of[['eu','Pa','Ga','Ta','Ca',1],['ele','Pb','Gb','Tb','Cb',4]]){const x=est[q];gl.uniform4f(u(P),x.x+Ds[q][0],x.y+Ds[q][1]-alto(x,T),x.h*Ds[q][2],x.lado);gl.uniform4fv(u(GG),G[q]);{const c=x.caj;gl.uniform4fv(u(q==='eu'?'Ja':'Jb'),c?[c.mao[0],c.mao[1],c.mao[2]+Gs[q][0],c.mao[3]]:[0,0,0,1]);gl.uniform4fv(u(q==='eu'?'Ha':'Hb'),c?[tx(c.img+'.webp').p,c.pega,c.brilho||0,1]:[1,0,0,0])}{const o=x.caj&&x.aura?orbe(q):0,z=o&&orbe(q,1);gl.uniform4fv(u(q==='eu'?'Au':'Av'),o?[...z,...o]:[0,0,0,1]);gl.uniform4fv(u(q==='eu'?'Ac':'Ad'),o?[...hex(x.cor),x.aura]:[0,0,0,0])}gl.uniform2f(u(Ta),x.manto<0?x.manto:x.manto+.05+.2*(x.mnv||0),tx(N[n]).p);gl.uniform3fv(u(Ca),x.manto<0?[0,0,0]:hex(['#2f9dff','#ff6a1f','#bff5e6','#e0a03c'][x.manto]))}
+ const N=nomes(est);if(!tex[N[0]])return;const T=calmo?1.5:Tv=Math.max(Tv,(performance.now()-t0)/1000);const FB={};for(const q of['eu','ele']){const x=est[q];if(x?.pt)FB[q]=pintaB(q,x,T,x.h*Ds[q][2]*H/vista(w,h)[3])}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(va);gl.useProgram(pr);for(const z of[gl.BLEND,gl.DEPTH_TEST,gl.CULL_FACE])gl.disable(z);gl.viewport(0,0,W,H);N.forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+(i>6?i+1:i));gl.bindTexture(gl.TEXTURE_2D,tx(tex[n.replace(/m?\.webp$/,'.webp')]&&tex[n.replace(/m?\.webp$/,'m.webp')]||/^(caj|fundo)/.test(n)?n:'').t)});for(const[q,i]of[['eu',1],['ele',4]])if(FB[q]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,FB[q].t[0]);gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,FB[q].t[1])}gl.uniform1i(u('F'),0);gl.uniform1i(u('A'),1);gl.uniform1i(u('Am'),2);gl.uniform1i(u('Ka'),3);gl.uniform1i(u('B'),4);gl.uniform1i(u('Bm'),5);gl.uniform1i(u('Kb'),6);gl.uniform1i(u('Bo'),7);gl.uniform1i(u('C0'),8);gl.uniform1i(u('C1'),9);gl.uniform1i(u('C2'),10);juntas(T);
+ {const p=So&&bocaS(So.q,So.bx,So.by),h=So?(T-So.t)/.23:0,f=So&&So.f?(T-So.f)/.3:0;if(So&&(f>1.25||!p))So=null;if(So){gl.uniform4f(u('Sa'),p[0],p[1],So.p[0],So.p[1]);gl.uniform4f(u('Sb'),Math.min(1.35,h),f,1,So.el)}else gl.uniform4f(u('Sb'),0,0,0,0)}gl.uniform2f(u('R'),W,H);gl.uniform1f(u('T'),T%600);gl.uniform1f(u('L'),est.luta);gl.uniform4fv(u('V'),vista(w,h));gl.uniform3fv(u('Bf'),est.fundo||[200,60,400]);
+ for(const[q,P,GG,Ta,Ca,n]of[['eu','Pa','Ga','Ta','Ca',1],['ele','Pb','Gb','Tb','Cb',4]]){const x=est[q],fb=FB[q],hq=x.h*Ds[q][2],p0=tx(x.img+'.webp').p;gl.uniform4f(u(P),x.x+Ds[q][0]+(fb?((BX[0]+BX[1])/2-.5)*p0*hq*x.lado:0),x.y+Ds[q][1]-alto(x,T),fb?hq*BX[2]:hq,x.lado);gl.uniform4fv(u(GG),G[q]);{const c=x.caj;gl.uniform4fv(u(q==='eu'?'Ja':'Jb'),c?[c.mao[0],c.mao[1],c.mao[2]+Gs[q][0],c.mao[3]]:[0,0,0,1]);gl.uniform4fv(u(q==='eu'?'Ha':'Hb'),c?[tx(c.img+'.webp').p,c.pega,c.brilho||0,1]:[1,0,0,0])}{const o=x.caj&&x.aura?orbe(q):0,z=o&&orbe(q,1);gl.uniform4fv(u(q==='eu'?'Au':'Av'),o?[...z,...o]:[0,0,0,1]);gl.uniform4fv(u(q==='eu'?'Ac':'Ad'),o?[...hex(x.cor),x.aura]:[0,0,0,0])}gl.uniform2f(u(Ta),x.pt?(x.pt.proprio?-7.8:x.pt.fogo?-9:-8):x.manto<0?x.manto:x.manto+.05+.2*(x.mnv||0),fb?p0*(BX[1]-BX[0])/BX[2]:tx(N[n]).p);gl.uniform3fv(u(Ca),x.manto<0?[0,0,0]:hex(['#2f9dff','#ff6a1f','#bff5e6','#e0a03c'][x.manto]))}
  for(const[q,k]of[['eu','Ra'],['ele','Rb'],['al','Rc']]){const x=est[q];gl.uniform4fv(u(k),x?.classe?[...hex(x.classe),x.porte]:[0,0,0,0])}
  {const x=est.al;if(!x)gl.uniform4f(u('Pc'),0,0,0,1);else{const c=x.caj,o=c&&x.aura?orbe('al'):0,z=o&&orbe('al',1);gl.uniform4f(u('Pc'),x.x,x.y-alto(x,T),x.h,x.lado);gl.uniform4fv(u('Jc'),c?c.mao:[0,0,0,1]);gl.uniform4fv(u('Hc'),c?[tx(c.img+'.webp').p,c.pega,c.brilho||0,1]:[1,0,0,0]);gl.uniform2f(u('Tc'),x.manto<0?x.manto:x.manto+.05+.2*(x.mnv||0),tx(N[7]).p);gl.uniform3fv(u('Cc'),x.manto<0?[0,0,0]:hex(['#2f9dff','#ff6a1f','#bff5e6','#e0a03c'][x.manto]));gl.uniform4fv(u('Aw'),o?[...z,...o]:[0,0,0,1]);gl.uniform4fv(u('Ae'),o?[...hex(x.cor),x.aura]:[0,0,0,0])}}
  // duas luzes fixas nos cajados, uma na magia que voa, uma no clarão do golpe
- const l=lz.map(z=>[...z]);for(const[i,q]of[[0,'eu'],[1,'ele']]){const x=est[q];const ob=x.orbe&&orbe(q);l[i]=ob?[ob[0],ob[1],26,(x.brilho||.5)*(1+.12*Math.sin(T*5+i*2)),...hex(x.cor)]:[0,0,1,0,0,0,0]}
- gl.uniform4fv(u('Lu'),new Float32Array(l.flatMap(z=>z.slice(0,4))));gl.uniform3fv(u('Lc'),new Float32Array(l.flatMap(z=>z.slice(4))));gl.uniform4f(u('Cl'),treme[0]+Math.sin(T*.25)*.6,treme[1],clar*.32,circ);gl.uniform3f(u('Al2'),Math.max(0,alto(est.eu,T)-Ds.eu[1]),Math.max(0,alto(est.ele,T)-Ds.ele[1]),alto(est.al,T));gl.uniform4f(u('Br'),Gs.eu[1],Gs.eu[2],Gs.ele[1],Gs.ele[2]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(extra?.vivos){gl.clearDepth(1);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);extra.desenha(w,h)}}
-function passo(){raf=0;if(!ok||!cv||!cv.isConnected||calmo||document.hidden)return;const n=performance.now(),mov=extra?.vivos||lz[2][3]>.01||lz[3][3]>.01||G.eu.some(x=>Math.abs(x)>.01)||G.ele.some(x=>Math.abs(x)>.01);
- if(mov||n-ul>30){const dt=Math.min(3,(n-ul)/16.7);const mg=!!extra?.vivos;if(mg!==antes){antes=mg;mede=[]}if(ul&&n-ul<400){mede.push(n-ul);if(mede.length>40){mede.sort((a,b)=>a-b);const m=mede[20];if(m>(mg?28:42)&&res>.45)res*=.8;mede=[]}}ul=n;for(const q of['eu','ele'])for(const i of[0,1,3])G[q][i]+=(Al[q][i]-G[q][i])*Math.min(1,.25*dt);for(const q of['eu','ele'])for(const i of[0,1,3])Al[q][i]*=Math.pow(.8,dt);clar*=Math.pow(.84,dt);circ*=Math.pow(.95,dt);lz[3][3]*=Math.pow(.88,dt);treme=treme.map(x=>-x*.78);pintaCena()}raf=requestAnimationFrame(passo)}
+ const l=lz.map(z=>[...z]);for(const[i,q]of[[0,'eu'],[1,'ele']]){const x=est[q];const ob=x.orbe&&orbe(q);l[i]=ob?[ob[0],ob[1],26,(x.brilho||.5)*(1+.12*Math.sin(T*5+i*2)),...hex(x.cor)]:Bz[q]||[0,0,1,0,0,0,0]}
+ gl.uniform4fv(u('Lu'),new Float32Array(l.flatMap(z=>z.slice(0,4))));gl.uniform3fv(u('Lc'),new Float32Array(l.flatMap(z=>z.slice(4))));gl.uniform4f(u('Cl'),treme[0]+Math.sin(T*.25)*.6,treme[1],clar*.05,circ);gl.uniform3f(u('Al2'),Math.max(0,alto(est.eu,T)-Ds.eu[1]),Math.max(0,alto(est.ele,T)-Ds.ele[1]),alto(est.al,T));gl.uniform4f(u('Br'),Gs.eu[1],Gs.eu[2],Gs.ele[1],Gs.ele[2]);pintaTr();gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(extra?.vivos){gl.clearDepth(1);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);extra.desenha(w,h)}}
+// se o dono da camada parar de atualizar, ela some sozinha
+function pintaTr(){if(Tr&&performance.now()-Tr.t>400)Tr=null;gl.uniform1i(u('Tr'),11);if(!Tr){gl.uniform3f(u('To'),0,0,0);return}gl.activeTexture(gl.TEXTURE11);if(!Tt||Tt.g!==gl){Tt={g:gl,t:gl.createTexture(),w:0,h:0};gl.bindTexture(gl.TEXTURE_2D,Tt.t);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)}gl.bindTexture(gl.TEXTURE_2D,Tt.t);
+ if(Tr.novo){Tr.novo=0;const f=gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL),p=gl.getParameter(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL),c=Tr.c;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(Tt.w!==c.width||Tt.h!==c.height){Tt.w=c.width;Tt.h=c.height;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,f);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,p)}
+ gl.uniform3f(u('To'),Tr.q==='eu'?1:2,Tr.x,Tr.s);const f=Tr.f;gl.uniform4f(u('Fr'),f?f[0]:0,f?f[1]:0,f?f[2]:0,f?f[3]:1);if(f)gl.uniform4f(u('Fl'),f[4],f[5],f[6],f[7])}
+function passo(){raf=0;if(!ok||!cv||!cv.isConnected||calmo||document.hidden)return;const n=performance.now(),mov=Tr||extra?.vivos||lz[2][3]>.01||lz[3][3]>.01||G.eu.some(x=>Math.abs(x)>.01)||G.ele.some(x=>Math.abs(x)>.01);
+ if(mov||n-ul>30){const dt=Math.min(3,(n-ul)/16.7);const mg=!!extra?.vivos;if(mg!==antes){antes=mg;mede=[]}if(ul&&n-ul<400){mede.push(n-ul);if(mede.length>40){mede.sort((a,b)=>a-b);const m=mede[20];if(m>(mg?28:42)&&res>.45)res*=.8;mede=[]}}ul=n;for(const q of['eu','ele'])for(const i of[0,1,3])G[q][i]+=(Al[q][i]-G[q][i])*Math.min(1,.25*dt);for(const q of['eu','ele'])for(const i of[0,1,3])Al[q][i]*=Math.pow(.8,dt);clar*=Math.pow(.84,dt);circ*=Math.pow(.95,dt);lz[3][3]*=Math.pow(.88,dt);treme=treme.map(x=>-x*.78);if(Tr&&n-Tr.t>400)Tr=null;Tr||pintaCena()}raf=requestAnimationFrame(passo)}
 const roda=()=>{if(calmo)requestAnimationFrame(pintaCena);else if(!raf)raf=requestAnimationFrame(passo)};document.addEventListener('visibilitychange',roda);
 return{get ok(){return ok},get gl(){return gl},junta(e){extra=e},roda,get tela0(){return cv},get res(){return res},
  async prepara(lista){if(!cv&&!liga())return false;try{await Promise.all(lista.map(carrega));ok=true}catch(e){ok=false}return ok},carrega,
  // põe a cena dentro da arena e atualiza quem está nela
- poe(onde,e){if(!ok)return;if(!est||est.ele.img!==e.ele.img||est.eu.img!==e.eu.img)for(const q of['eu','ele']){Ds[q]=[0,0,1];Gs[q]=[0,0,0];Rg.boca=Rg.asa=0}est=e;if(cv.parentNode!==onde){cv.className='gl';onde.prepend(cv)}{const b=temBoca(e);b&&carrega(b).then(roda,()=>{})}const pede=()=>est===e&&ok&&Promise.all(nomes(e).map(carrega)).then(roda,()=>setTimeout(pede,1500));pede();roda()},
- larga(l){if(gl)for(const n of l)if(tex[n]&&!(est&&nomes(est).includes(n))){gl.deleteTexture(tex[n].t);delete tex[n];delete pronto[n]}},
+ poe(onde,e){if(!ok)return;if(!est||est.ele.img!==e.ele.img||est.eu.img!==e.eu.img)for(const q of['eu','ele']){Ds[q]=[0,0,1];Gs[q]=[0,0,0];Bz[q]=null;PZ[q]=null;Rg.boca=Rg.asa=Rg.pe=Rg.la=0;So=null}est=e;if(cv.parentNode!==onde){cv.className='gl';onde.prepend(cv)}pts(e).forEach(n=>carrega(n).then(roda,()=>{}));{const b=temBoca(e);b&&carrega(b).then(roda,()=>{})}const pede=()=>est===e&&ok&&Promise.all(nomes(e).map(carrega)).then(roda,()=>setTimeout(pede,1500));pede();roda()},
+ larga(l){if(gl)for(const n of l)if(tex[n]&&!(est&&[...nomes(est),...pts(est)].includes(n))){gl.deleteTexture(tex[n].t);delete tex[n];delete pronto[n]}},
  desloca(q,dx,dy,s){Ds[q]=[dx,dy,s];roda()},escala(){return vista(cv.clientWidth,cv.clientHeight)[2]>0?cv.clientWidth/vista(cv.clientWidth,cv.clientHeight)[2]:1},
  tela(x,y){const v=vista(cv.clientWidth,cv.clientHeight);return[v[0]+x/cv.clientWidth*v[2],v[1]+y/cv.clientHeight*v[3]]},
  magia(x,y,c,f){if(!ok)return;if(!f){lz[2][3]=0;return}const p=this.tela(x,y);lz[2]=[p[0],p[1],30,f,...hex(c)];roda()},
- golpe(q,x,y,c,d){if(!ok)return;const p=this.tela(x,y);lz[3]=[p[0],p[1],34,1.4+d*.09,...hex(c)];clar=Math.min(1,.3+d*.05);circ=.6;if(Al[q]){Al[q][0]=(q==='eu'?-1:1)*Math.min(34,9+d*2);Al[q][1]=.42;Al[q][3]=(q==='eu'?-1:-1)*Math.min(16,4+d)}treme=[Math.min(3,d*.25),Math.min(2,d*.15)];roda()},
+ golpe(q,x,y,c,d){if(!ok)return;const p=this.tela(x,y);lz[3]=[p[0],p[1],34,Math.min(.9,.5+d*.02),...hex(c)];clar=Math.min(1,.3+d*.05);circ=.6;if(Al[q]){Al[q][0]=(q==='eu'?-1:1)*Math.min(34,9+d*2);Al[q][1]=.14;Al[q][3]=(q==='eu'?-1:-1)*Math.min(16,4+d)}treme=[Math.min(3,d*.25),Math.min(2,d*.15)];roda()},
  // o que o monstro faz com o corpo: boca 0 a 1; asa 1 = erguida, -1 = batida
- monstro(boca,asa){if(boca!=null)Rg.boca=boca;if(asa!=null)Rg.asa=asa;roda()},
+ monstro(boca,asa,pe){if(boca!=null)Rg.boca=boca;if(asa!=null)Rg.asa=asa;if(pe!=null)Rg.pe=pe;roda()},peso(l){Rg.la=l;roda()},
+ // sopro feito dentro da cena: sai da boca, corre até o alvo e se desfaz. soproFim = a boca parou de soltar
+ sopro(q,bx,by,x,y,el){So={q,bx,by,p:this.tela(x,y),el,t:Tv,f:0};roda()},soproFim(){if(So)So.f=Tv},
+ tras(c,x,s,q,f){const u=Tr;Tr=c?{c,x,s,q,f,t:performance.now(),novo:1}:null;if(Tr)pintaCena();if(Tr||u)roda()},
+ trava(ms){if(!calmo)t0+=ms},
+ // luz que sai da boca: ilumina o próprio corpo, o chão e a asa
+ brasa(q,x,y,c,f){if(!f)Bz[q]=null;else{const p=this.tela(x,y);Bz[q]=[p[0],p[1],22,f,...hex(c)]}roda()},
+ // onde a boca está agora, seguindo o pescoço; bx,by = lugar dela na pintura
+ boca(q,bx,by){const b=bocaS(q,bx,by);if(!b||!cv)return null;const v=vista(cv.clientWidth,cv.clientHeight);return[(b[0]-v[0])/v[2]*cv.clientWidth,(b[1]-v[1])/v[3]*cv.clientHeight]},
  tem:n=>!!tex[n],
  gesto(q,a,dx,dy){Gs[q]=[a,dx,dy];roda()},
  ponta(q){const p=orbe(q);if(!p||!cv)return null;const v=vista(cv.clientWidth,cv.clientHeight);return[(p[0]-v[0])/v[2]*cv.clientWidth,(p[1]-v[1])/v[3]*cv.clientHeight]},
