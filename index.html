@@ -328,11 +328,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .jogo.luta>.mesa{height:auto!important;min-height:0}.jogo>.mesa{align-content:center;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
 @media(orientation:portrait) and (max-height:840px){.jogo:not(.prova):has(.cena) .cena{zoom:.86}.jogo .magias:has(+.extra){gap:6px;margin-top:5px}.jogo .magias:has(+.extra) .mag{min-height:54px;padding-block:3px 1px}.jogo .extra{margin-top:6px}}
 @media(orientation:portrait) and (max-height:740px){.jogo>.mesa{padding:6px 12px 4px}.jogo .passos{margin-bottom:5px}.jogo .passos li{padding:4px 0 1px}.jogo:has(.cena) .cena{zoom:.76!important}.jogo:has(.cena) .linha{height:26px}.jogo:has(.cena) .col{gap:2px;padding:0}.jogo .magias:has(+.extra){gap:5px;margin-top:3px}.jogo .magias:has(+.extra) .mag{min-height:45px;padding-block:1px 0}.jogo .magias:has(+.extra) .mag .ico{width:32px;height:32px}.jogo .extra{margin-top:5px}.jogo .extra button{min-height:40px}.jogo>.pe{padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px));gap:5px}.jogo>.pe>div{min-height:38px;font-size:14px;line-height:1.15}.jogo>.pe>div b{font-size:21px}.jogo>.pe .go{min-height:48px}}
+#folq li b>svg{width:20px;height:20px;vertical-align:-3px;margin-right:4px}
+.ficha .pula{position:static;color:#a9c3bd;background:none;text-decoration:underline;justify-self:center;padding:0 8px}
+@media(max-width:400px){.clj .corpoj h2{font-size:29px;padding-inline:48px 0}.clj .cam .mag.pint span{font-size:clamp(14px,4.3vw,17px)!important}.clj .cam .mag.pint small{font-size:11.5px!important}}
 </style></head><body><div id="app"></div>
 <script src="peerjs.min.js"></script>
 <script src="ponte.js"></script>
-<script src="regras.js?v=46"></script>
-<script src="cena.js?v=46"></script>
+<script src="regras.js?v=47"></script>
+<script src="cena.js?v=47"></script>
 <script src="ef/effekseer.js"></script>
 <script src="ef/efeitos.js"></script>
 <script>{
@@ -378,7 +381,7 @@ const LEVES={s:1,d:1,h:1,v:1,r:1,g:1};const poe=o=>{if(LEVES[o.k]&&window.Cena?.
 function parte(e,x,y,v,n){for(let i=0;i<n;i++){const a=R(0,6.283),f=v*R(.2,1),b={x,y,vx:Math.cos(a)*f,vy:Math.sin(a)*f,c:um(TOM[e]),t:0};P.push(e===0?{...b,k:'d',g:.34,vy:b.vy-v*.3,w:R(3,8),n:R(22,44)}:e===1?{...b,k:'f',g:-.12,w:R(7,17),n:R(16,36)}:e===2?{...b,k:'v',w:R(2,5),s:R(8,30),a:R(0,6),n:R(18,38)}:{...b,k:'r',g:.45,vy:b.vy-v*.35,w:R(3,10),a:R(0,6),va:R(-.3,.3),n:R(28,50)})}vai()}
 const faisca=(x,y,c,n,f)=>{for(let i=0;i<n;i++){const a=R(0,6.283),v=f*R(.25,1.25);P.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.3,c:um([c,'#fff7dd']),w:R(2,5),t:0,n:R(24,48)})}vai()},onda=(x,y,c,r,ac)=>poe({k:'o',x,y,r,c,ac,n:26});
 const ponto=i=>{if(EPA[i]){const p=centroE(i);if(p)return p}const a=app.getBoundingClientRect(),r=$(i).getBoundingClientRect();return[r.left-a.left+r.width/2,r.top-a.top+r.height*.5]};
-const numero=(x,y,t,c,p)=>{const e=document.createElement('div');e.className='num'+(p?' p':'');e.style.cssText=`left:${x}px;top:${y}px;color:${c}`;e.textContent=t;app.append(e);const w=e.offsetWidth/2+6;e.style.left=Math.max(w,Math.min(app.clientWidth-w,x))+'px';setTimeout(()=>e.remove(),1050)};
+const numero=(x,y,t,c,p)=>{const e=document.createElement('div');e.className='num'+(p?' p':'');e.style.cssText=`left:${x}px;top:${y}px;color:${c}`;e.textContent=t;app.append(e);const w=e.offsetWidth/2+6;e.style.left=Math.max(w,Math.min(app.clientWidth-w,x))+'px';{const h=e.offsetHeight*.62,X=parseFloat(e.style.left),v=[...app.querySelectorAll('.num')].filter(o=>o!==e).map(o=>({x:parseFloat(o.style.left),y:parseFloat(o.style.top),w:o.offsetWidth/2,h:o.offsetHeight*.62})),bate=q=>v.find(o=>Math.abs(o.x-X)<o.w+w-6&&Math.abs(o.y-q)<(o.h+h)/2);let q=y,b,i=0;while((b=bate(q))&&i++<8)q=b.y-(b.h+h)/2-1;if(q<96){q=y;i=0;while((b=bate(q))&&i++<8)q=b.y+(b.h+h)/2+1}e.style.top=q+'px'}setTimeout(()=>e.remove(),1050)};
 const treme=f=>{const c=f?'treme2':'treme';app.classList.remove('treme','treme2');void app.offsetWidth;app.classList.add(c)};
 // círculo mágico aos pés de quem lança
 function circulo(q,c){const[x,y]=ponto(q),r=$(q).getBoundingClientRect(),b=Math.min(y+r.height*.42,app.querySelector('.arena').clientHeight-10);poe({k:'x',x,y:b,n:46,fn(p,k){modo(1);const a=Math.sin(k*3.14),t=p.t*.05;ctx.strokeStyle=c;ctx.globalAlpha=a;ctx.lineWidth=3;for(const w of[66,52]){ctx.beginPath();ctx.ellipse(p.x,p.y,w,w*.26,0,0,7);ctx.stroke()}ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=6;i++){const z=t+i*2.513;ctx[i?'lineTo':'moveTo'](p.x+Math.cos(z)*52,p.y+Math.sin(z)*13.5)}ctx.stroke();luz(c,p.x,p.y,72,a*.45)}})}
@@ -1624,7 +1627,7 @@ const RLIV=[['Fácil','Erra bastante.'],['Médio','Escolhe bem quase sempre.'],[
  Os dois jogam a mesma partida, passo a passo. Em cada passo, cada um manda o que fez e o estado do próprio mago, e só segue quando chega o do outro.
  Tudo que é sorte (dados, cartas, dragão, prêmios) sai da mesma semente, por isso é igual para os dois. Nada fica guardado: quem fecha a página sai da partida */
 let SALA=null;
-const VERP=46,misto=s=>{let h=1779033703;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
+const VERP=47,misto=s=>{let h=1779033703;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 // sorteio com nome: no PVP o mesmo nome dá sempre a mesma sequência nos dois aparelhos
 function sorteP(k){if(!PV)return Math.random;let a=misto(`${PV.s}|${E.rod}|${E.final?'f'+SALA?.n:''}|${k}`);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const dados3=k=>{const f=sorteP(k);return[0,0,0].map(()=>1+Math.floor(f()*6))},
