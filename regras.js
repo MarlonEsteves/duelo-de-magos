@@ -131,7 +131,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  trocaCl(j,c,ab){if(!this.podeTr(j,c,ab))return false;j.lc[c]-=this.LVQ;this.crTr(c).forEach((n,e)=>j.ce[e]-=n);delete j.mi.d[c];j.mi={c:null,d:j.mi.d};j.cam=c;return true},
  // defesa: até 4 criaturas, que enfrentam o invasor uma atrás da outra. Cada reino da história solta um cristal: vida (v), defesa (d), ataque (a) e os dois da evolução (g, b)
  REGC:['v','d','a','g','b'],CRF:1,CRD:2,CAPF:[5,10,15],EVOQ:3,FORB:.05,CUSG:[0,100,250,500],nvG(g){return g.v+g.a+g.d},formaG(g){return g.f},
- limpaG(o){const f=[0,1,2].includes(o?.f)?o.f:0,T=this.CAPF[f],z=(k,m)=>Math.max(0,Math.min(m,Math.floor(+o?.[k])||0)),v=z('v',T),a=z('a',T-v);return{c:o?.c==='fera'?'fera':'drag',el:[0,1,2,3].includes(o?.el)?o.el:1,f,v,a,d:z('d',T-v-a),...(o?.c==='fera'&&[0,1,2,3,4,5].includes(o.q)?{q:o.q}:{})}},
+ limpaG(o){const f=[0,1,2].includes(o?.f)?o.f:0,T=this.CAPF[f],z=(k,m)=>Math.max(0,Math.min(m,Math.floor(+o?.[k])||0)),v=z('v',T),a=z('a',T-v);return{c:o?.c==='fera'?'fera':'drag',el:[0,1,2,3].includes(o?.el)?o.el:1,f,v,a,d:z('d',T-v-a),...(o?.c==='fera'&&[0,1,2,3,4,5].includes(o.q)?{q:o.q}:{}),...(o?.c==='fera'&&o.s===1?{s:1}:{})}},
  limpaD(o){return Array.isArray(o)?o.slice(0,4).map(g=>this.limpaG(g)):[]},
  podeCr(j,g,k){return j.cr[k]>0&&this.nvG(g)<this.capG(g)},cristalG(j,i,k){const g=j.gd[i];if(!g||!this.podeCr(j,g,k))return false;j.cr[k]--;g[k]++;return true},
  // a criatura evolui quando enche a forma dela e o dono tem cristais da evolução
@@ -154,14 +154,14 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  DOMV:.05,DOMT:3,DOMX:12,DOMF:[1,.67,.4],DOMN:[.1,.06,.03],
  limD(m){return Math.max(1,Math.floor(m.max*this.DOMV))},
  chD(X,c){return X.arma==='doma'?this.fc(X)*this.DOMF[c]:this.DOMN[c]},
- doma(j,m){if(j.dom.length>=this.DOMX)return false;j.dom.push({c:'fera',el:m.el,f:Math.max(0,Math.min(2,m.c|0)),v:0,a:0,d:0});return true},
+ doma(j,m){if(j.dom.length>=this.DOMX)return false;j.dom.push({c:'fera',el:m.el,f:Math.max(0,Math.min(2,m.c|0)),v:0,a:0,d:0,...(m.s?{s:1}:{})});return true},
  // da casa das criaturas para o portão, e de volta
  poeDom(j,i){const g=j.dom[i];if(!g||j.gd.length>=4)return false;j.dom.splice(i,1);j.gd.push(g);return true},
  tiraDom(j,i){const g=j.gd[i];if(!g||g.c!=='fera'||j.dom.length>=this.DOMX)return false;j.gd.splice(i,1);j.dom.push(g);return true},
  chamaG(j,g){const n=j.gd.length,c=this.CUSG[n];if(c==null||j.moedas<c)return false;j.moedas-=c;j.gd.push({c:g.c,el:g.el,f:0,v:0,a:0,d:0});return true},
  GV0:135,GV:18,GA0:30,GA:.8,GP:.8,GD:1.5,defG(g){return Math.round(this.GD*g.d)},// quem está mais atrás na fila (i) enfrenta um mago já montado, por isso é mais forte
  FILV:.45,FILA:.36,vidaG(g,i=0){return Math.round((this.GV0+this.GV*g.v)*(1+this.FILV*i)*(1+this.FORB*g.f))},danoG(g,i=0){return Math.round((this.GA0+this.GA*g.a+this.GP*this.nvG(g))*(1+this.FILA*i)*(1+this.FORB*g.f))},
- bichoG(g,i=0){const v=this.vidaG(g,i);return{...this.BICHOS[this.formaG(g)],el:g.el,vida:v,max:v,dano:this.danoG(g,i),h:0,f:g.f,def:this.defG(g),rei:g.c}},
+ bichoG(g,i=0){const v=this.vidaG(g,i);return{...this.BICHOS[this.formaG(g)],el:g.el,vida:v,max:v,dano:this.danoG(g,i),h:0,f:g.f,def:this.defG(g),rei:g.c,s:g.s||0}},
  // invasão: quem vence leva parte das moedas que o dono tem guardadas
  SAQ:.2,SAQMAX:200,saque(m){return Math.max(0,Math.min(this.SAQMAX,Math.floor((+m||0)*this.SAQ)))},
  // loja entre jogadores: o item sai da bolsa quando vai para a venda e volta se for retirado
@@ -396,7 +396,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  OUROM:25,XPM:6,CRIM:2,BICHOS:[{nome:'Lobo',nivel:1,tipo:'cri',t:[4,3,1]},{nome:'Orc',nivel:2,tipo:'ouro',t:[35,25,10]},{nome:'Dragão',nivel:3,tipo:'xp',t:[7,4,1]}].map(b=>({...b,dano:2,v0:9,v1:4.3})),
  faixa(h){return h<=3?0:h<=6?1:2},
  temMonstro(rod){return rod>2&&rod%2===1},
- MVK:1.5,MVR:.07,MD0:5,MDR1:1,monstro(k,el,rod){const b=this.BICHOS[k],vida=Math.round((b.v0+b.v1*rod)*(this.MVK+this.MVR*rod)*(this.lugar.bruta||1)*(this.lugar.mv||1));return{...b,dano:b.dano+this.MD0+Math.round(this.MDR1*rod)+(this.lugar.md||0),el,el0:el,dono:true,vida,max:vida,h:0}},
+ MVK:1.5,MVR:.07,MD0:5,MDR1:1,monstro(k,el,rod){const b=this.BICHOS[k],vida=Math.round((b.v0+b.v1*rod)*(this.MVK+this.MVR*rod)*(this.lugar.bruta||1)*(this.lugar.mv||1));return{...b,dano:b.dano+this.MD0+Math.round(this.MDR1*rod)+(this.lugar.md||0),el,el0:el,s:this.vb?.[el*3+k]||0,dono:true,vida,max:vida,h:0}},
  troEl(e,x){return(e+1+Math.floor(x*3))%4},
  podeSer(mo,X,i){return!mo.muda||!i?[mo.el]:[0,1,2,3]},
  // área de caça: três criaturas, uma mais forte que a outra. c = qual delas (0 a 2), k = reino
