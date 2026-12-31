@@ -10,6 +10,13 @@ def negro(n,lo=.05,hi=.32,buraco=True,fecha=5,gama=1):
         k=nd.binary_fill_holes(nd.binary_closing(m>.22,iterations=fecha) if fecha else m>.22);k=nd.binary_erosion(k,iterations=3);a=np.maximum(a,nd.gaussian_filter(k.astype(np.float32),1.6))
     a=np.maximum(a,m*np.clip((m-max(.06,lo-.04))/.10,0,1));h,w=m.shape;y,x=np.mgrid[0:h,0:w];e=np.minimum(np.minimum(x,w-1-x)/(w*.04),np.minimum(y,h-1-y)/(h*.04)).clip(0,1);a=a*e
     return np.dstack([np.minimum(c*e[...,None],a[...,None]),a])  # cor já multiplicada pelo alfa
+def negro_sem_borda(n):
+    c=np.asarray(Image.open(A+n+'.png').convert('RGB'),np.float32)/255;m=c.max(2);a=np.clip((m-.09)/.24,0,1);a=a*a*(3-2*a)
+    # miolo escuro continua cheio: preenche na vertical entre as bordas claras
+    if n=='pv_raioa':
+        # só entre as fitas grossas: fio fino não entra na conta, então não sobra quadrado de fundo
+        g=nd.binary_opening(m>.20,iterations=2);u=np.pad(g,30);u=nd.binary_closing(u,nd.generate_binary_structure(2,1),iterations=9)[30:-30,30:-30];u=nd.binary_erosion(u,iterations=1);a=np.maximum(a,nd.gaussian_filter(u.astype(np.float32),1.5)*.92)
+    return np.dstack([np.minimum(c,a[...,None]),a])
 def pega(P,X,Y):return np.dstack([nd.map_coordinates(P[...,i],[Y,X],order=1,mode='constant') for i in range(4)])
 def ruido(n,s,semente):
     r=np.random.RandomState(semente);o=np.zeros((n,n),np.float32)
@@ -92,3 +99,9 @@ for n in sys.argv[1:]:
                 if f=='pv_ped2':w=.17;x=x*(1.12+.1*y)+(ruido(240,20,2)-.5)*w;y=y*1.22+(ruido(240,20,6)-.5)*w
                 L.append(pega(P,cx+x*t*1.22,cy+y*t*1.22))
             folha(L,3,240,240,'pedra')
+
+    if n in('luz','sombra'):folha(estouro(negro('pv_'+n,lo=.10,hi=.34,fecha=3,buraco=n!='luz'),360,12,21 if n=='luz' else 22,gira=.5 if n=='sombra' else .15,quente=(1,.92,.62) if n=='luz' else (.75,.30,1)),4,360,360,n,84)
+    if n in('raioc','raioa'):
+        # faixa que se repete sem emenda: recorta a altura do raio e funde o fim com o começo
+        P=negro('pv_'+n,lo=.08,hi=.30,fecha=3);m=P[...,3].copy();h,w=m.shape;P0=negro_sem_borda('pv_'+n);l=P0[...,3].mean(1);y=np.where(l>.12*l.max())[0];y0,y1=max(y[0]-4,0),min(y[-1]+4,h);F=P0[y0:y1];F=F[:,int(w*.24):] if n=='raioc' else F;w=F.shape[1];f=w//5;t=np.linspace(0,1,f)[None,:,None];t=t*t*(3-2*t);G=F[:,:w-f].copy();G[:,:f]=F[:,w-f:]*(1-t)+F[:,:f]*t
+        L=512;H=round(G.shape[0]*L/G.shape[1]);X,Y=np.meshgrid((np.arange(L)+.5)*G.shape[1]/L-.5,(np.arange(H)+.5)*G.shape[0]/H-.5);q=np.dstack([nd.map_coordinates(G[...,i],[Y,X],order=1,mode='grid-wrap') for i in range(4)]);b=np.minimum(np.arange(H),np.arange(H)[::-1])/(H*.06);q=q*np.clip(b,0,1)[:,None,None];folha([q],1,L,H,n,90)

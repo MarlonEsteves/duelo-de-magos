@@ -3,6 +3,8 @@
 import sys,os,numpy as np,cv2
 from PIL import Image
 from poligonos import POL
+import poli_c as PC,json
+POL['a'],POL['c']=PC.A,PC.C
 D='/home/user/duelo/arte/'
 def alfa(nome):
     c=f'a_{nome}.npy'
@@ -22,7 +24,7 @@ def pol(P,W,H,f):
 def claro(rgb):
     L=rgb@np.array([.3,.59,.11],np.float32);g=L+.34*L*np.clip(1-L/.5,0,1)*1.5+.012;return np.clip(rgb*(g/np.maximum(L,.012))[...,None].clip(1,1.6),0,1)
 for k in sys.argv[1:]:
-    A,B=alfa('j_'+k),alfa('w_'+k);H,W=A.shape;J=limpa('j_'+k,A);N=limpa('w_'+k,B);P=POL[int(k)];
+    A,B=alfa('j_'+k),alfa('w_'+k);H,W=A.shape;J=limpa('j_'+k,A);N=limpa('w_'+k,B);P=POL[k if k in 'ac' else int(k)];nome='drag'+k if k in 'ac' else 'drg'+k;
     if P.get('apagaW'):B=B*(1-pol(P['apagaW'],W,H,1.5))
     if P.get('cinza'):
         x0,y0,x1,y1=P['cinza'];s=np.s_[y0:y1,x0:x1];q=J[s];mx,mn=q.max(2),q.min(2);A=A.copy();A[s]*=1-np.clip((.22-(mx-mn)/np.maximum(mx,.01))/.08,0,1)*(mx>.42)
@@ -32,10 +34,10 @@ for k in sys.argv[1:]:
     tras=pol(P['tras'],W,H,1.0);corpoB=B>.5;tr=tras*(cv2.GaussianBlur((~cv2.dilate(corpoB.astype(np.uint8),np.ones((3,3)))).astype(np.float32)*0+1-cv2.dilate(np.clip(B,0,1),np.ones((3,3))),(0,0),.8).clip(0,1))
     mf=cv2.dilate((frente>.02).astype(np.uint8),np.ones((5,5))).astype(np.float32);mf=cv2.GaussianBlur(mf,(0,0),2.5)
     mr=cv2.GaussianBlur((raiz>.5).astype(np.float32),(0,0),6)*0
-    t=mf[...,None];cC=J*(1-t)+N*t;aC=A*(1-mf)+B*mf;zona=cv2.dilate((frente>.02).astype(np.uint8),np.ones((17,17)))>0;zona[212:,585:]=False;aC=np.where(zona&(cv2.dilate(B,np.ones((3,3)))<.5),np.minimum(aC,B),aC);aC=np.where(tras>.5,np.minimum(aC,np.maximum(B,0)),aC)
+    t=mf[...,None];cC=J*(1-t)+N*t;aC=A*(1-mf)+B*mf;zona=cv2.dilate((frente>.02).astype(np.uint8),np.ones((17,17)))>0;zona[212:,585 if k!='c' else 999:]=False;aC=np.where(zona&(cv2.dilate(B,np.ones((3,3)))<.5),np.minimum(aC,B),aC);aC=np.where(tras>.5,np.minimum(aC,np.maximum(B,0)),aC)
     # asa de trás: buracos por onde passavam chifre e crina são refeitos por dentro da própria asa
     vis=((tras>.5)&(A>.6)&(cv2.dilate((B>.25).astype(np.uint8),np.ones((7,7)))==0)).astype(np.uint8)
-    dentro=(pol(P['trasCheia'],W,H,0)>.5)&(cv2.dilate((B>.1).astype(np.uint8),np.ones((9,9)))>0);cr=((J[...,0]-J[...,2]>.62)&(J[...,1]>.30)&(k=='1')).astype(np.uint8);vis=vis&(1-cv2.dilate(cr,np.ones((3,3))));fonte=cv2.erode(vis,np.ones((3,3)));bur=np.zeros((H,W),np.uint8);bur[20:270,30:320]=((fonte==0)[20:270,30:320]*255).astype(np.uint8)
+    dentro=(pol(P['trasCheia'],W,H,0)>.5)&(cv2.dilate((B>.1).astype(np.uint8),np.ones((9,9)))>0);cr=((J[...,0]-J[...,2]>.62)&(J[...,1]>.30)&(k=='1')).astype(np.uint8);vis=vis&(1-cv2.dilate(cr,np.ones((3,3))));fonte=cv2.erode(vis,np.ones((3,3)));bur=np.zeros((H,W),np.uint8);q0,q1,q2,q3=P.get('bur',(20,270,30,320));bur[q0:q1,q2:q3]=((fonte==0)[q0:q1,q2:q3]*255).astype(np.uint8)
     base=(J*255).astype(np.uint8);cT=cv2.inpaint(base,bur,5,cv2.INPAINT_TELEA).astype(np.float32)/255;aT=np.maximum(cv2.GaussianBlur((dentro).astype(np.float32),(0,0),1.0),A*vis*tras)
     aT=np.where((tras>.5)&(A>.5)&~dentro,np.maximum(aT,A),aT);aT=np.where(vis>0,A,aT);aT*=(cv2.GaussianBlur(((A>.4)|dentro).astype(np.float32),(0,0),.8))
     # mandíbula: sai do corpo só o osso; a pele da garganta continua no corpo por trás dela
@@ -49,6 +51,10 @@ for k in sys.argv[1:]:
         return f(np.dstack([c,a])),f(np.dstack([a*0,alt,c@np.array([.3,.59,.11],np.float32),a]))
     L=[par(cT,aT),par(cJ,aJ),par(cC,aC),par(J,aF)];h,w=y1-y0,x1-x0
     for i,n in((0,'p'),(1,'pm')):
-        o=np.vstack([np.hstack([L[0][i],L[1][i]]),np.hstack([L[2][i],L[3][i]])]);Image.fromarray((o*255).round().astype(np.uint8),'RGBA').save(D+f'drg{k}{n}.webp',quality=90 if i==0 else 80,method=6,exact=True)
+        o=np.vstack([np.hstack([L[0][i],L[1][i]]),np.hstack([L[2][i],L[3][i]])]);Image.fromarray((o*255).round().astype(np.uint8),'RGBA').save(D+f'{nome}{n}.webp',quality=90 if i==0 else 80,method=6,exact=True)
     v=[Image.fromarray((np.dstack([l[0][...,:3]*l[0][...,3:]+np.array([.55,.35,.6])*(1-l[0][...,3:])])*255).astype(np.uint8)) for l in L];q=Image.new('RGB',(w*2,h*2));[q.paste(m,(i%2*w,i//2*h)) for i,m in enumerate(v)];q.save(f'../pt{k}.png')
-    Im=Image.open(D+f'drg{k}.webp').size;print(k,'quadro',(x0,y0,w,h),'base',Im,os.path.getsize(D+f'drg{k}p.webp')//1024,'KB')
+    Im=Image.open(D+f'{nome}.webp').size;print(k,'quadro',(x0,y0,w,h),'base',Im,os.path.getsize(D+f'{nome}p.webp')//1024,'KB')
+
+    if k in 'ac':
+        c=lambda p:[round((p[0]-x0)/h,4),round(1-(p[1]-y0)/h,4)];q=lambda p:[round((p[0]-x0)/w,4),round(1-(p[1]-y0)/h,4)];b=PC.BOCA[k]
+        json.dump(dict(img=nome+'p',J={n:c(v) for n,v in(PC.JA if k=='a' else PC.JC).items()},g=q(b['g']),d1=q(b['d1']),d2=q(b['d2']),lar=w/h),open(f'junta_{k}.json','w'))

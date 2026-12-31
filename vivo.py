@@ -12,7 +12,7 @@ troca(C,[
  ("if(b.x<=0.)continue;vec2 d=a.zw-a.xy;","float sg=0.,cau=0.;if(b.x>25.){b.x-=30.;sg=1.;cau=1.;}else if(b.x>15.){b.x-=20.;sg=-1.;}else if(b.x>5.){b.x-=10.;sg=1.;}if(b.x<=0.)continue;vec2 d=a.zw-a.xy;"),
  ("if(w<=0.)continue;float g=","if(cau>.5)w*=1.-smoothstep(.70,.78,z.x/E.y)*(1.-smoothstep(.60,.72,z.y));if(w<=0.)continue;if(sg!=0.){asa=max(asa,w);}float g="),
  # a luz atravessa a parte clara e fina da asa
- ("vec3 o=al*(am*1.32+luz(s,n,2600.)*1.15);","vec3 o=al*(am*1.32+luz(s,n,2600.)*1.15);if(asa>.01){vec3 q=vec3(0);for(int i=0;i<4;i++){float d=length(Lu[i].xy-s);q+=Lc[i]*Lu[i].w*exp(-d*d/11000.);}float fi=smoothstep(.16,.5,dot(al,vec3(.3,.5,.2)));o+=al*q*fi*asa*.85;}"),
+ ("vec3 o=al*(am*1.32+luz(s,n,2600.)*1.15);","vec3 lt=am*1.32+luz(s,n,2600.)*1.15;/* os dois dragões principais guardam a própria cor em qualquer arena */if(E.x<-7.5&&E.x>-7.9)lt=mix(vec3(dot(lt,vec3(.3,.45,.25))),lt,.24);vec3 o=al*lt;if(asa>.01){vec3 q=vec3(0);for(int i=0;i<4;i++){float d=length(Lu[i].xy-s);q+=Lc[i]*Lu[i].w*exp(-d*d/11000.);}float fi=smoothstep(.16,.5,dot(al,vec3(.3,.5,.2)));o+=al*q*fi*asa*.85;}"),
  ("osB.set([r,a,","osB.set([r+(tipo===2?(j[9]?30:s<0?20:10):0),a,"),
  ("rzQ.set([.03*on(","vsQ[n]=.34*A.va*.022;rzQ.set([.03*on("),
  ("rzQ=new Float32Array(12),","rzQ=new Float32Array(12),vsQ=new Float32Array(3),"),
@@ -139,7 +139,23 @@ async function bote(mo,q,forca){"""),
  ("const a={m,x1,y1,","const a={q,m,x1,y1,"),
 ])
 _f='/home/user/duelo/index.html';_t=open(_f).read();assert _t.count('//GOLPES')==1;
-_s='toca=function(n,x=.5,v=1,r=1){';assert _t.count(_s)==1;_t=_t.replace(_s,_s+'/* som nunca derruba a luta */if(!Number.isFinite(x))x=.5;if(!Number.isFinite(v))v=1;if(!Number.isFinite(r))r=1;');open(_f,'w').write(_t.replace('//GOLPES',open('golpes.js.txt').read()))
+_s='toca=function(n,x=.5,v=1,r=1){';assert _t.count(_s)==1;
+import json as _j
+_P={k:_j.load(open(f'arte/junta_{n}.json')) for k,n in(('celestial','c'),('abissal','a'))}
+for _k,_fe,_pp in(('celestial',.60,[.36,.16,.22]),('abissal',.60,[.36,.16,.22])):
+    _q=_P[_k];_q['fecha']=_fe;_q['proprio']=1;_q['fogo']=False;_q['J']['pp']=_pp;_q.pop('lar')
+def _r(a,b):
+    global _t;assert _t.count(a)==1,(_t.count(a),a[:90]);_t=_t.replace(a,b)
+_r('async function sopro(mo,fo){const d=DRA','const PTM='+_j.dumps(_P,separators=(',',':'))+';\nasync function soproV(mo,fo){const d=DRA')
+_r('async function puxaAr(mo){const d=DRA','async function puxaArV(mo){const d=DRA')
+_r('let arT=0;const arD=mo=>{','let arT=0;const arDV=mo=>{');_r('1.07-.07*k));arD(mo)}','1.07-.07*k));arDV(mo)}')
+_r('return{img:d.img,rig:d.rig,peso:.6,lento:.85,f:FIG[d.img],lado:1,manto:-3,esc:1,','return{img:d.img,rig:d.rig,pt:PTM[mo.dr],peso:.6,lento:.85,f:FIG[d.img],lado:1,manto:-3,esc:ESCP,')
+_r("toca('rugido');treme(1);msg(`<b style=\"color:${d.cor}\">${nm}</b>Ele não tem","carregaFV(ELP[mo.dr]);if(usaGL()&&!calmo){vivoP(mo);chegaDrg(mo,'ele')}else{toca('rugido');treme(1)}msg(`<b style=\"color:${d.cor}\">${nm}</b>Ele não tem")
+_r('async function chegaDrg(mo,q){carregaFV(mo.el);if(mo.el0!=null)','async function chegaDrg(mo,q){carregaFV(mo.dr?ELP[mo.dr]:mo.el);if(mo.el0!=null)')
+_r("toca('dr'+(mo.el0??mo.el),naTela(x));Cena.monstro(1,.35,.12)","toca(mo.dr?'rugido':'dr'+(mo.el0??mo.el),naTela(x));Cena.monstro(1,.35,.12)")
+_r('if(!mo||!ehDrg(mo)||calmo||document.hidden||golpeando','if(!mo||!(ehDrg(mo)||mo.dr&&!mo.ar)||calmo||document.hidden||golpeando')
+_t=_t.replace('const PTM=','const ESCP=1.12;const PTM=',1)
+_t=_t.replace(_s,_s+'/* som nunca derruba a luta */if(!Number.isFinite(x))x=.5;if(!Number.isFinite(v))v=1;if(!Number.isFinite(r))r=1;');open(_f,'w').write(_t.replace('//GOLPES',open('golpes.js.txt').read()))
 # camada de trás na cena: o que é desenhado nela fica atrás da criatura, com a cor final igual à da camada da frente
 _c='/home/user/duelo/cena.js';_t=open(_c).read()
 for _a,_b in[("uniform vec4 Sa,Sb;","uniform vec4 Sa,Sb;uniform sampler2D Tr;uniform vec3 To;uniform vec4 Fr,Fl;"),
@@ -160,3 +176,5 @@ function passo(){"""),
     assert _t.count(_a)==1,(_t.count(_a),_a[:60]);_t=_t.replace(_a,_b)
 open(_c,'w').write(_t)
 print('vivo certo')
+
+_c='/home/user/duelo/cena.js';_t=open(_c).read();_s="x.pt?(x.pt.fogo?-9:-8)";assert _t.count(_s)==1;open(_c,'w').write(_t.replace(_s,"x.pt?(x.pt.proprio?-7.8:x.pt.fogo?-9:-8)"))

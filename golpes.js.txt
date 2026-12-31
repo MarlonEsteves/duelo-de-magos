@@ -1,5 +1,5 @@
 // ---- golpes dos dragões: cada efeito é um filme em quadros, desenhado em volume
-const FVI={fogo:[4,12],bola:[4,12],cometa:[4,8],ar:[4,12],orbe:[4,12],agua:[4,12],po:[4,12],pedra:[3,3]},FV={},FVP=[['orbe','agua'],['bola','cometa','fogo'],['ar','orbe'],['pedra','po','ar']];
+const FVI={fogo:[4,12],bola:[4,12],cometa:[4,8],ar:[4,12],orbe:[4,12],agua:[4,12],po:[4,12],pedra:[3,3],bolac:[4,12],bolaa:[4,12],cometac:[4,8],cometaa:[4,8],fogoc:[4,12],fogoa:[4,12]},FV={},FVP=[['orbe','agua'],['bola','cometa','fogo'],['ar','orbe'],['pedra','po','ar'],['bolac','cometac','fogoc'],['bolaa','cometaa','fogoa']];
 function carregaFV(el){if(calmo)return;for(const n of FVP[el])if(!FV[n]){const i=FV[n]=new Image();i.decoding='async';i.src='arte/fv_'+n+'.webp'}}
 const fvOk=el=>FVP[el].every(n=>FV[n]?.complete&&FV[n].naturalWidth);
 function quadro(n,i,x,y,w,o={}){const S=o.img||FV[n];if(!S||!(w>0)||o.a<=0)return;const[c,t]=FVI[n],l=(S.naturalWidth||S.width)/c,h=(S.naturalHeight||S.height)/Math.ceil(t/c);i=(Math.floor(i)%t+t)%t;const H=o.h||w*h/l;ctx.save();soArena();ctx.translate(x,y);if(o.an)ctx.rotate(o.an);if(o.vira)ctx.scale(-1,1);ctx.imageSmoothingQuality='high';ctx.globalAlpha=Math.min(1,o.a??1);ctx.drawImage(S,i%c*l,(i/c|0)*h,l,h,-w*(o.ax??.5),-H*(o.ay??.5),w,H);ctx.restore()}
@@ -15,9 +15,9 @@ function naCamada(a,fn){const viva=P.some(p=>p.cam&&p.t<p.n);if(!viva)CAMG.L=[];
 const filme=(n,x,y,w,ms,o={})=>{const t0=performance.now()+(o.atraso||0),t=FVI[n][1];naCamada(o.de,()=>{const k=(performance.now()-t0)/ms;if(k<0)return;if(k>=1)return 1;const e=1-(1-k)*(1-k);quadro(n,k*t,x+(o.vx||0)*e,y-(o.sobe||0)*k+(o.vy||0)*e,w*(1+(o.cresce||0)*k),o)})};
 const naApp=p=>{const r=app.querySelector('.arena').getBoundingClientRect(),z=app.getBoundingClientRect();return[p[0]+r.left-z.left,p[1]+r.top-z.top]},bocaV=a=>{const p=Cena.boca(a.m,a.b[0],a.b[1]);return p?naApp(p):[a.x1,a.y1]};
 // fundo da boca e linha dos dentes de cima (mesmo lugar nas quatro pinturas), seguindo o pescoço
-const pontoD=(a,bx,by)=>{const p=Cena.boca(a.m,bx,by);return p?naApp(p):[a.x1,a.y1]},garganta=a=>pontoD(a,.136,.484);
+const pontoD=(a,bx,by)=>{const p=Cena.boca(a.m,bx,by);return p?naApp(p):[a.x1,a.y1]},garganta=a=>pontoD(a,...(a.gt||[.136,.484]));
 // abre a boca na camada: neste círculo o efeito fica na frente da língua e do queixo, mas atrás dos dentes de cima
-const naBoca=(a,x,y,r)=>{CAMG.f=[x,y,r,...pontoD(a,.082,.474),...pontoD(a,.224,.509)]};
+const naBoca=(a,x,y,r)=>{CAMG.f=[x,y,r,...pontoD(a,...(a.dn?.[0]||[.082,.474])),...pontoD(a,...(a.dn?.[1]||[.224,.509]))]};
 // brilhos do elemento que correm para dentro da boca
 const junta1=(a,cor,w)=>{const s=a.dx>0?1:-1,f=R(-1.25,1.25),d=R(.12,.26)*a.alt,n=R(13,20),t0=performance.now(),D=n*16.7;naCamada(a,()=>{const e=(performance.now()-t0)/D;if(e>=1)return 1;const[X,Y]=garganta(a),h=d*(1-e*e),l=h+10*(1-e),c=Math.cos(f)*s,z=Math.sin(f);ctx.globalAlpha=Math.min(1,e*4);ctx.strokeStyle=cor;ctx.lineWidth=w*(1-.4*e);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X+c*l,Y+z*l);ctx.lineTo(X+c*h,Y+z*h);ctx.stroke()})};
 const chaoDe=a=>Math.min(a.pe-6,fimDaArena()-14);
@@ -85,3 +85,29 @@ function estouraDrg(el,q,x,y,d){const r=$(q==='eu'?'eu':'ele')?.getBoundingClien
  if(el===0){filme('agua',x,y,H*1.05*f,600,{atraso:70,an:2.4,vira:1});filme('agua',x,y,H*1.38*f,720);toca('b0',.4,1,.75);for(let i=0;i<30;i++){const an=R(-3,-.14),v=R(4,10);poe({k:'d',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.36,c:um(TOM[0]),w:R(2,5),n:R(28,48)})}}
  if(el===2){filme('ar',x,y,H*1.55*f,640,{cresce:.2});filme('ar',x,y,H*.95*f,480,{atraso:70,an:1.1});faisca(x,y,'#d9fff6',18,8);toca('b2',.4,1,.75);poeira(x,c,8,70)}
  if(el===3){filme('po',x-H*.22,y+H*.20,H*.95*f,640,{atraso:60,vira:1,an:.3});filme('po',x+H*.20,y+H*.22,H*.90*f,620,{atraso:110,an:-.3});filme('po',x,y+H*.04,H*1.6*f,800);toca('tremor',.4);for(let i=0;i<22;i++){const an=R(-3,-.14),v=R(3,9),m={i:um([0,1,2]),g:R(0,6)},w=R(9,20);let g=R(0,12);poe({k:'x',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.40,n:R(30,54),fn(p,k){g+=.5;if(p.y<c+4)quadro('pedra',m.i,p.x,p.y,w,{an:m.g+g*.4,a:k*3})}})}}}
+
+// ---- os dois dragões principais: o Celestial solta dois raios de luz, o Abissal dois raios de sombra que serpenteiam. pegam os dois magos ao mesmo tempo
+const ELP={celestial:4,abissal:5},PRI={celestial:{k:'c',luz:'#ffe7a0',fa:['#fff6d8','#ffd257','#ffffff'],som:['feixe','v2'],bum:'b2'},abissal:{k:'a',luz:'#b45cff',fa:['#d85cff','#7a2bd0','#f0b0ff'],som:['v1','v3'],bum:'b3'}};
+// tudo o que o golpe precisa saber do dragão que está na cena
+function lugarP(mo){const d=DRA[mo.dr],g=PTM[mo.dr],r=$('mon').getBoundingClientRect(),z=app.getBoundingClientRect(),H=r.height*2,s=Cena.escala()||1,xm=r.left+r.width/2-z.left,[ex]=ponto('eu'),[lx]=ponto('ele'),W=H*FIG[d.img].lar;return{m:'ele',q:'eu',altM:H,alt:H,xm,peM:r.bottom-z.top+r.height*.5,dx:((ex+lx)/2-xm)/s,b:g.g,gt:g.g,dn:[g.d1,g.d2],x1:xm+(g.g[0]-.5)*W,y1:r.bottom-z.top+r.height*.5-g.g[1]*H}}
+const prontoP=mo=>!calmo&&ctx&&usaGL()&&Cena.tras&&fvOk(ELP[mo.dr]);
+// a bola pequena no fundo da boca
+function bolaP(a,dr,q,t){const c=PRI[dr],[x,y]=garganta(a);naBoca(a,x,y,q*.95);modo(1);luz(c.luz,x,y,q*.95,.75);modo(0);ctx.globalAlpha=1;quadro('bola'+c.k,t*20,x,y,q*(1+.06*Math.sin(t*16)))}
+// uma bola só, como a de água e a de fogo: nasce pequena na boca, cresce no caminho e explode entre os dois magos; a explosão pega os dois
+async function golpeP(mo,fo){const dr=mo.dr,c=PRI[dr],d=DRA[dr],a=lugarP(mo),id=++vezCorpo,H=a.altM,d0=H*(fo?.10:.082),W=H*(fo?.50:.36),alvo=['eu','ele'].map(ponto),t0=performance.now(),ch=chaoDe({pe:9e9});let g=fo?.8:0,voo=-1,fim=0,X0=0,Y0=0;golpeando++;
+ const X2=(alvo[0][0]+alvo[1][0])/2-H*.06,Y2=Math.max(a.peM+W*.30,ch-W*.42),pos=()=>{const z=voo*voo*.7+voo*.3;return[X0+(X2-X0)*Math.pow(z,2.1)-Math.sin(z*3.14)*H*.04,Y0+(Y2-Y0)*z,z]}/* desce livre da pata e só então entra no meio */;
+ naCamada(a,()=>{if(fim)return 1;const t=(performance.now()-t0)/1000;if(voo<0){bolaP(a,dr,d0*g,t);return}const[x,y,z]=pos(),an=z<.02?1.4:Math.atan2(y-Y0,x-X0),tam=d0+(W-d0)*Math.pow(z,1.7),D=Math.hypot(x-X0,y-Y0);if(z<.55)naBoca(a,x,y,tam*.62);const L=Math.min(tam*1.9,D*.95+tam*.30);quadro('cometa'+c.k,t*30,x,y,L,{an,ax:.96,h:tam*.92});quadro('bola'+c.k,t*34,x,y,tam*1.16);if(z>.3&&P.length<150)for(let i=0;i<3;i++)poe({k:'s',x:x+R(-W,W)*(.12+.24*z),y:y+R(-W,W)*(.12+.24*z),vx:-Math.cos(an)*R(.5,3)+R(-1,1),vy:-Math.sin(an)*R(.5,3)+R(-1.4,.6),g:-.01,c:um(c.fa),w:R(1.4,3.4),n:R(16,30)})});
+ toca('v0');Cena.monstro(1,.9,-.15);await anda(fo?460:760,k=>{g=Math.max(g,sua(k));corpo('ele',-a.dx*.06*sua(k),2*sua(k),1+.03*sua(k));if(k<.8&&CAMG.L.length<44)for(let i=0;i<(fo?2:1);i++)junta1(a,um(c.fa),R(1.6,3))});
+ Cena.monstro(1,1,-.2);await anda(110,k=>corpo('ele',-a.dx*(.06+.03*k),2,1.03));
+ toca('rugido',Xm(a));toca(c.som[0]);toca(c.som[1]);Cena.monstro(1,-.7,.16);await anda(70,k=>corpo('ele',a.dx*(-.09+.15*k),2-2*k,1.06));
+ [X0,Y0]=garganta(a);voo=0;await anda(fo?360:300,k=>{voo=k;corpo('ele',a.dx*.06,0,1.06);const[x,y]=pos();Cena.magia(x,y,d.cor,fo?.8:.55)});fim=1;
+ // explode no meio e alcança os dois no mesmo instante
+ const f=fo?1.2:1;naCamada(a,(n=>()=>{const k=(performance.now()-n)/(fo?760:620);if(k>=1)return 1;quadro('fogo'+c.k,Math.min(11,k*12),X2,Y2-H*(fo?.08:.04),H*.92*f*(1+.08*k))})(performance.now()));
+ alvo.forEach(([x,y],i)=>{filme('fogo'+c.k,x,y+H*.02,H*.66*f,600,{atraso:50,an:i?.5:-.5,vira:i});if(fo)filme('fogo'+c.k,x+(i?-1:1)*H*.10,y-H*.14,H*.52*f,560,{atraso:170,an:i?-1.2:1.2});for(let n=0;n<(fo?20:12);n++){const an=R(-3.4,.3),v=R(3,fo?11:8);poe({k:'s',x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.14,c:um(c.fa),w:R(1.4,3.8),n:R(24,48)})}});
+ toca(c.bum,.5);toca('b1',.5,.7,.8);treme(fo?1:0);Cena.trava(fo?95:70);Cena.magia(0,0,d.cor,0);if(fo)setTimeout(()=>treme(0),150);await T(fo?95:70);voltaD(a,id,.06,.06);await T(fo?260:140)}
+async function sopro(mo,fo){return prontoP(mo)?golpeP(mo,fo):soproV(mo,fo)}
+// puxa o ar: a força corre para dentro da boca e a bola fica acesa lá no fundo até o sopro forte
+async function puxaAr(mo){if(!prontoP(mo))return puxaArV(mo);const a=lugarP(mo),c=PRI[mo.dr],t0=performance.now();let g=0,fim=0;golpeando++;toca('rugido');toca('v0');Cena.monstro(1,1,-.14);naCamada(a,()=>{if(fim)return 1;bolaP(a,mo.dr,a.altM*.105*g,(performance.now()-t0)/1000)});await anda(1000,k=>{g=.8*sua(k);corpo('ele',-a.dx*.05*sua(k),-6*sua(k),1+.05*sua(k));if(k<.85&&CAMG.L.length<60)for(let i=0;i<2;i++)junta1(a,um(c.fa),R(1.8,3.4))});fim=1;Cena.monstro(.8,.2,-.05);arD(mo);anda(300,k=>corpo('ele',-a.dx*.05*(1-k),-6*(1-k),1.05-.05*k)).then(()=>golpeando--)}
+let arN=0;const arD=mo=>{if(!mo?.ar||calmo||!ctx)return;if(!prontoP(mo))return arDV(mo);const n=++arN,t0=performance.now(),a=lugarP(mo);naCamada(a,()=>{if(n!==arN||E?.mon!==mo||!mo.ar||!$('mon'))return 1;bolaP(a,mo.dr,a.altM*.084,(performance.now()-t0)/1000)})};
+// vida em volta do corpo: poucos pontos de luz que sobem devagar
+let vpT=0;const vivoP=mo=>{clearInterval(vpT);if(calmo||!ctx)return;vpT=setInterval(()=>{const e=$('mon');if(E?.mon!==mo||!e)return clearInterval(vpT);if(document.hidden||P.length>90)return;const r=e.getBoundingClientRect(),z=app.getBoundingClientRect(),h=r.height*2,x=r.left+r.width/2-z.left+R(-.42,.5)*h,y=r.bottom-z.top+r.height*.5-R(.02,.35)*h;poe({k:'s',x,y,vx:R(-.3,.3),vy:R(-1.1,-.4),g:-.006,c:um(PRI[mo.dr].fa),w:R(1,2.3),n:R(40,70)})},230)};

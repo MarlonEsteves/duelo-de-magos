@@ -40,7 +40,7 @@ r("quando chega ao level certo","depois de vencer o seu primeiro boss")
 # o livro dos dragões mostrava criaturas de Água e Fogo no lugar do Celestial e do Abissal
 r("['Celestial',`<p>${im('drg0')}</p>","['Celestial',`<p>${im('dragc')}</p>")
 r("['Abissal',`<p>${im('drg1')}</p>","['Abissal',`<p>${im('draga')}</p>")
-r("drag:{t:'Os dois dragões',i:'drg0'","drag:{t:'Os dois dragões',i:'dragao'")
+r("drag:{t:'Os dois dragões',i:'drg0'","drag:{t:'Os dois dragões',i:'dragc'")
 # aula de Monstros e classe: falas mais curtas, para o balão não tampar as cartas
 r("e servem em qualquer um. Monstros soltam <b>pedaços</b>, que só servem no cajado deles. Com ${M.PECAS} você monta um. Cada cajado joga de um jeito.`);","e servem em qualquer um. Com ${M.PECAS} você monta um.`);await fala('Monstros soltam <b>pedaços</b>, que só servem no cajado deles. Cada cajado joga de um jeito.');")
 r("<b>Aprendiz, Especialista, Mestre e Mago</b>. Quem se dedica a um bate","<b>Aprendiz, Especialista, Mestre e Mago</b>.');await fala('Quem se dedica a um bate")

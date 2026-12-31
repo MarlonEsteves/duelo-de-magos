@@ -26,7 +26,7 @@ const giraB=(p,cx,cy,a)=>{const c=Math.cos(a),s=Math.sin(a),x=p[0]-cx,y=p[1]-cy;
 // parte: 0 asa de trás, 1 mandíbula, 2 corpo, 3 asa da frente. entra e sai em alturas do quadro (x para a direita, y para cima)
 function dobraB(k,p,z,J){let f=1;if(k===3||k===0){const F=k===3,o=F?J.ombro:J.ombroT,m=F?J.punho:J.punhoT,L=Math.hypot(m[0]-o[0],m[1]-o[1]),d=Math.hypot(p[0]-o[0],p[1]-o[1])/L;giraB(p,m[0],m[1],(F?z.maoF:z.maoT)*ssB(.55,1.15,d));const a=F?z.asaF:z.asaT;giraB(p,o[0],o[1],a*ssB(.02,.3,d));const e=1+Math.max(0,F?-a:a)*.13;p[0]=o[0]+(p[0]-o[0])*e;p[1]=o[1]+(p[1]-o[1])*e}
  if(k===1)giraB(p,J.queixo[0],J.queixo[1],z.jaw);
- if(k===1||k===2){const X=p[0],Y=p[1],w=k===1?1:ssB(J.pesc[0]+.12,J.pesc[0]-.12,X+Math.max(0,.46-Y)*2*ssB(.24,.31,X)),c=k===1?1:ssB(J.nuca[0]+.07,J.nuca[0]-.07,X+Math.max(0,.46-Y)*2*ssB(.24,.31,X));if(c)giraB(p,J.nuca[0],J.nuca[1],z.cab*c);if(w)giraB(p,J.pesc[0],J.pesc[1],z.pesc*w);
+ if(k===1||k===2){const X=p[0],Y=p[1],w=k===1?1:ssB(J.pesc[0]+.12,J.pesc[0]-.12,X+Math.max(0,(J.pp?J.pp[0]:.46)-Y)*2*ssB(J.pp?J.pp[1]:.24,J.pp?J.pp[2]:.31,X)),c=k===1?1:ssB(J.nuca[0]+.07,J.nuca[0]-.07,X+Math.max(0,(J.pp?J.pp[0]:.46)-Y)*2*ssB(J.pp?J.pp[1]:.24,J.pp?J.pp[2]:.31,X));if(c)giraB(p,J.nuca[0],J.nuca[1],z.cab*c);if(w)giraB(p,J.pesc[0],J.pesc[1],z.pesc*w);
   if(k===2&&X>J.rabo[0]){const t=ssB(J.rabo[0],J.rabo[0]+.2,X),t2=ssB(J.rabo[0]+.12,J.rabo[0]+.34,X);giraB(p,J.rabo2[0],J.rabo2[1],z.rabo2*t2);giraB(p,J.rabo[0],J.rabo[1],z.rabo*t)}
   if(k===2){const q=ssB(.2,.04,Math.hypot((X-J.peito[0])*1.1,(Y-J.peito[1])*1.25)*.62);p[0]+=(X-J.peito[0])*.035*z.ar*q;p[1]+=(Y-J.peito[1])*.03*z.ar*q;f=ssB(.06,.42,Y)}}
  p[0]+=z.dx*f;p[1]+=z.dy*f;return p}
