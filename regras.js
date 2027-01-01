@@ -105,7 +105,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  // conta antiga: cada nível vira o grau de mesma força, e armadura (montada, pedaços e níveis) vira cópia de Couraça
  passa(o){if(o.rg===2)return o;const s=(l,n)=>l.slice(0,n).reduce((a,b)=>a+b,0),z=v=>Math.max(0,Math.floor(+v||0)),b=o.bag||{},e=o.pede||{},m=o.mel||{},c=(k,l)=>l[Math.min(5,z(m[k])||1)-1],n=s([4,6,9,12,16],z(o.arm))+z(o.parm)+z(b.escudo)+z(e.escudo)+s([2,3,4,5],(z(m.escudo)||1)-1),[g,q]=this.sobeG(0,n);
   return{...o,rg:2,caj:Object.fromEntries(Object.entries(o.caj||{}).map(([k,v])=>[k,this.grauV(z(v))])),bag:{...b,escudo:q,refl:z(b.refl)+z(e.refl)},primos:z(o.primos)+z(e.primo),pede:{},mel:{escudo:g,refl:c('refl',[1,6,11,14,16]),primo:c('primo',[1,3,6,11,15]),pesc:1}}},
- jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rac:Math.max(0,Math.floor(i('rac'))),lv:this.limpaB(o.lv),gu:this.limpaU(o.gu),lc:this.limpaN(o.lc,this.CAMINHOS),lcm:o.lcm?1:0,ce:[0,1,2,3].map(e=>Math.max(0,Math.floor(+o.ce?.[e])||0)),mi:this.limpaM(o.mi),rg:2,pb:o.pb||o.cam?1:0,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),dom:Array.isArray(o.dom)?o.dom.slice(0,this.DOMX).map(g=>({...this.limpaG(g),c:'fera'})):[],loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})},...this.limpaQ(o)}},
+ jornada(o={}){o=this.passa(o);const m=(k,v)=>({...v,...(o[k]||{})}),i=(k,v=0)=>Number.isFinite(o[k])?o[k]:v;return{xp:i('xp'),nj:i('nj',1),arma:o.arma||null,caj:m('caj',{}),ped:m('ped',{}),pede:m('pede',{}),bag:m('bag',{escudo:0,refl:0,trans:0}),primos:i('primos'),moedas:i('moedas'),pesc:i('pesc'),pocoes:[...(o.pocoes||[])],elx:m('elx',{fo:0,ca:0,es:0,mu:0}),sang:i('sang'),esca:i('esca'),rr:[...(o.rr||[])],rp:[...(o.rp||[])],rs:[...(o.rs||[])],rac:Math.max(0,Math.floor(i('rac'))),lv:this.limpaB(o.lv),gu:this.limpaU(o.gu),lc:this.limpaN(o.lc,this.CAMINHOS),lcm:o.lcm?1:0,ce:[0,1,2,3].map(e=>Math.max(0,Math.floor(+o.ce?.[e])||0)),mi:this.limpaM(o.mi),rg:2,cx:this.limpaX(o.cx),...(o.pt>=0&&o.pt<6?{pt:Math.floor(o.pt)}:{}),...(o.ptv>=0?{ptv:Math.floor(o.ptv)}:{}),pb:o.pb||o.cam?1:0,mel:m('mel',{escudo:0,refl:1,primo:1,pesc:1}),t:i('t'),cam:this.CAMINHOS.includes(o.cam)?o.cam:null,tc:o.tc?1:0,gd:this.limpaD(o.gd),dom:Array.isArray(o.dom)?o.dom.slice(0,this.DOMX).map(g=>({...this.limpaG(g),c:'fera'})):[],loja:Array.isArray(o.loja)?o.loja.slice(0,this.LOJAMAX):[],ja:Array.isArray(o.ja)?o.ja.slice(-60):[],inv:o.inv||null,fui:m('fui',{}),cr:m('cr',{v:0,d:0,a:0,g:0,b:0}),ch:{l:{},dia:0,nd:0,...(o.ch&&o.ch.l?o.ch:{})},...this.limpaQ(o)}},
  limpaU(o){const z={};for(const k in o||{})if(o[k]&&(this.EQP[k]||this.FCG[k]))z[k]=1;return z},
  guardaU(j,k){const s=this.EQP[k]?.s;if(s){if(!j.eq[k])return false;if(j.us[s]===k)delete j.us[s]}else{if(!j.caj[k])return false;if(j.arma===k)j.arma=null}j.gu[k]=1;return true},pegaU(j,k){if(!j.gu[k])return false;delete j.gu[k];return true},emUso(j,k){return this.EQP[k]?j.us[this.EQP[k].s]===k:j.arma===k},
  limpaQ(o){const eq={},eqp={},us={};for(const k in this.EQP){const a=Object.keys(this.EQV0).find(x=>this.EQV0[x]===k),v=z=>Math.floor(+(o[z]?.[k]??o[z]?.[a]))||0,g=Math.min(16,v('eq')),n=v('eqp');if(g>0)eq[k]=g;if(n>0)eqp[k]=n}for(const s of this.EQS){const u=o.us?.[s],k=this.EQV0[u]||u;if(eq[k]&&this.EQP[k].s===s)us[s]=k}return{eq,eqp,us}},
@@ -180,11 +180,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  CRV:{cv:'v',ca:'a',cd:'d',cg:'g',cb:'b'},CEV:{e0:0,e1:1,e2:2,e3:3},VENDA:['cv','ca','cd','cg','cb','e0','e1','e2','e3','rac','p1','p2','sang','trans','pesc','escudo','refl','primo'],
  qtdV(j,k,g){if(g)return(this.EQP[k]?j.eq:j.caj)[k]===g&&!this.emUso(j,k)?1:0;return this.EQP[k]?j.eqp[k]||0:this.CRV[k]?j.cr[this.CRV[k]]:k in this.CEV?j.ce[this.CEV[k]]:k==='p1'||k==='p2'?this.temB(j,k):k==='rac'||k==='pesc'||k==='sang'?j[k]||0:k==='primo'?j.primos:k==='escudo'||k==='refl'||k==='trans'?j.bag[k]:j.ped[k]||0},
  // entra (q>0) ou sai (q<0). Um item inteiro que chega fica com o melhor dos dois graus, e o outro vira o par dele
- poeQ(j,k,q,g){if(g){const[a,c]=this.EQP[k]?[j.eq,j.eqp]:[j.caj,j.ped];if(q<0){delete a[k];delete j.gu[k];if(this.EQP[k]&&c[k]>0){c[k]--;a[k]=1}return}const h=a[k]||0;a[k]=Math.max(h,g);const n=this.valeG(Math.min(h,g));if(n)c[k]=(c[k]||0)+n;return}
+ poeQ(j,k,q,g){if(g&&q>0&&!this.cabe(j,g)){(j.cx||(j.cx=[])).push([k,g]);return}if(g){const[a,c]=this.EQP[k]?[j.eq,j.eqp]:[j.caj,j.ped];if(q<0){delete a[k];delete j.gu[k];if(this.EQP[k]&&c[k]>0){c[k]--;a[k]=1}return}const h=a[k]||0;a[k]=Math.max(h,g);const n=this.valeG(Math.min(h,g));if(n)c[k]=(c[k]||0)+n;return}
   if(this.EQP[k]){if(q>0)this.ganhaQ(j,k,q);else j.eqp[k]+=q}else if(this.CRV[k])j.cr[this.CRV[k]]+=q;else if(k in this.CEV)j.ce[this.CEV[k]]+=q;else if(k==='p1'||k==='p2'){const v=k==='p1'?this.CURA1:this.CURA2;for(let n=Math.abs(q);n--;)q>0?j.pocoes.push(v):j.pocoes.splice(j.pocoes.indexOf(v),1)}else if(k==='rac'||k==='pesc'||k==='sang')j[k]=(j[k]||0)+q;else if(k==='arm')j.bag.escudo+=q;else if(k==='primo')j.primos+=q;else if(k==='escudo'||k==='refl'||k==='trans')j.bag[k]=(j.bag[k]||0)+q;else j.ped[k]=(j.ped[k]||0)+q},
  vale1(k,g){if(g)return Math.min(this.PRMAX,this.vale1(k)*this.valeG(g));const p=this.EQP[k];return p?p.el!=null?10:16:this.CRV[k]?k==='cg'||k==='cb'?20:12:k in this.CEV?6:({rac:4,p1:6,p2:10,sang:60,trans:12,pesc:8})[k]||(k==='primo'?25:k==='escudo'||k==='refl'?12:this.deClasse(k)?14:8)},
  itemV(k,g){return(!g||Number.isInteger(g)&&g>0&&g<=this.GMAX&&!!(this.EQP[k]||this.FCG[k]))&&(k==='arm'||!!this.EQP[k]||this.VENDA.includes(k)||this.CAJADOS.includes(k)||!!g&&k==='doma')},
- anuncia(j,i,k,q,p,g){if(j.loja.length>=this.LOJAMAX||!this.itemV(k,g)||q<1||g&&q!==1||this.qtdV(j,k,g)<q)return false;this.poeQ(j,k,-q,g);j.loja.push({i,k,q,p:Math.max(this.PRMIN,Math.min(this.PRMAX,Math.round(p))),...(g?{g}:{})});return true},
+ anuncia(j,i,k,q,p,g,z){if(j.loja.length>=this.LOJAMAX||!this.itemV(k,g)||q<1||g&&q!==1)return false;if(z){const n=(j.cx||[]).findIndex(x=>x[0]===k&&x[1]===g);if(n<0)return false;j.cx.splice(n,1)}else{if(this.qtdV(j,k,g)<q)return false;this.poeQ(j,k,-q,g)}j.loja.push({i,k,q,p:Math.max(this.PRMIN,Math.min(this.PRMAX,Math.round(p))),...(g?{g}:{})});return true},
  retira(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0)return false;const[x]=j.loja.splice(n,1);this.poeQ(j,x.k,x.q,x.g);return true},
  vendeu(j,i){const n=j.loja.findIndex(x=>x.i===i);if(n<0||j.ja.includes(i))return null;const[x]=j.loja.splice(n,1);j.moedas+=x.p;j.ja.push(i);return x},
  // o mago entra na fase com o que já conquistou
@@ -205,7 +205,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  elF(k){const c=this.EQP[k]?.c;return c==null?this.FERE[k]:+c<4?+c:this.FERE[c]??this.AFEL[c]??3},
  grauF(j,k){return(this.EQP[k]?j.eq:j.mel[k]!=null&&!this.FCG[k]?j.mel:j.caj)[k]||0},
  pagaF(j,k){const g=this.grauF(j,k);return g>=this.GMAX?null:{m:this.FERM[g],c:this.FERC[g],e:this.elF(k)}},
- temF(j,k){const p=this.pagaF(j,k);return!!p&&j.moedas>=p.m&&j.ce[p.e]>=p.c},cobraF(j,k){const p=this.pagaF(j,k);j.moedas-=p.m;j.ce[p.e]-=p.c},
+ // patente: diz até que raridade o mago usa. O que passa disso fica em j.cx, guardado, até a patente chegar. Sem j.pt (rivais, simulados) não há trava
+ PTR:[0,0,1,1,2,3],cabe(j,g){return j.pt==null||this.classeR(g)<=this.PTR[j.pt]},patR(g){return this.PTR.findIndex(x=>x>=this.classeR(g))},proxG(j,k){return((this.EQP[k]?j.eq:j.mel[k]!=null&&!this.FCG[k]?j.mel:j.caj)[k]||0)+1},
+ limpaX(o){return(Array.isArray(o)?o:[]).filter(x=>Array.isArray(x)&&this.itemV(x[0],x[1])&&x[1]).slice(0,80).map(x=>[x[0],x[1]])},
+ sobeP(j,p){j.pt=p;const c=j.cx||[];j.cx=[];for(const[k,g]of c)this.poeQ(j,k,1,g)},
+ temF(j,k){const p=this.pagaF(j,k);return!!p&&this.cabe(j,this.proxG(j,k))&&j.moedas>=p.m&&j.ce[p.e]>=p.c},cobraF(j,k){const p=this.pagaF(j,k);j.moedas-=p.m;j.ce[p.e]-=p.c},
  // com n cópias soltas, até onde o item sobe: [grau, cópias que sobram]
  sobeG(g,n){for(let c;(c=this.custoG(g))!=null&&c<=n;){n-=c;g++}return[g,n]},
  // equipamentos: seis lugares. Cada reino da história solta um tipo, e cada criatura solta uma cópia. s = lugar, e = elemento que ele segura, v = vida, a = ataque
@@ -231,14 +235,14 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  DGR:[[1,[1]],[1,[.6,.3,.1]],[2,[.5,.35,.15]],[3,[.5,.33,.17]],[4,[.45,.37,.18]]],
  faixaR(k){const[a,l]=this.DGR[k]||this.DGR[0];return[a,a+l.length-1]},sorteR(k,rnd=Math.random){const[a,l]=this.DGR[k]||this.DGR[0];let x=rnd(),i=0;while(i<l.length-1&&(x-=l[i])>=0)i++;return a+i},
  // uma peça chega à jornada. novo = não tinha; melhor = passou a que tinha; o que sobra vira par
- recebeQ(j,k,g){const h=j.eq[k]||0;this.poeQ(j,k,1,g);const s=this.EQP[k].s;if(!h&&!j.us[s])j.us[s]=k;return{eq:k,eqg:g,eqn:!h,eqm:h>0&&g>h}},
+ recebeQ(j,k,g){const h=j.eq[k]||0;this.poeQ(j,k,1,g);if(!this.cabe(j,g))return{eq:k,eqg:g,cx:1};const s=this.EQP[k].s;if(!h&&!j.us[s])j.us[s]=k;return{eq:k,eqg:g,eqn:!h,eqm:h>0&&g>h}},
  caiPeca(j,k,el,g=k,rnd=Math.random){return this.recebeQ(j,this.eqDe(k,el,j,rnd),this.sorteR(g,rnd))},
  EQRARO:.25,eqDe(k,el,j,rnd=Math.random){const l=this.EQS.filter(s=>this.EQK[s]===k),s=l[Math.floor(rnd()*l.length)];return s+(j&&rnd()<this.EQRARO?j.cam&&rnd()<.5?j.cam:['critico','vampiro'][Math.floor(rnd()*2)]:el)},
  custoQ(j,k){return this.custoG(j.eq[k]||0)},parQ(j,k){const c=this.custoQ(j,k);return c!=null&&(j.eqp[k]||0)>=c},podeQ(j,k){return this.parQ(j,k)&&this.temF(j,k)},
  // a primeira cópia já fica pronta, e vai para o corpo se o lugar estiver vazio
  ganhaQ(j,k,n=1){j.eqp[k]=(j.eqp[k]||0)+n;let novo=false;if(!j.eq[k]){j.eqp[k]--;j.eq[k]=1;novo=true}const s=this.EQP[k].s;if(novo&&!j.us[s])j.us[s]=k;return novo},
  melhoraQ(j,k){if(!this.podeQ(j,k))return false;j.eqp[k]-=this.custoQ(j,k);this.cobraF(j,k);j.eq[k]=(j.eq[k]||0)+1;return true},
- usaQ(j,k){if(!j.eq[k])return false;delete j.gu[k];j.us[this.EQP[k].s]=k;return true},
+ usaQ(j,k){if(!j.eq[k]||!this.cabe(j,j.eq[k]))return false;delete j.gu[k];j.us[this.EQP[k].s]=k;return true},
  somaQ(j){const z={v:0,a:0,d:[0,0,0,0],e:[0,0,0,0],f:{},c:0},poe=(c,[q,v])=>{if(q==='V')z.v+=v;else if(q==='A')z.a+=v;else if(q==='E')z.e[+c]+=v;else if(q==='H')z.d[+c]+=v;else if(q==='T')z.d=z.d.map(x=>x+v);else if(q==='C')z.f[c]=(z.f[c]||0)+v;else if(j.cam===c)z.c+=v};
   for(const s of this.EQS){const k=j.us?.[s],g=j.eq?.[k]||0;if(this.EQP[k]&&g)for(const a of this.atrQ(k,g))poe(this.EQP[k].c,a)}
   for(const c of this.EQC){const{n,g}=this.vestidoS(j,c);if(n>=3)poe(c,this.bonusS(c,3,g));if(n>=6)poe(c,this.bonusS(c,6,g))}return z},
@@ -255,7 +259,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  parD(j,k){return this.custoJ(j,k)!=null&&this.faltaJ(j,k)*this.TROCAP<=this.resto(j.ped,k)},
  podeD(j,k){return this.parD(j,k)&&this.temF(j,k)},
  forjaJ(j,k,o){if(!this.podeD(j,k))return false;const c=this.custoJ(j,k),f=this.faltaJ(j,k);this.cobraF(j,k);this.desmancha(j.ped,k,f,o);j.ped[k]=(j.ped[k]||0)+f-c;j.caj[k]=(j.caj[k]||0)+1;if(!j.arma){j.arma=k;delete j.gu[k]}return true},
- usaJ(j,k){if(!j.caj[k])return false;delete j.gu[k];j.arma=k;return true},
+ usaJ(j,k){if(!j.caj[k]||!this.cabe(j,j.caj[k]))return false;delete j.gu[k];j.arma=k;return true},
  temE(j,k){return k==='primo'?j.primos:k==='pesc'?j.pesc:j.bag[k]},
  custoE(j,k){return this.custoG(j.mel[k])},
  parE(j,k){const c=this.custoE(j,k);return c!=null&&this.temE(j,k)>=c},podeE(j,k){return this.parE(j,k)&&this.temF(j,k)},
@@ -454,7 +458,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  premios(mo){const s=mo.st,q=(l,f)=>l[0]===l[1]?2:f(l[0],l[1])?0:1;return{dano:q(s.dano,(a,b)=>a>b),fim:s.fim,menos:q(s.tomou,(a,b)=>a<b),apoio:s.cura[0]+s.cura[1]?q(s.cura,(a,b)=>a>b):-1}},
  SORTECAJ:[[2,.4],[3,.4],[4,.2]],
  sorteCaj(rnd=Math.random){let x=rnd();for(const[n,q]of this.SORTECAJ){x-=q;if(x<0)return n}return 3},
- CAJI:5,ganhaCaj(X,k,n){if(X.jo){const j=X.jo;this.poeQ(j,k,1,this.grauD(n));delete j.gu[k];j.arma=k;this.empunha(X,k);return}X.arma=k;X.nl=n},
+ CAJI:5,ganhaCaj(X,k,n){if(X.jo){const j=X.jo;this.poeQ(j,k,1,this.grauD(n));if(!this.cabe(j,this.grauD(n)))return;delete j.gu[k];j.arma=k;this.empunha(X,k);return}X.arma=k;X.nl=n},
  // na história, o cajado da classe luta pelo menos como R3
  empunha(X,k){X.nl=Math.max(X.jo.caj[k],this.CAJCL[X.cam]===k?this.grauV(this.NCL):0);X.arma=k},
  // cajado pronto e Primordial inteiro são raros: na maioria das vezes vêm em pedaços
