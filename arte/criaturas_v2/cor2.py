@@ -14,6 +14,7 @@ base=meio(cv2.imread('fin2/m00.png'),cv2.imread('e1_m00_1.png'));b=L(base)
 m=((b[...,2]>3)&(b[...,1]<9)&(b[...,0]>22)).astype(np.float32);m[:,600:]=0;m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3))),(0,0),1.5)[...,None]
 l=L(old);n=l.copy();q=np.clip(l[...,0]/70,.5,1);n[...,0]=l[...,0]*.86+np.clip((74-l[...,0])*.35,0,9);n[...,1]=20*q+(l[...,1]-5)*.6;n[...,2]=25*q+(l[...,2]-3)*.6
 Y,X=np.mgrid[:l.shape[0],:l.shape[1]];g=np.exp(-(((X-310)/13)**2+((Y-163)/11)**2));n[...,1]+=5*g
+rs=np.clip(1.25-np.hypot((X-303)/34,(Y-155)/44),0,.5)*2;n[...,0]*=1-.08*rs;n[...,1]+=4.5*rs;n[...,2]+=5*rs
 aplica('m00',old,B(l*(1-m)+n*m))
 # Hidra: verde mais vivo só na pele, barriga e chifres iguais
 old=cv2.imread('gq_m01.png').astype(np.float32);l=L(old);C=np.hypot(l[...,1],l[...,2]);v=np.clip((-l[...,1]-1)/4,0,1)*np.clip(C/8,0,1);Y,X=np.mgrid[:l.shape[0],:l.shape[1]];z=(np.hypot(X-205,Y-145)<58)&(l[...,1]<2.5)&(l[...,2]>6)&(Y>112);l[...,1]=np.where(z&(l[...,1]>-7),-7,l[...,1]);v=np.where(z,1,v).astype(np.float32);v=cv2.GaussianBlur(v,(0,0),1.2)[...,None]
