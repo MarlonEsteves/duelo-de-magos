@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:780}});await p.goto('file:///home/user/duelo/index.html');await p.waitForTimeout(2500);
+for(const e of ["FASES.length","JSON.stringify(FASES.reduce((a,f)=>(a[f.t]=(a[f.t]||0)+1,a),{}))","FASES.map((f,i)=>i+':'+f.t+':'+(f.n||f.nome||'')).join(' | ')","typeof SETS!=='undefined'?JSON.stringify(SETS).slice(0,1500):'x'","Object.keys(M).join(' ')","localStorage.length"])
+try{console.log(e.slice(0,40),'=>',String(await p.evaluate(e)).slice(0,2500))}catch(x){console.log(e.slice(0,30),'ERRO',x.message.slice(0,80))}await b.close()})()

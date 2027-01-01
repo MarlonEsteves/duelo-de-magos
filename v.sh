@@ -1,0 +1,1 @@
+V="H.vis=visOk({capa:'#7c1f26',cabelo:'#c9a24a',chapeu:'#23242e',botas:'#6b3a1e',des:'galhos',dcor:'#ffd663',cost:'corda',fio:'#ffd663',b:{s:'dragao',c:'#ffd663',f:'#22202b',b:'#e0b04a',o:1,d:0},e:{}})"

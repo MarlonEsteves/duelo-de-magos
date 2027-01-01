@@ -1,3 +1,3 @@
-cd /tmp/claude-0/s/806285010649/scratchpad
-rm -f dv?.log
-for par in "0 1" "2 3";do for e in $par;do (for t in 1 2 3;do DSF=2 N=128 A=62 timeout 200 node dragvid.js 390x780 $e 1 > dv$e.log 2>&1;grep -q ^ok dv$e.log&&break;done)& done;wait;done;cat dv?.log
+um(){ for v in 1 2;do DSF=2 N=$2 timeout 170 node fera.js 390x780 $1 eu 2>&1 | tee -a grava4.log | grep -q "^ok" && return;done; }
+: > grava4.log
+(um "1 1 0" 130; um "0 2 1" 130)& (um "0 0 0" 260)& wait; um "1 2 0" 160

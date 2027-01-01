@@ -1,0 +1,2 @@
+const V={capa:'#1f6b6a',cabelo:'#c9a24a',chapeu:'#2a2b36',botas:'#6b3a1e',cost:'faixa',fio:'#ffd663',b:{s:'lobo',c:'#e9eef2',f:'#1f3f8f',g:'#22202b',d:1,b:'#c9ced6'}};
+for(const[n,f]of[['apr_c','ponta'],['apr_c','ondas'],['mg1_c','ondas'],['ma1_c','ondas'],['ma1_c','ponta'],['mg3_c','ondas'],['maga_c','ponta'],['maga_c','ondas'],['mago_f','ondas'],['mg3_f','ponta'],['maga_f','ondas']])mostra(await Ate.figura(n,{...V,forma:f}),800)
