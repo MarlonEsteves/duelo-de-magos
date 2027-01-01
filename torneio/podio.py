@@ -46,16 +46,21 @@ bloco(448,616,605+DESCE,667,'3',37,33,26,[(7,13)])
 bloco(192,448,540,682,'1',112,84,26,[(18,9),(23,16)])
 bg=np.clip(bg*np.array([.90,.95,.98]),0,255)
 def pano(i,c,claro=1.):  # brasão bordado na bandeira, com a luz do pano
-    (x,y,l)=c;b=cv2.resize(i,(l,l),interpolation=cv2.INTER_AREA).astype(float);r=bg[y-l//2:y-l//2+l,x-l//2:x-l//2+l];g=cv2.GaussianBlur(r.max(2).astype('float32'),(0,0),5);b[...,:3]*=np.clip(g/np.median(g),.6,1.2)[...,None];poe(bg,np.clip(b,0,255).astype('uint8'),x-l//2,y-l//2)
+    from bordado import borda_fio;(x,y,l)=c;b=cv2.resize(borda_fio(i),(l,l),interpolation=cv2.INTER_AREA).astype(float);r=bg[y-l//2:y-l//2+l,x-l//2:x-l//2+l];g=cv2.GaussianBlur(r.max(2).astype('float32'),(0,0),5);b[...,:3]*=np.clip(g/np.median(g),.6,1.2)[...,None];poe(bg,np.clip(b,0,255).astype('uint8'),x-l//2,y-l//2)
 ins=cv2.imread(A+'ins.webp',-1);I=lambda k:ins[(k>>2)*224:(k>>2)*224+224,k%4*224:k%4*224+224]
-v=brasao('trigo','#ffd663','#2f6b3a','#b9743f',n=512)
+v=brasao('leao','#ffd663','#2f6b3a','#b9743f',n=512)
 # bandeira do meio no verde da vila; a da direita no azul dos Picos de Gelo
 def tinta(x0,x1,y0,y1,cor,hmin,hmax,smin=0):
     r=bg[y0:y1,x0:x1];q=cv2.cvtColor(np.clip(r,0,255).astype('uint8'),cv2.COLOR_BGR2HSV).astype(int);m=(q[...,0]>=hmin)&(q[...,0]<=hmax)&(q[...,1]>=smin);m=cv2.morphologyEx(m.astype('uint8'),cv2.MORPH_CLOSE,np.ones((9,9)));g=r.mean(2);f=suave(m>0,1)[...,None];r[:]=r*(1-f)+np.clip(hx(cor)*np.clip(g/np.median(g[m>0]),.3,1.6)[...,None],0,255)*f
 e=lambda z:int(z*E)
 tinta(e(268),e(376),e(128),e(450),'#2f7a45',35,85,90)
 r=bg[e(170):e(500),e(443):e(534)];g=r.mean(2);r[:]=np.clip(hx('#5f9cc4')*np.clip(g/np.median(g),.5,1.7)[...,None],0,255)
-pano(v,(e(322),e(196),e(86)));pano(I(0),(e(160),e(222),e(72)));pano(I(7),(e(488),e(222),e(72)))
+
+mk=np.zeros((H0,W0),'uint8')
+for x0,x1,y0,y1 in((244,290,98,140),(350,396,98,140)):mk[e(y0):e(y1),e(x0):e(x1)]=255
+bg[:]=cv2.inpaint(np.clip(bg,0,255).astype('uint8'),mk,7,cv2.INPAINT_TELEA)
+es=cv2.imread(D+'es_podio.webp',-1);q=e(110)/420;es=cv2.resize(es,None,fx=q,fy=q,interpolation=cv2.INTER_AREA);poe(bg,es,e(321.5)-es.shape[1]/2,e(104))
+pano(I(0),(e(160),e(222),e(72)));pano(I(7),(e(488),e(222),e(72)))
 def cor_f(n,cor):
     i=cv2.resize(cv2.imread(A+n+'.webp',-1),None,fx=2,fy=2,interpolation=2);h,w=i.shape[:2];q=cv2.cvtColor(i[...,:3],cv2.COLOR_BGR2HSV).astype(int);hu,s,v=q[...,0],q[...,1],q[...,2];Y,X=np.mgrid[:h,:w];y,x=Y/h,X/w;a=i[...,3]>20;fm=lambda m,k=7:cv2.morphologyEx(m.astype('uint8'),cv2.MORPH_CLOSE,np.ones((k,k)))>0
     if n[:4]=='mago':P={'capa':fm(a&(s>60)&(((hu>=138)&(hu<=178))|(((hu>178)|(hu<5))&(v<110)&(n=='mago7'))),5)}
