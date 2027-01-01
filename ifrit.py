@@ -6,7 +6,7 @@ def r(a,b,n=1):
 r("x.pt.H?poseH(z,x,T):poseB(z,x,T);\n const P=x.pt.H?HD.w/HD.h:im.p,","x.pt.H?(x.pt.H===2?poseI:poseH)(z,x,T):poseB(z,x,T);\n const P=x.pt.H?fH(x).w/fH(x).h:im.p,")
 r("function pintaH(x,z){","""const HF="""+json.dumps(Z,separators=(',',':'))+""",fH=x=>x.pt.H===2?HF:HD,qH=x=>x.pt.H===2?dobraI:dobraH,pI=([x,y])=>[x/HF.h,1-y/HF.h];
 // poses: ombro e cotovelo da esquerda, ombro e cotovelo da direita, avanço do ombro direito, corpo, asas
-const IJ={E:[pI([222,272]),pI([205,352])],D:[pI([500,238]),pI([568,318])]},IP={0:[0,0,0,0,0,0,0],[-1]:[.30,1.497,.345,-1.26,0,.055,.10],1:[.344,-1.029,-2.177,.867,1,-.075,-.20]};
+const IJ={E:[pI([222,272]),pI([205,352])],D:[pI([500,238]),pI([568,318])]},IP={0:[0,0,0,0,0,0,0],[-1]:[-.057,2.205,.765,-1.795,0,.055,.10],1:[.246,-.726,-2.049,.867,1,-.085,-.24]};
 function poseI(z,x,T){const A=Rg,dt=Math.min(.05,Math.max(0,T-(z.t??T)));z.t=T;z.q??=IP[0].map(()=>0);z.w??=IP[0].map(()=>0);const c=Math.sign(A.cmd||0),al=IP[c],k=c>0?430:c<0?150:90,am=c>0?34:c<0?22:17;
  for(let n=0;n<4;n++){const h=dt/4;for(let i=0;i<7;i++){z.w[i]+=((al[i]-z.q[i])*k-z.w[i]*am)*h;z.q[i]+=z.w[i]*h}z.vl+=((A.la||0)-z.l)*9*h-z.vl*4.6*h;z.l+=z.vl*h}
  const on=(w,f)=>Math.sin(T*w+f)*.72+Math.sin(T*w*.618+f*2.3)*.28,q=z.q,ca=c?.25:1;z.ar=folego(T);
@@ -34,8 +34,13 @@ r(" async asas(a){",""" // o Ifrit junta as mãos ao lado do corpo, a bola cresc
   const onde=()=>{const e=pt('bE',62,492),d=pt('bD',540,520),L=a.lado||1,m=[(e[0]+d[0])/2,(e[1]+d[1])/2],f=[Math.min(e[0]*L,d[0]*L)*L-L*d0*.30,(e[1]+d[1])/2];return[m[0]+(f[0]-m[0])*fr,m[1]+(f[1]-m[1])*fr]};
   toca('m10',Xm(a));Cena.comanda(-1);poe({k:'x',x:0,y:0,n:1e9,fn(p){if(fim||id!==vezCorpo){p.t=p.n;return}if(g<=0)return;const t=(performance.now()-t0)/1000,[x,y]=onde();bolaFW(el,t,x,y,d0*g*(1+.06*Math.sin(t*38)))}});
   await anda(820,k=>{g=ease(Math.max(0,(k-.28)/.72));corpo(a.m,-a.dx*.04*saiR(k),0,1+.03*saiR(k));const[x,y]=onde();Cena.magia(x,y,COR[el],k*2.6);if(k>.25&&k<.9)for(let i=0;i<2;i++){const f=R(0,6.28),v=R(34,62);poe({k:'s',x:x+Math.cos(f)*v,y:y+Math.sin(f)*v,vx:-Math.cos(f)*v/10,vy:-Math.sin(f)*v/10,c:um(['#ffd257','#ff8a2e','#ffe9a8']),w:R(1.5,3),n:11})}});
-  Cena.comanda(1);toca('v1',Xm(a),1,.75);await anda(165,k=>{fr=ease(k);corpo(a.m,a.dx*(-.04+.10*k),0,1.03+.03*k)});
-  const[x,y]=onde();fim=1;toca('v1',Xm(a),1,1);brasa(x,y,10,22);await voaReto(el,1,x,y,a.x2,a.y2,d0,Math.min(185,a.alt*.34),225);
+  // prende a respiração: a bola se aperta nas mãos e dispara de uma vez, numa linha só, como um tiro
+  await anda(110,k=>{g=1-.24*Math.sin(k*3.14);corpo(a.m,-a.dx*(.04+.02*k),0,1.03)});
+  const[x,y]=onde(),x1=a.x2,y1=Math.max(a.y2-a.alt*.34,Math.min(a.y2,y+Math.abs(x-a.x2)*.07)),an=Math.atan2(y1-y,x1-x);a.yi=y1;Cena.comanda(1);toca('v1',Xm(a),1,.75);toca('b1',Xm(a),.7,1.35);fim=1;
+  anda(90,k=>corpo(a.m,a.dx*(-.06+.14*k),0,1.03+.04*k)).then(()=>anda(260,k=>corpo(a.m,a.dx*(.08-.05*ease(k)),0,1.07-.03*k)));
+  setTimeout(()=>{const px=x+(x1-x)*.50,py=y+(y1-y)*.50;estouroFW(el,px,py,a.altM*.36,170);poe({k:'g',x:px,y:py,c:COR[el],w:a.altM*.4,cresce:1,n:8});for(let i=0;i<22;i++){const f=an+R(-.5,.5),v=R(7,19);poe({k:'s',x:px,y:py,vx:Math.cos(f)*v,vy:Math.sin(f)*v,c:um(['#ffd257','#ff8a2e','#ffe9a8']),w:R(1.8,3.6),n:12})}},60/AVEL());
+  await voaReto(el,1,x,y,x1,y1,d0*1.08,Math.min(200,a.alt*.38),165);
   setTimeout(()=>Cena.comanda(0),380);batFW=el;volta(a)},
  async asas(a){""")
+i=t.rindex('impactaMago(el,q,x2,y2,forca)');t=t[:i]+'impactaMago(el,q,x2,a.yi??y2,forca)'+t[i+len('impactaMago(el,q,x2,y2,forca)'):]
 open(F,'w').write(t);print('ifrit certo')

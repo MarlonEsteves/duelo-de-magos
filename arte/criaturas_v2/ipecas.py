@@ -77,7 +77,7 @@ if __name__=='__main__':
         for l in 'ED':S,Eb,_=J[l];s=a[l]+[0]*6;m=T@np.array([[1,0,s[2]],[0,1,s[3]],[0,0,1.]])@rot(0,S,a[l][0]);M['u'+l]=m;M['f'+l]=m@rot(0,Eb,a[l][1])@(lambda e:np.array([[e,0,Eb[0]*(1-e)],[0,e,Eb[1]*(1-e)],[0,0,1]]))(1+s[4])
         Z=pinta(P['uE'],M['uE'],Z);Z=pinta(P['barba'],T,Z);Z=pinta(P['uD'],M['uD'],Z)
         for l in 'ED':Z=pinta(P['o'+l],T,Z)
-        for k in a.get('o',('fD','fE')):Z=pinta(P[k],M[k],Z)
+        for k in a.get('o',('fE','fD')):Z=pinta(P[k],M[k],Z)
         v=Z[...,3:]/255;return (Z[...,2::-1]*v+np.array([170,140,190.])*(1-v)).clip(0,255).astype('u1')
     def ik(l,alvo,dobra,desl=(0,0),esc=1):  # mão no alvo; dobra = lado do cotovelo
         S,Eb,M=[np.array(v,float) for v in J[l]];S2=S+desl;u=np.hypot(*(Eb-S));f=np.hypot(*(M-Eb))*esc;d=np.array(alvo,float)-S2;n=min(np.hypot(*d),u+f-.5);n=max(n,abs(f-u)+.5);b=np.arctan2(d[1],d[0]);c=np.arccos(np.clip((u*u+n*n-f*f)/(2*u*n),-1,1))*dobra;E2=S2+u*np.array([np.cos(b+c),np.sin(b+c)]);h=S2+d/np.hypot(*d)*n
