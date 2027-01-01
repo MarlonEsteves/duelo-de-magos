@@ -1,0 +1,16 @@
+// patentes na tela: trava, item guardado, subida, venda e avisos
+const[W,H]=(process.argv[2]||'390x780').split('x').map(Number);(async()=>{const{b,p,X,V}=await require('./baseI.js')(W,H,{f:0});let mau=0;const ok=(n,c)=>{if(!c)mau++;console.log(c?'ok  ':'ERRO',n)},esp=ms=>p.waitForTimeout(ms),foto=n=>p.screenshot({path:`t46/pat_${W}_${n}.png`});p.on('pageerror',e=>{mau++;console.log('ERRO',e.message)});
+ok('novo é Iniciante',await V("pegaJ().pt")===0);
+await X("localStorage.setItem('duelo-viagem12',1);H={f:GV+2,j:null,vl:['vter','var'],pe:[],fl:[],nome:'Teste',rn:12};H.j=M.jornada();H.j.moedas=9999;H.j.ce=[99,99,99,99];H.j.ped.vampiro=99;H.j.caj.vampiro=5;H.j.arma='vampiro';H.j.nj=12;H.j.xp=M.xpJ(12);pegaJ()");
+ok('2 vilas ainda é Iniciante',await V("H.j.pt")===0);
+await X("M.recebeQ(H.j,'anel1',7);M.poeQ(H.j,'critico',1,12);M.poeQ(H.j,'furia',1,16);abaG='dep';abaI='eq';bolsaJ()");ok('guardado não veste',await V("!H.j.eq.anel1&&H.j.cx.length===3"));await X("selI='z:0';bolsaJ()");await esp(700);await foto('dep');ok('aviso e só vender',await V("app.querySelector('.ficha').textContent.includes('Mago')&&!app.querySelector('[data-a=iusa]')&&!!app.querySelector('[data-a=ivend]')"));
+await X("abaI='caj';selI='z:1';bolsaJ()");await esp(500);await foto('dep2');await X("app.querySelector('[data-a=ivend]').click()");await esp(600);await foto('venda');ok('vai para a loja certa',await V("vendK")==='critico@12@z');
+await X("app.querySelector('[data-a=anuncia]').click()");ok('anunciou o guardado',await V("H.j.loja.length===1&&H.j.loja[0].g===12&&H.j.cx.length===2"));await X("M.retira(H.j,H.j.loja[0].i)");ok('retirou e voltou guardado',await V("H.j.cx.length===3&&!H.j.caj.critico"));
+await X("modoF=1;voltaCd='cidade';abaF='caj';selJ='vampiro';forjaJ()");await esp(500);await foto('ferr');ok('ferreiro diz a patente',await V("(b=>b.disabled&&b.textContent.includes('Precisa ser Mago'))(app.querySelector('[data-jm]'))"));
+await X("H.f=GF;pegaJ()");ok('7 vilas vira Mago e solta o R',await V("H.j.pt===2&&H.j.eq.anel1===7&&H.j.cx.length===2"));ok('avisa uma vez',await V("subiuP()&&!subiuP()"));await X("forjaJ()");ok('ferreiro libera',await V("!app.querySelector('[data-jm]').disabled"));
+await X("salvaJ()");await p.reload();await esp(900);ok('recarregou igual',await V("pegaJ().pt===2&&H.j.ptv===2&&H.j.cx.length===2"));
+await X("H.pe=[];H.f=FASES.length;pegaJ().nj=30;H.j.xp=M.xpJ(30);pegaJ()");ok('Ancião solta tudo',await V("H.j.pt===5&&!H.j.cx.length&&H.j.caj.critico===12&&H.j.caj.furia===16"));await X("H.f=GF;pegaJ()");ok('não desce',await V("H.j.pt")===5);
+await X("H.j.pt=H.j.ptv=2;H.j.nj=10;H.j.xp=M.xpJ(10);perfil()");await esp(900);await foto('perfil');await X("app.querySelector('.patb').click()");await esp(500);await foto('lista');ok('lista cabe',await V("[...$('folq').querySelectorAll('li,li *')].every(e=>e.getBoundingClientRect().right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+2)"));
+await X("$('folq').remove();capa()");await esp(700);await foto('capa');
+await X("raca='maga';patJ()");ok('feminino',await V("$('folq').textContent.includes('Arquimaga')&&$('folq').textContent.includes('Anciã')"));
+console.log('mau',mau);await b.close()})().catch(e=>{console.log('FALHA',e.message);process.exit(1)})

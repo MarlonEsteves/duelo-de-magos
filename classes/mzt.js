@@ -1,0 +1,2 @@
+// força média de cada classe contra todas
+const fs=require('fs'),L=require('/home/user/duelo/regras.js').CAMINHOS,d=process.argv[2];for(const g of['A','B']){const s=L.map(()=>[0,0]);for(const f of fs.readdirSync(d).filter(x=>x.startsWith('mz'+g)&&x.endsWith('json'))){const R=JSON.parse(fs.readFileSync(d+'/'+f));for(const k in R){const[a,b]=k.split('-');s[a][0]+=R[k][0];s[b][0]+=R[k][1];s[a][1]+=R[k][0]+R[k][1];s[b][1]+=R[k][0]+R[k][1]}}console.log(g,L.map((c,i)=>[c,100*s[i][0]/s[i][1]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+' '+x[1].toFixed(0)).join(', '))}

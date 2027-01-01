@@ -1,0 +1,3 @@
+const fs=require('fs'),M=require('/home/user/duelo/regras.js'),L=M.CAMINHOS,S={};for(const g of['A','B','AB'])S[g]=L.map(()=>L.map(()=>[0,0]));
+for(const f of fs.readdirSync(process.argv[2]).filter(x=>/^mz[AB]\d+\.json$/.test(x))){const R=JSON.parse(fs.readFileSync(process.argv[2]+'/'+f));for(const k in R){const[a,b]=k.split('-');for(const g of[f[2],'AB']){S[g][a][b][0]+=R[k][0];S[g][a][b][1]+=R[k][1];S[g][b][a][0]+=R[k][1];S[g][b][a][1]+=R[k][0]}}}
+for(const g of['A','B','AB']){console.log('##',g);L.forEach((c,i)=>{const r=L.map((d,k)=>[d,S[g][k][i][0],S[g][k][i][0]+S[g][k][i][1]]).filter(x=>x[2]).map(x=>[x[0],100*x[1]/x[2],x[2]]).sort((a,b)=>b[1]-a[1]);console.log(c.padEnd(12),r.slice(0,4).map(x=>x[0]+' '+x[1].toFixed(0)+'%').join('  '),' n'+r[0][2])})}
