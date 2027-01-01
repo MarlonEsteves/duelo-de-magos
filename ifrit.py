@@ -43,4 +43,5 @@ r(" async asas(a){",""" // o Ifrit junta as mãos ao lado do corpo, a bola cresc
   setTimeout(()=>Cena.comanda(0),380);batFW=el;volta(a)},
  async asas(a){""")
 i=t.rindex('impactaMago(el,q,x2,y2,forca)');t=t[:i]+'impactaMago(el,q,x2,a.yi??y2,forca)'+t[i+len('impactaMago(el,q,x2,y2,forca)'):]
+r('VERP=55','VERP=56')
 open(F,'w').write(t);print('ifrit certo')
