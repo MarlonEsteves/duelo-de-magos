@@ -20,15 +20,15 @@ def ret(x0,y0,x1,y1,c0,c1,borda=1.5,vert=True):  # retângulo com luz suave e tr
     if borda:
         j=np.clip(bg,0,255).astype('uint8').copy();cv2.rectangle(j,(a,b),(c,d),TI,max(1,int(round(borda*E))),cv2.LINE_AA);bg[:]=j
 def texto(s,h,cx,cy):  # número dourado, centrado pelo desenho e não pela linha
-    f=ImageFont.truetype('teko.ttf',int(h*E*1.6))
+    f=ImageFont.truetype('fontes/newrocker.ttf',int(h*E*1.6))
     try:f.set_variation_by_axes([700])
     except Exception:pass
-    b=f.getbbox(s);k=h*E/(b[3]-b[1]);f=ImageFont.truetype('teko.ttf',int(h*E*1.6*k))
+    b=f.getbbox(s);k=h*E/(b[3]-b[1]);f=ImageFont.truetype('fontes/newrocker.ttf',int(h*E*1.6*k))
     try:f.set_variation_by_axes([700])
     except Exception:pass
-    b=f.getbbox(s);w,hh=b[2]-b[0],b[3]-b[1];p=14;M=Image.new('L',(w+2*p,hh+2*p),0);ImageDraw.Draw(M).text((p-b[0],p-b[1]),s,font=f,fill=255);M=np.array(M)
-    r=int(1.5*E);ext=cv2.GaussianBlur(cv2.dilate(M,cv2.getStructuringElement(2,(2*r+1,2*r+1))),(0,0),.8);H=M.shape[0]
-    g=np.linspace(0,1,H)[:,None,None];c=hx('#ffe38a')*(1-g)+hx('#c98a22')*g;c=np.broadcast_to(c,(H,M.shape[1],3)).copy();m=(M/255.)[...,None];c=c*m+np.array(TI)*(1-m)
+    b=f.getbbox(s);w,hh=b[2]-b[0],b[3]-b[1];p=14;M=Image.new('L',(w+2*p,hh+2*p),0);ImageDraw.Draw(M).text((p-b[0],p-b[1]),s,font=f,fill=255,stroke_width=max(1,int(h*E*.022)));M=np.array(M)
+    r=int(1.7*E);ext=cv2.GaussianBlur(cv2.dilate(M,cv2.getStructuringElement(2,(2*r+1,2*r+1))),(0,0),.8);H=M.shape[0]
+    g=np.linspace(0,1,H)[:,None,None];c=hx('#ffe38a')*(1-g)+hx('#c98a22')*g;c=np.broadcast_to(c,(H,M.shape[1],3)).copy();z=cv2.GaussianBlur(cv2.distanceTransform((M>127).astype('uint8'),2,5).clip(0,2.6*E),(0,0),1.1);gx,gy=cv2.Sobel(z,5,1,0),cv2.Sobel(z,5,0,1);l=-(gx*.5+gy*.85);l/=np.abs(l).max();c+=(np.clip(l,0,1)[...,None]*(255-c)*.75);c*=1-.5*np.clip(-l,0,1)[...,None];m=(M/255.)[...,None];c=c*m+np.array(TI)*(1-m)
     poe(bg,np.dstack([c.astype('uint8'),ext]),cx*E-M.shape[1]/2,cy*E-H/2)
 LO=cv2.imread(D+'louro1.png');al=np.clip((240-LO[...,0].astype(float))/70,0,1);LO=np.dstack([LO,(al*255).astype('uint8')]);yy,xx=np.where(al>.5);LO=LO[yy.min():yy.max()+1,xx.min():xx.max()+1]
 def louro(h,cx,cy,abre):  # os dois ramos, com folga no meio para o número
@@ -41,9 +41,9 @@ def bloco(x0,x1,y0,y1,n,hl,hn,abre,base):
     a=int((py0+.8)*E);s=int(5*E);bg[a:a+s,int((px0+.8)*E):int((px1-.8)*E)]*=np.linspace(.78,1,s)[:,None,None]
     for (e,h) in base:ret(x0-e,y1,x1+e,y1+h,'#e3b05a','#a56c27');y1+=h
     cx,cy=(x0+x1)/2,(py0+py1)/2;louro(hl,cx,cy,abre);texto(n,hn,cx,cy)
-bloco(24,192,605+SOBE,667,'2',52,37,16,[(4,13)])
-bloco(448,616,605+DESCE,667,'3',36,27,12,[(7,13)])
-bloco(192,448,540,682,'1',112,70,20,[(18,9),(23,16)])
+bloco(24,192,605+SOBE,667,'2',52,43,34,[(4,13)])
+bloco(448,616,605+DESCE,667,'3',37,33,26,[(7,13)])
+bloco(192,448,540,682,'1',112,84,26,[(18,9),(23,16)])
 bg=np.clip(bg*np.array([.90,.95,.98]),0,255)
 def pano(i,c,claro=1.):  # brasão bordado na bandeira, com a luz do pano
     (x,y,l)=c;b=cv2.resize(i,(l,l),interpolation=cv2.INTER_AREA).astype(float);r=bg[y-l//2:y-l//2+l,x-l//2:x-l//2+l];g=cv2.GaussianBlur(r.max(2).astype('float32'),(0,0),5);b[...,:3]*=np.clip(g/np.median(g),.6,1.2)[...,None];poe(bg,np.clip(b,0,255).astype('uint8'),x-l//2,y-l//2)
