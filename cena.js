@@ -7,7 +7,7 @@ const FS=`#version 300 es
 precision highp float;in vec2 q;out vec4 O;
 uniform vec2 R;uniform float T,L,Es;uniform vec4 V;uniform sampler2D F,A,B,Am,Bm,Ka,Kb;uniform vec4 Ha,Hb,Ja,Jb;
 uniform vec4 Pc,Jc,Hc,Aw,Ae,Ra,Rb,Rc;uniform vec2 Tc;uniform vec3 Cc;uniform sampler2D C0,C1,C2;uniform vec4 Pa,Pb,Au,Av;uniform vec4 Ac,Ad;uniform vec4 Ga,Gb;uniform vec2 Ta,Tb;uniform vec3 Ca,Cb;uniform vec4 Lu[4];uniform vec3 Lc[4];uniform vec4 Cl;uniform vec3 Bf;uniform vec4 Br;
-uniform vec4 Oa[27];uniform vec3 Ob[27];uniform vec4 Rq[3],Bc;int Jo=0;vec4 Rz;uniform sampler2D Bo;uniform vec3 Vs;uniform vec4 Sa,Sb;uniform sampler2D Tr;uniform vec3 To;uniform vec4 Fr,Fl;
+uniform vec4 Oa[27];uniform vec3 Ob[27];uniform vec4 Rq[3],Bc;uniform vec4 Pq[3];uniform float Pv[3];int Jo=0;vec4 Rz;uniform sampler2D Bo;uniform vec3 Vs;uniform vec4 Sa,Sb;uniform sampler2D Tr;uniform vec3 To;uniform vec4 Fr,Fl;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*no(p);p=p*2.03+17.;a*=.5;}return s;}
@@ -40,6 +40,7 @@ vec4 fig(sampler2D X,sampler2D M,sampler2D K,vec4 J,vec4 I,vec4 P,vec4 G,vec2 E,
  // monstro vivo: respira, balança, mexe cabeça, cauda, asas ou tentáculos. E.x = -2 comum, -3 com asas, -4 tentáculos; menos 3 se for de fogo
  float fo=E.x<-8.5?1.:0.,asa=0.;bool bon=E.x<-7.5;if(E.x<-1.5&&!bon){float kd=-2.-E.x;if(kd>2.5){fo=1.;kd-=3.;}float pf=smoothstep(.1,.42,u.y),dx=u.x-.5,o=smoothstep(.16,.5,abs(dx))*(kd>1.5?smoothstep(.02,.25,u.y):pf),sd=sign(dx),re=sin(T*2.1);
   // esqueleto: cada junta gira a sua parte em volta de um ponto (pescoço, ombro, raiz da asa, da cauda). Os pés não saem do lugar
+  {vec4 q=Pq[Jo];if(q.z>0.){float e=Pv[Jo];vec2 d=(u-q.xy)/q.zw;float f=exp(-dot(d,d)*1.3);u.y-=.0075*e*smoothstep(q.y-q.w*1.4,q.y+q.w*.6,u.y)*smoothstep(q.x+q.z*3.,q.x+q.z*1.6,u.x);u-=(u-q.xy)*f*.075*e;}}
   {float q=smoothstep(.06,.62,u.y);u.x-=Rz.x*q;u.y/=1.+Rz.y*smoothstep(0.,.3,u.y)+.02;u.y*=1.02;u.x=.5+(u.x-.5)*(1.-Rz.z*smoothstep(.3,.55,u.y)*smoothstep(.95,.62,u.y)*smoothstep(.45,.1,abs(u.x-.5)));
    vec2 z=vec2(u.x*E.y,u.y);for(int i=0;i<9;i++){vec4 a=Oa[i+Jo*9];vec3 b=Ob[i+Jo*9];float sg=0.,cau=0.;if(b.x>25.){b.x-=30.;sg=1.;cau=1.;}else if(b.x>15.){b.x-=20.;sg=-1.;}else if(b.x>5.){b.x-=10.;sg=1.;}if(b.x<=0.)continue;vec2 d=a.zw-a.xy;float k=dot(z-a.xy,d)/dot(d,d);float f=length(z-a.xy-d*clamp(k,0.,1.));float w=smoothstep(b.x,b.x*.45,f)*smoothstep(-.05,.75,k);if(cau>.5)w*=1.-smoothstep(.70,.78,z.x/E.y)*(1.-smoothstep(.60,.72,z.y));if(w<=0.)continue;if(sg!=0.){asa=max(asa,w);}float g=-(b.y+b.z*(k-.5))*w,C=cos(g),S=sin(g);vec2 v=z-a.xy;z=a.xy+vec2(C*v.x-S*v.y,S*v.x+C*v.y);}u=vec2(z.x/E.y,z.y);}
   if(kd>1.5){float o2=smoothstep(.14,.4,abs(u.x-.5));u.x+=sin(T*1.5+u.y*8.+dx*7.)*.02*o2;u.y+=sin(T*1.8+dx*13.)*.02*o2*smoothstep(.02,.3,u.y);}
@@ -123,13 +124,14 @@ const carrega=n=>pronto[n]||(pronto[n]=new Promise((r,j)=>{let v=0;const g0=gl,p
 // Vazio: textura transparente no lugar de quem ainda não chegou, para o resto da cena não travar
 let vz=null;const Vazio=()=>{if(!vz){const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);vz={t:x,p:1}}return vz},tx=n=>tex[n]||Vazio();
 const temBoca=e=>['eu','ele'].map(q=>e[q].boca&&e[q].img+'b.webp').find(Boolean);
-const nomes=e=>[`fundo${e.pal??e.luta}.webp`,...(e.al?['eu','ele','al']:['eu','ele']).flatMap(q=>[e[q].img+'.webp',e[q].img+'m.webp',(e[q].caj?.img||e[q].img)+'.webp'])];
+const nomes=e=>[`fundo${e.pal??e.luta}.webp`,...(e.al?['eu','ele','al']:['eu','ele']).flatMap(q=>[e[q].img+'.webp',e[q].img+'m.webp',(e[q].caj?.img||e[q].img)+'.webp',...(e[q].boca?[e[q].img+'b.webp']:[])])];
 // região da cena que aparece: igual ao preserveAspectRatio do SVG (xMidYMax slice)
 const vista=(w,h)=>{const s=Math.max(w/400,h/400);return[200-w/s/2,260-h/s,w/s,h/s]};
 // ponta do cajado agora, em coordenadas da cena, já com o gesto
 function orbe(q,pe){const x=est?.[q],c=x?.caj;if(!c)return x?.orbe;const k=c.f,g=Gs[q]||[0,0,0],D=Ds[q]||[0,0,1],an=c.mao[2]+g[0],tam=c.mao[3],dx=pe?0:(k.orb[0]-.5)*k.lar*tam,dy=(pe?.04-c.pega:k.orb[1]-c.pega)*tam,co=Math.cos(an),z=Math.sin(an),h=x.h*D[2];return[x.x+D[0]+(c.mao[0]+g[1]+co*dx-z*dy)*h*x.lado,x.y+D[1]-(c.mao[1]+g[2]+z*dx+co*dy)*h]}
 // posição de cada junta agora: um vaivém lento e irregular, cada parte no seu tempo, mais o que o golpe pede (boca e asas)
 const osA=new Float32Array(108),osB=new Float32Array(81),rzQ=new Float32Array(12),vsQ=new Float32Array(3),QQ=['eu','ele','al'],Rs={};
+const peQ=new Float32Array(12),pvQ=new Float32Array(3),ss3=x=>x*x*(3-2*x),folego=T=>{const c=3.7,p=(T/c+.06*Math.sin(T*.31))%1;return p<.38?ss3(p/.38):p<.84?1-ss3((p-.38)/.46):0};
 const sv=k=>{k=Math.max(0,Math.min(1,(k-.4)/.22));return k*k*(3-2*k)};let So=null;
 // boneco: criatura montada em partes (asa de trás, mandíbula, corpo, asa da frente). cada parte gira na sua junta, inteira, sem entortar as outras
 const PZ={eu:null,ele:null},BX=[-.24,1.22,1.5];let pB=null;
@@ -172,14 +174,14 @@ function pintaB(q,x,T,H){const im=tex[x.pt.img+'.webp'],mm=tex[x.pt.img+'m.webp'
  const{NX,NY,d}=pB,J=x.pt.J,e=.0012;for(const k of[0,1,2,3]){let i=0;const ox=k%2*.5,oy=(k>>1)*.5;for(let b=0;b<=NY;b++)for(let a=0;a<=NX;a++){const u=a/NX,v=b/NY,p=dobraB(k,[u*P,1-v],z,J);d[i++]=((p[0]/P-BX[0])/(BX[1]-BX[0]))*2-1;/* de cabeça para baixo de propósito: a cena lê de cima para baixo */d[i++]=1-p[1]/BX[2]*2;d[i++]=ox+e+u*(.5-2*e);d[i++]=oy+e+v*(.5-2*e)}
   gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.drawElements(gl.TRIANGLES,pB.n,gl.UNSIGNED_SHORT,0)}
  gl.disable(gl.BLEND);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return F}
-function juntas(T){osB.fill(0);rzQ.fill(0);vsQ.fill(0);QQ.forEach((q,n)=>{const x=est[q];if(!x||!x.rig||!(x.manto<-1.5))return;const p=tx(x.img+'.webp').p,mon=x.id==='mon',A=mon?Rg:Rs[q]||(Rs[q]={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:T}),dt=Math.min(.05,Math.max(0,T-A.t));A.t=T;
+function juntas(T){osB.fill(0);rzQ.fill(0);peQ.fill(0);vsQ.fill(0);QQ.forEach((q,n)=>{const x=est[q];if(!x||!x.rig||!(x.manto<-1.5))return;const p=tx(x.img+'.webp').p,mon=x.id==='mon',A=mon?Rg:Rs[q]||(Rs[q]={boca:0,asa:0,b:0,a:0,vb:0,va:0,t:T}),dt=Math.min(.05,Math.max(0,T-A.t));A.t=T;
  // mola: vai um pouco além e volta, como um corpo de verdade
  for(let n=0;n<3;n++){const h=dt/3;A.va+=((A.asa-A.a)*160-A.va*15)*h;A.a+=A.va*h;A.vb+=((A.boca-A.b)*320-A.vb*30)*h;A.b+=A.vb*h;if(mon){A.vp=(A.vp||0)+(((A.pe||0)-(A.p||0))*90-(A.vp||0)*13)*h;A.p=(A.p||0)+A.vp*h;A.l=(A.l||0)+((A.la||0)-(A.l||0))*2.6*h}}
  const L=x.lento||1,on=(w,f)=>Math.sin(T*w*L+f)*.72+Math.sin(T*w*L*.618+f*2.3)*.28;
  x.rig.forEach((j,i)=>{const[px,py,tx,ty,r,am,w,f,tipo]=j;osA.set([px*p,py,tx*p,ty],(n*9+i)*4);let a=tipo===3?am*(Math.sin(T*w+f)-.6):1.5*am*on(w,f);const s=Math.sign(am);if(tipo===1)a+=(mon?.03:.13)*A.b+(A.p||0);if(tipo===2)a+=s*.34*A.a;osB.set([r+(tipo===2?(j[9]?30:s<0?20:10):0),a,am*.8*Math.cos(T*w*L+f)*.7],(n*9+i)*3)});
- const bo=Math.max(0,Math.min(1,A.b)),tb=x.boca&&tex[x.img+'b.webp'];vsQ[n]=.34*A.va*.022;rzQ.set([.03*on(1.05,0)*(x.peso||1)+(mon?A.l||0:0),(mon?.011:.011)*Math.sin(T*2.1*L)-.016*Math.abs(on(1.05,0)),(mon?.03:.03)*Math.sin(T*2.1*L-.5),tb?sv(bo):0],n*4);
+ const bo=Math.max(0,Math.min(1,A.b)),tb=x.boca&&tex[x.img+'b.webp'];vsQ[n]=.34*A.va*.022;rzQ.set([.03*on(1.05,0)*(x.peso||1)+(mon?A.l||0:0),(mon?.011:.011)*Math.sin(T*2.1*L)-.016*Math.abs(on(1.05,0)),(mon?.03:.03)*Math.sin(T*2.1*L-.5),tb?sv(bo):0],n*4);if(x.peito){peQ.set(x.peito,n*4);pvQ[n]=folego(T);rzQ[n*4+1]*=.15;rzQ[n*4+2]=0}
  if(tb){gl.uniform4fv(u('Bc'),x.boca.length?x.boca:[0,0,1,1]);gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,tb.t)}});
- gl.uniform4fv(u('Rq'),rzQ);gl.uniform3fv(u('Vs'),vsQ);gl.uniform4fv(u('Oa'),osA);gl.uniform3fv(u('Ob'),osB)}
+ gl.uniform4fv(u('Rq'),rzQ);gl.uniform4fv(u('Pq'),peQ);gl.uniform1fv(u('Pv'),pvQ);gl.uniform3fv(u('Vs'),vsQ);gl.uniform4fv(u('Oa'),osA);gl.uniform3fv(u('Ob'),osB)}
 // quem voa fica acima do piso, sobe quando a asa bate e a sombra fica no chão
 const alto=(x,T)=>x?.voa?x.h*(x.voa+.022*Math.sin(T*(x.bate||5)+2.2)+.014*Math.sin(T*.9)):0;
 const pts=e=>['eu','ele'].flatMap(q=>e[q]?.pt?[e[q].pt.img+'.webp',e[q].pt.img+'m.webp']:[]);
@@ -210,6 +212,7 @@ return{get ok(){return ok},get gl(){return gl},junta(e){extra=e},roda,get tela0(
  magia(x,y,c,f){if(!ok)return;if(!f){lz[2][3]=0;return}const p=this.tela(x,y);lz[2]=[p[0],p[1],30,f,...hex(c)];roda()},
  golpe(q,x,y,c,d){if(!ok)return;const p=this.tela(x,y);lz[3]=[p[0],p[1],34,Math.min(.9,.5+d*.02),...hex(c)];clar=Math.min(1,.3+d*.05);circ=.6;if(Al[q]){Al[q][0]=(q==='eu'?-1:1)*Math.min(34,9+d*2);Al[q][1]=.14;Al[q][3]=(q==='eu'?-1:-1)*Math.min(16,4+d)}treme=[Math.min(3,d*.25),Math.min(2,d*.15)];roda()},
  // o que o monstro faz com o corpo: boca 0 a 1; asa 1 = erguida, -1 = batida
+ bocaPronta(ms){const b=est&&ok&&temBoca(est);return b&&!tex[b]?Promise.race([carrega(b).catch(()=>{}),new Promise(r=>setTimeout(r,ms))]):Promise.resolve()},
  monstro(boca,asa,pe){if(boca!=null)Rg.boca=boca;if(asa!=null)Rg.asa=asa;if(pe!=null)Rg.pe=pe;roda()},peso(l){Rg.la=l;roda()},
  // sopro feito dentro da cena: sai da boca, corre até o alvo e se desfaz. soproFim = a boca parou de soltar
  sopro(q,bx,by,x,y,el){So={q,bx,by,p:this.tela(x,y),el,t:Tv,f:0};roda()},soproFim(){if(So)So.f=Tv},
