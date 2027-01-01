@@ -15,11 +15,22 @@ e=lambda z:int(z*E)
 tinta(e(268),e(376),e(128),e(450),'#2f7a45',35,85,90)
 r=bg[e(170):e(500),e(443):e(534)];g=r.mean(2);r[:]=np.clip(hx('#5f9cc4')*np.clip(g/np.median(g),.5,1.7)[...,None],0,255)
 pano(v,(e(322),e(196),e(86)));pano(I(0),(e(160),e(222),e(72)));pano(I(7),(e(488),e(222),e(72)))
-def mago(n,cor,caj,x,y,h,cx=None,pos=None,mao=None):
-    f=figura(n,cor,cx,pos,2);al=f[...,3]>20;ys=np.where(al.any(1))[0];k=e(h)/f.shape[0];f=cv2.resize(f,None,fx=k,fy=k,interpolation=cv2.INTER_AREA);w=f.shape[1];X,Y=e(x)-w*.44,e(y)-f.shape[0]
+def cor_f(n,cor):
+    i=cv2.resize(cv2.imread(A+n+'.webp',-1),None,fx=2,fy=2,interpolation=2);h,w=i.shape[:2];q=cv2.cvtColor(i[...,:3],cv2.COLOR_BGR2HSV).astype(int);hu,s,v=q[...,0],q[...,1],q[...,2];Y,X=np.mgrid[:h,:w];y,x=Y/h,X/w;a=i[...,3]>20;fm=lambda m,k=7:cv2.morphologyEx(m.astype('uint8'),cv2.MORPH_CLOSE,np.ones((k,k)))>0
+    if n[:4]=='mago':P={'capa':fm(a&(hu>=138)&(hu<=178)&(s>60))}
+    else:
+        az=a&(hu>100)&(hu<135);P={'chapeu':fm(az&(y<.185)&(s>110),5),'cabelo':fm(a&(y>.17)&(y<.30)&(x>.36)&(x<.64)&(s<70)&(v>75),5)};P['capa']=fm(az&(s<135)&((x<.42)|(x>.62))&(y>.2))&~P['cabelo']
+    o=i[...,:3].astype(float);L=o.max(2)/255 if n[:4]=='mago' else (o@np.array([.114,.587,.299]))/255
+    for k,c in cor.items():
+        m=P[k];md,hi=np.percentile(L[m],[55,98]);f=suave(m,.9)[...,None];c=hx(c);z=c*np.clip(L/md,0,1.25)[...,None];hl=np.clip((L-md)/(hi-md),0,1)[...,None]**2;z=z+(255-z)*hl*.22;o=o*(1-f)+np.clip(z,0,255)*f
+    return np.dstack([np.clip(o,0,255).astype('uint8'),i[...,3]])
+def mago(n,cor,caj,x,y,h,mao):
+    f=cor_f(n,cor);k=e(h)/f.shape[0];f=cv2.resize(f,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else 2);w=f.shape[1];X,Y=e(x)-w*.5,e(y)-f.shape[0]
     s=np.zeros((H0,W0));cv2.ellipse(s,(e(x),e(y)-e(4)),(int(w*.42),e(7)),0,0,360,1,-1);s=cv2.GaussianBlur(s,(0,0),e(3))[...,None];bg[:]=bg*(1-.5*s)
-    c=cv2.imread(A+caj+'.webp',-1);q=e(h*.98)/c.shape[0];c=cv2.resize(c,None,fx=q,fy=q,interpolation=cv2.INTER_AREA);mx,my=mao;poe(bg,c,X+mx*w-c.shape[1]/2,Y+f.shape[0]*my-c.shape[0]*.44);poe(bg,f,X,Y)
-mago('mago1_c',dict(capa='#1f6f6c'),'cajveneno',152,594,222,mao=(.955,.39))
-mago('mago4_c',dict(capa='#7fb2d4'),'cajfuria',480,594,216,mao=(.96,.41))
-mago('mago_c',dict(capa='#1e2f6b',cabelo='#6b3a1e',chapeu='#2a2b36',botas='#6b3a1e'),'caj0',318,532,262,v,POS['mago_c'],(.93,.40))
+    c=cv2.imread(A+caj+'.webp',-1);q=e(h*1.0)/c.shape[0];c=cv2.resize(c,None,fx=q,fy=q,interpolation=cv2.INTER_AREA);mx,my=mao;cx,cy=X+mx*w,Y+f.shape[0]*my;poe(bg,f,X,Y);poe(bg,c,cx-c.shape[1]/2,cy-c.shape[0]*.40)
+    # os dedos ficam por cima do cajado
+    r=e(h*.030);M=np.zeros(f.shape[:2]);cv2.ellipse(M,(int(mx*w),int(my*f.shape[0])),(int(r*1.05),r),0,0,360,1,-1);M=cv2.GaussianBlur(M,(0,0),1.5);g=f.copy();g[...,3]=(g[...,3]*M).astype('uint8');poe(bg,g,X,Y)
+mago('mago1',dict(capa='#1f6f6c'),'cajveneno',158,592,214,(.15,.392))
+mago('mago7',dict(capa='#7fb2d4'),'cajfuria',492,592,214,(.19,.418))
+mago('mg3_f',dict(capa='#1e2f6b',cabelo='#6b3a1e',chapeu='#1f2c63'),'caj0',326,532,272,(.13,.305))
 cv2.imwrite(D+'podio.webp',np.clip(bg,0,255).astype('uint8'),[64,91]);cv2.imwrite('r1.png',cv2.resize(np.clip(bg,0,255).astype('uint8'),(1000,1200),interpolation=3))
