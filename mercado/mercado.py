@@ -39,7 +39,7 @@ r('<button class="leve" data-at="abre:1">Ateliê</button>','<button class="leve"
 r("botas:'#6b3a1e',des:'liso'","botas:'#6b3a1e',pele:'orig',des:'liso'")
 r("(k==='dcor'&&v==='tom'))","(k==='dcor'&&v==='tom')||(k==='pele'&&v==='orig'))")
 r("CORN=['#ffd663'","CORP=['orig','#f6d3bd','#e9b690','#d19a6c','#b57a4c','#8f5a36','#6b3f27','#472819'],CORN=['#ffd663'")
-r("doEu=()=>!!H.vis&&!!window.Ate","cabE=()=>H.j?.cu?.h||null,visE=()=>({...(H.vis||{}),h:cabE()}),doEu=()=>(!!H.vis||!!cabE())&&!!window.Ate")
+r("doEu=()=>!!H.vis&&!!window.Ate","cabE=()=>H.j?.cu?.h||null,visE=()=>({...(H.vis||{}),h:cabE(),m:raca==='maga'}),doEu=()=>(!!H.vis||!!cabE())&&!!window.Ate")
 r("chaveEu=n=>n+JSON.stringify(/_f$/.test(n)?{...H.vis,tr:0,b:0,e:0}:{...H.vis,tr:0,e:0})","chaveEu=n=>n+JSON.stringify(/_f$/.test(n)?{...visE(),tr:0,b:0,e:0}:{...visE(),tr:0,e:0})")
 r("Ate.figura(n,H.vis,1.5)","Ate.figura(n,visE(),1)")
 r(" VEREU=1;"," VEREU=2;")
@@ -48,9 +48,9 @@ r("return['capa',...(t==='apr'?[]:['cabelo']),","return['capa',...(t==='apr'?[]:
 r("['cabelo','Cabelo'],['chapeu'","['cabelo','Cabelo'],['pele','Pele'],['chapeu'")
 r("AT.parte==='cabelo'?CORC:CORT","AT.parte==='cabelo'?CORC:AT.parte==='pele'?CORP:CORT")
 r("style=\"--k:${c==='tom'?","style=\"--k:${c==='orig'?'linear-gradient(135deg,#f3cfae 50%,#d59a78 50%)':c==='tom'?")
-r("V={...v,b:c&&!A.nova?v.b:null}","V={...v,h:cabE(),b:c&&!A.nova?v.b:null}")
+r("V={...v,b:c&&!A.nova?v.b:null}","V={...v,h:cabE(),m:raca==='maga',b:c&&!A.nova?v.b:null}")
 r("p=Ate.figura(n,V,c?1.15:1.5)","p=Ate.figura(n,V,1)")
-r("{...v,b:null,des:'liso',cost:'lisa'},.5)","{...v,h:cabE(),b:null,des:'liso',cost:'lisa'},.3)")
+r("{...v,b:null,des:'liso',cost:'lisa'},.5)","{...v,h:cabE(),m:raca==='maga',b:null,des:'liso',cost:'lisa'},.3)")
 r("{capa:v.capa,des:x,dcor:v.dcor,cost:'lisa'},.62),h=f.height;return atRec(f,f.width*.10|0,h*.50|0,f.width*.56|0,h*.385|0)","{capa:v.capa,des:x,dcor:v.dcor,cost:'lisa'},.55),K=%s,h=f.height/K,w=f.width/K;return atRec(f,(f.width-w)/2+w*.10|0,f.height-h*.50|0,w*.56|0,h*.385|0)"%KF)
 # quem joga contra você em outro celular aparece com a roupa dele
 r("gl:temPlaca()?1:0,s:S.s,","gl:temPlaca()?1:0,pt:meuP(),cu:cuJ(),vi:H.vis?{...H.vis,b:0,e:0}:0,tr:meuTr(),s:S.s,")
@@ -58,7 +58,7 @@ r("gl:o.gl===1&&temPlaca()};","gl:o.gl===1&&temPlaca(),pt:[0,1,2,3,4,5].includes
 r("const nm=q==='eu'?traje()+'_c':","const nm=q==='ele'&&PV&&OPF()?'op_f':q==='eu'?traje()+'_c':")
 r("async function comecaP(){","""// só entra o que existe no jogo
 const cuLimpo=o=>M.limpaCu(o,Object.fromEntries(COSL.map(k=>[k,1])));
-let OPU=null;const opU=()=>OPU||(OPU=Ate.figura(traje(PV.tr,PV.maga?'maga':'mago')+'_f',{...(PV.vi||{}),b:null,h:PV.cu?.h||null},1).then(c=>new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/webp',.92)))),
+let OPU=null;const opU=()=>OPU||(OPU=Ate.figura(traje(PV.tr,PV.maga?'maga':'mago')+'_f',{...(PV.vi||{}),b:null,h:PV.cu?.h||null,m:!!PV.maga},1).then(c=>new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/webp',.92)))),
  OPF=()=>{const n=traje(PV.tr,PV.maga?'maga':'mago'),m=MAOF[n];if(!window.Ate||!m)return 0;FIG.op_f={lar:FIG[n+'_f'].lar,mao:[m[0],1-m[1]]};return 1};
 async function comecaP(){window.Cena?.esquece?.('op_f.webp');window.Cena?.esquece?.('op_fm.webp');OPU=null;""")
 r("if(PV)OPU=null;","")
