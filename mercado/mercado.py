@@ -42,7 +42,7 @@ r("CORN=['#ffd663'","CORP=['orig','#f6d3bd','#e9b690','#d19a6c','#b57a4c','#8f5a
 r("doEu=()=>!!H.vis&&!!window.Ate","cabE=()=>H.j?.cu?.h||null,visE=()=>({...(H.vis||{}),h:cabE(),m:raca==='maga'}),doEu=()=>(!!H.vis||!!cabE())&&!!window.Ate")
 r("chaveEu=n=>n+JSON.stringify(/_f$/.test(n)?{...H.vis,tr:0,b:0,e:0}:{...H.vis,tr:0,e:0})","chaveEu=n=>n+JSON.stringify(/_f$/.test(n)?{...visE(),tr:0,b:0,e:0}:{...visE(),tr:0,e:0})")
 r("Ate.figura(n,H.vis,1.5)","Ate.figura(n,visE(),1)")
-r(" VEREU=1;"," VEREU=2;")
+r(" VEREU=1;"," VEREU=3;")
 r("window.euTex=n=>","window.euTex=n=>/^op_fm?\\.webp$/.test(n)?opU():")
 r("return['capa',...(t==='apr'?[]:['cabelo']),","return['capa',...(t==='apr'?[]:['cabelo']),'pele',")
 r("['cabelo','Cabelo'],['chapeu'","['cabelo','Cabelo'],['pele','Pele'],['chapeu'")
@@ -73,7 +73,7 @@ for n,v in MD['fig'].items():
     a=re.search(r'"%s": \{[^}]*\}'%n,t);
     if a:t=t[:a.start()]+f'"{n}": '+json.dumps(v)+t[a.end():]
     else:t=t.replace('"apr_c": {',f'"{n}": {json.dumps(v)}, "apr_c": {{',1)
-r('VERP=59','VERP=60')
+r('VERP=59','VERP=61')
 # o Manto agora olha de frente, com a mão do mesmo lado dos outros
 r("MAOF={mago:[.08,.3]","MAOF={mago:[.058,.41]");r("${tr==='mago'?' vi':''}","")
 # o botão da bag em casa mostra a bag que a pessoa usa
