@@ -1,0 +1,3 @@
+{const PO=[[0,2],[2,2],[3,2],[4,2],[6,2],[3,1],[6,1],[3,4]],Q=globalThis.POL=PO.map(()=>[0,0,0]);const v=M.veste;M.veste=function(...a){const X=v.apply(M,a);X.pol=Math.random()*PO.length|0;return X};const w=M.w;M.w=function(X){const z=w.call(M,X);return X.pol==null?z:{...z,cm:PO[X.pol][0],cv:PO[X.pol][1]}};
+const es=M.especial;M.especial=function(X,...a){const z=es.call(M,X,...a);if(X.pol!=null){Q[X.pol][2]+=z.s>=0}return z};
+globalThis.POF=(x,y)=>{for(const[a,b]of[[x,y],[y,x]]){Q[a.pol][0]++;Q[a.pol][1]+=a.vida>0&&b.vida<=0}};process.on('exit',()=>console.log('POL '+JSON.stringify(Q.map((q,i)=>[...PO[i],q[0],+(100*q[1]/q[0]).toFixed(1),+(q[2]/q[0]).toFixed(2)]))))}

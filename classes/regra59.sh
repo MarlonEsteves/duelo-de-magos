@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/806285010649/scratchpad; cp rb58.js /tmp/claude-0/s/806285010649/scratchpad/x58c.js; [ -n "$SEMCG" ] || python3 cargas_regra.py x58c.js; (sed "s#if(typeof module!=='undefined')module.exports=Magos;##" x58c.js; sed 's#/\*KKC\*/{}#JSON.parse(process.env.KK||"{}")#' passivas_regra.js; echo "module.exports=Magos;") > ${1:-rb59.js}

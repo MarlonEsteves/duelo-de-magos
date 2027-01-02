@@ -1,0 +1,3 @@
+{const S=globalThis.SS={},reg=(X,k,n=1)=>{(S[X.cam]??={n:0,pa:0,paR:0,ul:0,ulR:0,ud:0,sh:0,qb:0,ex:0,pd:0})[k]+=n};
+globalThis.HK={ini(A,B,v0,va,vb,za,zb,rod,fin){if(fin)return;for(const X of M.acendePa(A,B,v0)){reg(X,'pa');reg(X,'paR',rod)}M.ecoPa(A,B)&&reg(A,'pd');M.ecoPa(B,A)&&reg(B,'pd');M.sobeCal(A);M.sobeCal(B)},fim(){},dep(){}};
+const ap=M.aplica;M.aplica=function(v,a,b,A,B,ca=0,cb=0,vb=v){const i=A.pos==null?0:A.pos+1,r=ap.call(M,v,a,b,A,B,ca+M.seqPa(A,a,i),cb+M.seqPa(B,b,i),vb);for(const[X,q,k]of[[A,'eu','ele'],[B,'ele','eu']]){for(const z of['pac_'+q,'mem_'+q,'ceg_'+k,'mrf_'+k,'bra_'+k,'tro_'+q,'chq_'+k])if(r[z])reg(X,'pd');const w=r['bal_'+q];if(w){reg(X,'sh');if(w.q)reg(X,'qb')}}return r}}
