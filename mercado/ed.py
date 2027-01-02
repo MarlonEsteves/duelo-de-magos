@@ -1,0 +1,18 @@
+t=open('rt/antes/atelie.js').read()
+def r(a,b,n=1):
+    global t
+    assert t.count(a)==n,(t.count(a),a[:80]);t=t.replace(a,b)
+i=t.index("async function figura(n,V,e=1.5){");j=t.index(" const M=new Float32Array(T);for(let i=0;i<T;i++)M[i]=Math.max(",i)
+t=t[:i]+"""// a pintura tem folga em cima (CAB.K) para o chapéu. Cada chapéu foi pintado na cabeça de cada roupa: troca-se a cabeça inteira, na mesma posição
+async function figura(n,V,e=1){const R=CAB.r[n],li=V.h&&R?CAB.o.indexOf(V.h):-1,sem=li>=0,fr=/_f$/.test(n)?'f':'c',[im,ms,at,m2]=await Promise.all([img('arte/'+n+'.webp'),img(ATM[n]),sem?img('arte/cabecas_'+fr+'.webp'):0,sem?img(ATM['cab_'+fr]):0]),bw=Math.round(im.width/CAB.K/2)*2,bh=Math.round(im.height/CAB.K),w=Math.round(bw*e),h=Math.round(bh*e),c=tela(w,h),g=ctx2(c),pc=(i,G)=>{const[x,y,a,b,Y]=R;G.drawImage(i,li*CAB.w,Y,a,b,x,y,a,b)};g.imageSmoothingQuality='high';g.scale(e,e);g.drawImage(im,-(im.width-bw)/2,bh-im.height);if(sem){g.clearRect(R[0],R[1],R[2],R[3]);pc(at,g)}g.setTransform(1,0,0,1,0,0);const I=g.getImageData(0,0,w,h),d=I.data,c2=tela(w,h),g2=ctx2(c2);g2.imageSmoothingEnabled=false;g2.drawImage(ms,0,0,w,h);if(sem){g2.scale(e,e);pc(m2,g2)}const q=g2.getImageData(0,0,w,h).data,T=w*h,L=new Uint8Array(T);for(let i=0;i<T;i++)L[i]=Math.round(q[i*4]/40);
+ const L0=L.slice();
+"""+t[j:]
+r("[4,V.botas]]){if(!cor)continue;","[4,V.botas]]){if(!cor)continue;")
+r("""d[i*4+z]=d[i*4+z]*(1-a)+(x+(255-x)*l)*a}}}
+""","""d[i*4+z]=d[i*4+z]*(1-a)+(x+(255-x)*l)*a}}}
+ // pele: troca o tom e guarda a pintura (sombra, rugas, boca e bochecha), canal por canal
+ if(V.pele&&V.pele!=='orig'){const m=new Float32Array(T),S=[0,0,0];let t=0;for(let i=0;i<T;i++)if(L[i]===5)m[i]=1;const hs=[0,1,2].map(()=>new Uint32Array(256));for(let i=0;i<T;i++)if(m[i]&&d[i*4+3]>200){for(let z=0;z<3;z++)hs[z][d[i*4+z]]++;t++}if(t>40){for(let z=0;z<3;z++){let s=0,k=0;while(k<255&&(s+=hs[z][k])<t*.6)k++;S[z]=k}const C=H2(V.pele),f=suave(m,w,h,.6*e),es=1-(C[0]*.3+C[1]*.59+C[2]*.11)/255;for(let i=0;i<T;i++){const a=f[i];if(a<=0)continue;for(let z=0;z<3;z++){const q=d[i*4+z]/Math.max(S[z],8),x=q<1?C[z]*Math.pow(q,1-.25*es):C[z]+(255-C[z])*Math.min(1,(q-1)*(1.1-.45*es));d[i*4+z]=d[i*4+z]*(1-a)+x*a}}}}
+""")
+r(" g.putImageData(I,0,0);c.partes=pode;return c}"," g.putImageData(I,0,0);const o=tela(Math.round(w*CAB.K/2)*2,Math.round(h*CAB.K)),G=ctx2(o),oy=o.height-h;G.drawImage(c,(o.width-w)/2,oy);if(sem){G.save();G.beginPath();G.rect(0,0,o.width,oy);G.clip();G.translate((o.width-w)/2,oy);G.scale(e,e);G.imageSmoothingQuality='high';pc(at,G);G.restore()}return o}")
+t=t.replace("const[k,cor]of[[1,V.capa],[2,V.cabelo],[3,V.chapeu],[4,V.botas]]","const[k,cor]of[[1,V.capa],[2,V.cabelo],[3,V.chapeu],[4,V.botas]]")
+open('atelie.js','w').write(t)
