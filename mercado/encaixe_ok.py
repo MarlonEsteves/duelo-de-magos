@@ -4,7 +4,7 @@ import camadas as C,numpy as np
 D={}
 for k in C.NOMES:
     for v in'fc':
-        for s in'oa':
+        for s in'oanm':
             c,a,R=C.junto(s,v,k);D[f'{k}_{v}{s}']=(np.dstack([c*a[...,None],a])[::4,::4]*255).astype('uint8')
 if M=='grava':np.savez_compressed('encaixe_ok.npz',**D);print('gravado',len(D))
 else:
