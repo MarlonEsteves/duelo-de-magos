@@ -2,6 +2,7 @@
 import sys,json,numpy as np
 from PIL import Image,ImageFilter
 S=384
+LIM={'mg1_c':(0,262,0,300),'ma1_c':(0,262,0,384)}
 def topo(im):
     a=np.asarray(im.convert('RGB')).astype(int);m=(abs(a-a[:,:6].mean(1,keepdims=True)).sum(2)>110);y=np.where(m.sum(1)>25)[0][0];xs=np.where(m[y+30])[0];return int(np.median(xs)),int(y)
 def caixa(n):
@@ -25,4 +26,6 @@ else:
         f=(np.ptp(o,2)<14)&(np.ptp(p,2)<14)&(o.mean(2)>170)&(p.mean(2)>170)&(np.arange(S)[:,None]<S*.6);p=p+np.median((o-p)[f],0)
         d=abs(g(np.clip(o,0,255))-g(np.clip(p,0,255)));D=cv2.GaussianBlur((cv2.GaussianBlur(d,(0,0),4)>9).astype('float32'),(0,0),9);D=np.clip(D*3,0,1);b=np.ones((S,S),'float32');r=34
         for i in range(r):b[S-1-i]*=i/r;b[:,i]=np.minimum(b[:,i],i/r);b[:,S-1-i]=np.minimum(b[:,S-1-i],i/r)
+        if n in LIM:
+            q=np.zeros((S,S),'float32');a0,a1,b0,b1=LIM[n];q[b0:b1,a0:a1]=1;D=D*cv2.GaussianBlur(q,(0,0),7)
         D=(D*b)[...,None];print(n,'encaixe',round(float(cc),3),'desvio',M[:,2].round(1),'mexido %.0f%%'%(D.mean()*100));e[y+H:y+H+S,x:x+S]=p*D+o*(1-D);Image.fromarray(np.clip(e,0,255).astype('uint8')[H:]).save(f'n_{n}.png')

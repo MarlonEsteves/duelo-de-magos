@@ -5,7 +5,7 @@ const COSL=Object.keys(M.COS),COSN={d_marmore:'Dados de mármore',d_jade:'Dados 
  DADC={marmore:'#2b3340',jade:'#0d3b2a',osso:'#2a1710',rosa:'#5a1836',ambar:'#fff1c4',flores:'#7a2144',borboleta:'#35195c',dragaozinho:'#123d26',estrelas:'#ffe08a',gelo:'#0f3a6b'},DADL=['ambar','estrelas'],
  cosR=k=>M.COS[k]?.r||0,cuJ=()=>H.j?.cu||{},
  posK=k=>{const[x,y]=COA.p[k];return`--cp:${x/(COA.w-COA.c)*100}% ${y/(COA.h-COA.c)*100}%;--cw:${COA.w/COA.c*100}%`},
- cosI=(k,c='')=>`<i class="cos r${cosR(k)} ${c}" style="${posK(k)}" aria-hidden="true">${(COA.b[k]||[]).map(([x,y,s,cor],i)=>`<u style="left:${x}%;top:${y}%;width:${s}%;--b:${cor};animation-delay:${-i*.7}s"></u>`).join('')}</i>`,
+ cosI=(k,c='')=>`<s class="cos r${cosR(k)} ${c}" style="${posK(k)}" aria-hidden="true">${(COA.b[k]||[]).map(([x,y,s,cor],i)=>`<u style="left:${x}%;top:${y}%;width:${s}%;--b:${cor};animation-delay:${-i*.7}s"></u>`).join('')}</s>`,
  // o dado com a pele escolhida
  dadoS=k=>{if(!M.COS[k])return['',''];const n=k.slice(2);return[` dz r${cosR(k)}${DADL.includes(n)?' cl':''}`,`;${posK(k)};--dn:${DADC[n]}`]};
 let DADO=undefined;// só na apresentação: o dado de outra pessoa

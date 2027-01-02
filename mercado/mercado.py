@@ -74,6 +74,18 @@ for n,v in MD['fig'].items():
     if a:t=t[:a.start()]+f'"{n}": '+json.dumps(v)+t[a.end():]
     else:t=t.replace('"apr_c": {',f'"{n}": {json.dumps(v)}, "apr_c": {{',1)
 r('VERP=59','VERP=60')
+# o Manto agora olha de frente, com a mão do mesmo lado dos outros
+r("MAOF={mago:[.08,.3]","MAOF={mago:[.058,.41]");r("${tr==='mago'?' vi':''}","")
+# o botão da bag em casa mostra a bag que a pessoa usa
+r('data-a="bolsa" aria-label="Sua bag"><img src="arte/i_bag.webp" alt=""></button>','data-a="bolsa" aria-label="Sua bag">${bagI(cuJ().b)}</button>')
+# sem placa gráfica: o jogador com a aparência dele, e a folga do chapéu na medida certa
+r("im=(n,x,y,w,h,v)=>`<image href=\"arte/${n}.webp\" x=","im=(n,x,y,w,h,v)=>{const q=n+'.webp',p=window.euTex?.(q);if(/^(apr|mg1|mago|mg3|ma1|maga|ma3|op)_[fc]$/.test(n)){x-=w*(KFS-1)/2;y-=h*(KFS-1);w*=KFS;h*=KFS}if(p&&!SGU[n+p.ik]){const id=p.ik||(p.ik=++SGN);p.then(u=>{if(u){SGU[n+id]=u;if(a.isConnected)semGL(a,st)}})}const hr=p&&SGU[n+p.ik]||`arte/${n}.webp`;return`<image href=\"${hr}\" x=")
+r("""`transform="translate(${2*x+w} 0) scale(-1 1)"`:''}/>`;""","""`transform="translate(${2*x+w} 0) scale(-1 1)"`:''}/>`};""")
+r("function semGL(a,st){","const KFS=%s,SGU={};let SGN=0;function semGL(a,st){"%KF)
+# com a cabeça à mostra o aprendiz também escolhe o cabelo; com chapéu comprado, a cor do chapéu da roupa não aparece
+r("...(t==='apr'?[]:['cabelo'])","...(t==='apr'&&!cabE()?[]:['cabelo'])");r("...(/^(mago|mg3)$/.test(t)?['chapeu']:[])","...(/^(mago|mg3)$/.test(t)&&!cabE()?['chapeu']:[])")
+# o dado comum vai dentro da página: abre lugar para o arquivo da loja
+r('url(arte/i_dado2.webp)','url(data:image/webp;base64,'+base64.b64encode(open(D+'arte/i_dado2.webp','rb').read()).decode()+')')
 # ---- cena: a pintura do jogador vai além do corpo
 s("uniform vec3 Al2;","uniform vec3 Al2;",1)
 s("uniform vec4 Oa[27];","uniform vec3 Kf;uniform vec4 Oa[27];")
