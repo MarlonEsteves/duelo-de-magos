@@ -332,8 +332,10 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  cu(c,X){return Math.round(c*(this.lugar.frio||1)*(X?.cam==='alquimista'?this.ALQC:1))},
  bebeSo(X,O){let g=0;if(this.podeSang(X)&&X.max-X.vida>=this.SGM){this.contaB(X);return this.bebeS(X,this.forte(X),'atk')}this.bebeElxSo(X,O);while(this.podeBeber(X)&&X.max-X.vida>=this.cu(this.qual(X),X))g+=this.bebe(X);return g},
  guarda(X,mags,vals){this.gastaC(X,mags.filter(e=>e<4).length);if(X.antesD||X.livre)X.nfo=X.nca=X.esm=0;X.pos=null;X.meia=0;X.cargas=[...X.cargas,...vals.filter((v,i)=>mags[i]===4)].slice(0,this.MAXC)},
- carga(X,e){return e<4?X.cargas.reduce((a,v)=>a+v+this.forca(X,e)+this.CLV*this.dado(X)+(X.cam==='arcanista'?this.pcl(X,this.ARC):0),0):0},
- gasta(X,e){const c=this.carga(X,e);X.cargas=[];return c},
+ // só dá para soltar com as três cargas juntas
+ cheia(X){return X.cargas.length>=this.MAXC},
+ CGC:1.4,carga(X,e){const n=X.cargas.length;return e<4&&n?Math.round((this.cheia(X)?this.CGC:1)*X.cargas.reduce((a,v)=>a+v+this.forca(X,e)+this.CLV*this.dado(X),0))+(X.cam==='arcanista'?n*this.pcl(X,this.ARC):0):0},
+ gasta(X,e){if(!this.cheia(X))return 0;const c=this.carga(X,e);X.cargas=[];return c},
  // só o Arcanista muda os próprios dados de lugar. A ordem é uma lista: em cada posição, qual dado original vai ali
  podeOrd(X){return X.cam==='arcanista'},ordem(l){return Array.isArray(l)&&l.length===3&&[0,1,2].every(i=>l.includes(i))?[...l]:[0,1,2]},
  // o computador: contra monstro (mo), se os outros dois dados bastam para derrubar, deixa o mais forte por último e guarda; senão, bate do mais forte para o mais fraco. No duelo, abre com o mais forte ou embaralha
@@ -342,13 +344,13 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
   return{o,m:o.map(i=>m[i]),s:s<0?-1:o.indexOf(s)}},
  // o computador decide se pula um ataque para carregar e em qual solta as cargas (s=-1: guarda). mo=monstro, ou null contra o outro mago
  especial(X,O,vals,mags,mo,rod,n,rnd=Math.random){const m=[...mags],nc=X.cargas.length,c=e=>this.carga(X,e),ord=vals.map((v,i)=>i).sort((a,b)=>vals[a]-vals[b]);let s=-1;
-  if(rnd()>n+.35){if(nc<this.MAXC&&rnd()<.25)m[ord[0]]=4;if(nc&&rnd()<.4)s=ord[2];return{m,s}}
+  if(rnd()>n+.35){if(nc<this.MAXC&&rnd()<.25)m[ord[0]]=4;if(this.cheia(X)&&rnd()<.4)s=ord[2];return{m,s}}
   if(mo){const d=vals.map((v,i)=>this.caca(v,m[i],mo.el,X,1,0).dano),t=d.reduce((a,b)=>a+b,0),k=vals.map((v,i)=>nc?this.caca(v,m[i],mo.el,X,1,c(m[i])).dano-d[i]:0),j=k.indexOf(Math.max(...k));
-   if(t<mo.vida&&nc&&t+k[j]>=mo.vida)s=j;else if(nc<this.MAXC&&X.vida>30){const w=d.indexOf(Math.min(...d));if(t-d[w]>=mo.vida)m[w]=4}return{m,s}}
-  const h=ord[2],V=this.visto(O),mata=O.vida<=this.bate(vals[h],c(m[h]),m[h],X,V);if(nc&&!((O.refl||O.bag.refl)&&rnd()<.4+n*.25)&&!(this.tem(O)&&rnd()<.5)&&(mata||nc===this.MAXC||X.vida<this.w(X).sv||(!this.temMonstro(rod+1)&&nc>1)))s=h;
+   if(t<mo.vida&&this.cheia(X)&&t+k[j]>=mo.vida)s=j;else if(nc<this.MAXC&&X.vida>30){const w=d.indexOf(Math.min(...d));if(t-d[w]>=mo.vida)m[w]=4}return{m,s}}
+  const h=ord[2],V=this.visto(O),mata=O.vida<=this.bate(vals[h],c(m[h]),m[h],X,V);if(this.cheia(X)&&!((O.refl||O.bag.refl)&&rnd()<.4+n*.25)&&!(this.tem(O)&&rnd()<.5))s=h;
   else if(nc<this.MAXC&&X.vida>this.pior(vals[ord[0]],X,O)*this.w(X).cv&&vals[ord[0]]-this.bonus(rod)<=this.w(X).cm)m[ord[0]]=4;return{m,s}},
  // o pior golpe que X pode levar se pular o dado v: o que já se viu do outro, com as cargas dele
- pior(v,X,O){const V=this.visto(O);return Math.max(...[0,1,2,3].filter(e=>!this.calado(O,X,e)).map(e=>this.bate(v,this.carga(V,e),e,V,X)).map(d=>X.primo&&d>this.limP(X)?0:d))},
+ pior(v,X,O){const V=this.visto(O);return Math.max(...[0,1,2,3].filter(e=>!this.calado(O,X,e)).map(e=>this.bate(v,this.cheia(O)?this.carga(V,e):0,e,V,X)).map(d=>X.primo&&d>this.limP(X)?0:d))},
  // um dado: devolve o dano de cada um e quem teve vantagem
  // o que mudou no golpe em cada passo: r.log.eu é o golpe contra A, r.log.ele o golpe contra B
  lg(r,n,f){const z={eu:r.eu,ele:r.ele};f();for(const k of['eu','ele'])if(r[k]!==z[k])r.log[k].push([typeof n==='function'?n(k,r[k]-z[k]):n,r[k]-z[k]])},
@@ -373,11 +375,11 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  foraCl(X){const b=this.af(X);if(b===undefined)return-1;let m=-1;X.atk.forEach((v,e)=>{if(e!==b&&v>=5&&v<=X.atk[b]*1.3&&(m<0||v>X.atk[m]))m=e});return m},
  transSo(X,O,n=1,rnd=Math.random){const fc=this.foraCl(X);if(fc>=0&&X.bag.trans&&rnd()<.4+n*.6){const b=this.af(X),k=this.transmuta(X,fc,b);if(k)return[fc,b,k]}const V=this.visto(O);if(!X.bag.trans||!this.presa(X,V)||rnd()>.3+n*.7)return null;const a=X.atk.indexOf(Math.max(...X.atk)),b=[0,1,2,3].filter(e=>e!==a).sort((p,q)=>X.atk[q]+X.nv[q]*2-V.def[q]-X.atk[p]-X.nv[p]*2+V.def[p])[0],k=this.transmuta(X,a,b);return k?[a,b,k]:null},
  usa(X,k){if(!this.podeUsar(X,k))return false;if(k==='primo')return this.ativa(X);X.bag[k]--;if(k==='refl')X.grr=this.tiraR(X.rr);X[k==='olho'?'ve':k]=true;return true},
- usaSo(X,O,n,rnd=Math.random){this.classeSo(X,O,n,rnd);const q=O.cargas.length,p=(q>1?.8:q?.45:.2)+(X.vida<30?.4:0);this.usa(X,'olho');if(X.primo)return;if(X.bag.refl&&rnd()<p*(.5+n/2))this.usa(X,'refl')},
+ usaSo(X,O,n,rnd=Math.random){this.classeSo(X,O,n,rnd);const q=O.cargas.length,p=(this.cheia(O)?.8:q>1?.35:.2)+(X.vida<30?.4:0);this.usa(X,'olho');if(X.primo)return;if(X.bag.refl&&rnd()<p*(.5+n/2))this.usa(X,'refl')},
  // o computador ativa quando o que já viu do outro permite um golpe explosivo carregado
- ativaSo(X,O,n,rnd=Math.random){if(!X.primos||X.primo)return false;const V=this.visto(O),e=V.atk.indexOf(Math.max(...V.atk)),g=O.cargas.length?this.carga(V,e)+4:0;return g>this.PRIMO&&rnd()<.35+n*.3+(O.cargas.length===this.MAXC?.2:0)&&this.ativa(X)},
+ ativaSo(X,O,n,rnd=Math.random){if(!X.primos||X.primo)return false;const V=this.visto(O),e=V.atk.indexOf(Math.max(...V.atk)),g=this.cheia(O)?this.carga(V,e)+4:0;return g>this.PRIMO&&rnd()<.35+n*.3+(O.cargas.length===this.MAXC?.2:0)&&this.ativa(X)},
  // quanto o escudo primordial deve segurar numa rodada, pelo que X já viu de O
- barrado(X,O){const e=O.atk.indexOf(Math.max(...O.atk)),c=this.carga(O,e);let t=0;for(let f=1;f<7;f++){const g=this.golpe(f,e,O,X),h=Math.ceil(g/2);t+=(.3*(g>this.PRIMO?g:0)+.45*(h>this.PRIMO?h:0))/2}return t+(c>this.PRIMO?c*.5:0)},
+ barrado(X,O){const e=O.atk.indexOf(Math.max(...O.atk)),c=this.cheia(O)?this.carga(O,e):0;let t=0;for(let f=1;f<7;f++){const g=this.golpe(f,e,O,X),h=Math.ceil(g/2);t+=(.3*(g>this.PRIMO?g:0)+.45*(h>this.PRIMO?h:0))/2}return t+(c>this.PRIMO?c*.5:0)},
  choque1(v,a,b,A,B,ca=0,cb=0,vb=v){if(a===4||b===4)return{eu:b===4?0:this.bate(vb,cb,b,B,A),ele:a===4?0:this.bate(v,ca,a,A,B),g:null};if(b===(a+1)%4)return{eu:this.fraco(vb,cb,b,B,A),ele:this.bate(v,ca,a,A,B)+this.VEL,g:'eu',cheio:this.bate(vb,cb,b,B,A)};if(a===(b+1)%4)return{eu:this.bate(vb,cb,b,B,A)+this.VEL,ele:this.fraco(v,ca,a,A,B),g:'ele',cheio:this.bate(v,ca,a,A,B)};
   return{eu:this.meio(vb,cb,b,B,A),ele:this.meio(v,ca,a,A,B),g:null}},
  // tira vida. Devolve true quando a segunda chance do druida segurou a morte
@@ -441,7 +443,7 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
  regaD(P,mo){const g=[0,0];P.forEach((X,k)=>{if(X.cam==='clerigo'&&X.vida>0)g[k]+=this.curaL(X)});P.forEach((X,k)=>{if(X.cam!=='druida'||X.vida<=0)return;P.forEach((Y,j)=>{if(Y.vida<=0)return;const v=Math.min(Y.max-Y.vida,this.pcl(X,this.DRUC));Y.vida+=v;g[j]+=v;if(j!==k)mo.st.cura[k]+=v})});return g},
  ehDragao(rod){return rod===this.RDRAG},
  sorteia(rnd=Math.random){return rnd()<.5?'celestial':'abissal'},
- dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B))*(1+this.DRDV[A.ben]));return{dr:tipo,sf:A.jo||B.jo?this.SOPH:this.SOPF,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
+ dragao(tipo,A,B){A.ben=B.ben=(A.cam==='druida')+(B.cam==='druida');const d=this.DRAG[tipo],m=X=>3.5+this.dado(X)+Math.max(...[0,1,2,3].map(e=>this.forca(X,e))),vida=Math.round(d.golpes*(m(A)+m(B))*(1+this.DRDV[A.ben])*(A.jo||B.jo?1.2:1));return{dr:tipo,sf:A.jo||B.jo?this.SOPH:this.SOPF,tipo:'xp',mf:[m(A),m(B)],t:[0,0,0],nivel:3,el:9.5,vida,max:vida,h:0,dano:Math.round((A.max+B.max)/2*d.fr),st:{dano:[0,0],tomou:[0,0],cura:[0,0],fim:-1}}},
  // o golpe do dragão pega os dois com a mesma força; cada um reduz com o que preparou
  sofre(X,f){let g=Math.max(1,f-this.defCl(X)-this.ben(X)*this.DRDD),bl=false,volta=0;if(X.meia)g=Math.ceil(g*(1-X.meia)-1e-9);g=this.terra(X,g);if(this.cobre(X))return{leva:0,epl:g,bl,volta,cou:0};if(X.primo&&g>this.limP(X))return{leva:0,bl:true,volta,cou:0};if(X.refl&&g>1){volta=this.volE(g,X);g-=volta}const luz=this.gastaL(X,g);g-=luz;const lv=this.voltaL(luz,X);volta+=lv;const cou=Math.min(X.cour||0,g);return{leva:g-cou,bl,volta,cou,luz,lv}},
  // fere o dragão e devolve o que saiu; k = quem bateu
@@ -595,4 +597,85 @@ const Magos={IA0:{at:1,foc:0,lc:12,pc:1.5,sob:1,dw:.75,dab:2,pec:2.4,pn:.9,up:2.
    for(let t=0;t<T;t++){cp[i]++;for(let j=0;j<4;j++)C[j]+=D[i][j];const q=C.indexOf(Math.min(...C));cq[q]++;for(let x=0;x<4;x++)L[x]+=D[x][q];i=L.indexOf(Math.max(...L))}
    if(hb){const fuga=hb.reduce((a,x,j)=>a+Math.abs(x-cq[j]/T),0)/2;if(rnd()<ler*Math.min(1,fuga*2)*Math.min(1,hist.length/9)){const y=D.map(l=>l.reduce((a,x,j)=>a+x*(Z[j]?0:hb[j]*.7+cq[j]/T*.3),0));return y.indexOf(Math.max(...y))}}
    let r=rnd()*T;for(let x=0;x<4;x++){r-=cp[x];if(r<0)return x}return 0})}};
+/* ---- passivas: uma por classe, na história ----
+ Dois dados iguais na rodada acendem a passiva dos dois magos. Acesa, fica até o fim da luta.
+ Aqui também mora o acerto das classes (KKC): um número por classe, em três tamanhos de vida, no poder principal dela */
+(M=>{const rr=Math.round,o={};for(const k of['veste','aplica','rega','golpe','partes','defCl','forcaCl','podeCair','viraAn','tira','choque1','sacrifica','fimRodada','bebeSo','sacSo','cu','bebeS','pcl','curaL','vidaAn','forcaEp','feriEp','tirM','forcaMt','forcaRa'])o[k]=M[k];
+Object.assign(M,{KKC:{"feiticeiro": [1.132, 1.183, 1.019, 1.04, 1.038, 1.125, -0.011], "druida": [1.254, 1.291, 1.228, 1.221, 1.247, 1.283, 0.01], "guardiao": [0.97, 1.044, 0.881, 0.913, 0.878, 0.931, -0.011], "arcanista": [0.995, 1.038, 0.931, 0.973, 0.992, 1.035, 0.023], "xama": [1.211, 1.066, 1.17, 1.118, 1.261, 1.03, -0.128], "alquimista": [0.927, 0.802, 0.929, 0.876, 0.837, 0.744, -0.065], "necromante": [1.362, 1.279, 1.252, 1.178, 1.06, 1.03, -0.01], "cronomante": [0.681, 0.7, 0.815, 0.899, 0.903, 0.938, -0.013], "bruxo": [1.055, 1.058, 1.019, 0.896, 0.905, 0.873, 0.1], "piromante": [0.704, 0.763, 0.899, 0.998, 1.08, 1.145, 0.063], "clerigo": [0.981, 0.996, 0.885, 0.853, 0.784, 0.798, -0.009], "tempestario": [0.964, 1.005, 1.127, 1.153, 1.187, 1.221, 0.05]},KKN:[315,360,418,500,550,610],KKI:[0,42,42,38,91,105],PAV0:300,
+ PAT:{pacto:1/3,casca:60,eco:.5,choq:5,brasa:.5,balanco:25,fo:[5,8,12,18],ca:[7,11,16,24],calG:1.2,cal3:30},
+ // vida cheia do começo da luta, com os itens: é ela que diz o tamanho dos poderes de número fixo
+ vida0(X){return X.v00??=(X.cam==='xama'?X.max/this.XAV:X.max)},
+ cresc(X){return X.jo?Math.max(1,this.vida0(X)/this.PAV0):1},
+ // força de cada classe conforme a vida cheia; a sétima conta é quanto dela vem dos itens e não do level
+ acerto(X){const k=this.KKC[X.cam],N=this.KKN,I=this.KKI,u=N.length-1;if(!k||!X.jo)return 1;const n=this.vida0(X);let a=u,b=u,f=0;if(n<=N[0])a=b=0;else for(let i=1;i<=u;i++)if(n<N[i]){a=i-1;b=i;f=(n-N[a])/(N[b]-N[a]);break}const it=Math.max(0,n-147-12*(X.jo.nj||1));return(k[a]+(k[b]-k[a])*f)*Math.exp((k[6]||0)*(it-I[a]-(I[b]-I[a])*f)/50)},
+ pag(X,n){return rr(n*this.cresc(X))},
+ temPa(X){return!!(X.jo&&X.cam&&!X.fin)},
+ iguais(v){return v.length===3?[0,1,2].filter(i=>v.some((x,j)=>j!==i&&x===v[i])):[]},
+ // quem acendeu agora
+ acendePa(A,B,v){return this.iguais(v).length?[A,B].filter(X=>this.temPa(X)&&!X.pa&&X.vida>0).map(X=>(X.pa=1,X)):[]},
+ // dano direto: passa pela luz e pela Couraça, a não ser que seja puro
+ fereP(O,d,puro){d=rr(d);const r={d:0,luz:0,cou:0,vive:false};if(d<=0||O.vida<=0)return r;if(!puro){r.luz=this.gastaL(O,d);d-=r.luz;r.cou=Math.min(O.cour||0,d);O.cour-=r.cou;d-=r.cou}r.d=d;if(d)r.vive=this.tira(O,d);return r},
+ // começo da rodada do duelo, antes dos confrontos: o Eco do Cronomante
+ ecoPa(X,O){X.vt=0;const e=X.ecd;X.ecd=0;return X.pa&&X.cam==='cronomante'&&e&&X.vida>0&&O.vida>0?this.fereP(O,e*this.PAT.eco):null},
+ // Sequência perfeita: quanto o terceiro golpe ganha
+ seqPa(X,e,i){if(!X.pa||X.cam!=='arcanista'||i!==2||X.vt!==2||e>3)return 0;const s=X.cargas;X.cargas=[4];const c=this.carga(X,e);X.cargas=s;return c},
+ // Caldeirão: cabem duas poções, e três no fim da história. A cada rodada cada uma sobe um nível, até EX
+ temCal(X){return X.cam==='alquimista'&&!!X.pa},calMax(X){return X.jo?.nj>=this.PAT.cal3?3:2},
+ sobeCal(X){if(this.temCal(X))for(const p of X.cal||[])p.l=Math.min(3,p.l+1)},
+ poeCal(X,k){if(!this.temCal(X)||!this.PAT[k]||!(X.elx[k]>0))return false;X.cal??=[];if(X.cal.length>=this.calMax(X))return false;X.elx[k]--;X.cal.push({k,l:0});return true},
+ valCal(X,p){return rr(this.PAT[p.k][p.l]*(1+(this.cresc(X)-1)*this.PAT.calG))},
+ tomaCal(X,i){const p=X.cal?.[i];if(!p)return null;X.cal.splice(i,1);const v=this.valCal(X,p);if(p.k==='fo')X.cfo=(X.cfo||0)+v;else X.cca=(X.cca||0)+v;return{...p,v}},
+ // o computador espera a poção subir, e toma antes se a luta pedir. Devolve o que tomou
+ calSo(X,O){if(!this.temCal(X)||!O)return[];const t=[];X.cal??=[];for(let i=X.cal.length;i--;){const p=X.cal[i];if(p.l>2||(p.k==='ca'?X.vida<X.max*.4||O.cargas.length>1:O.vida<X.max*.25))t.push(this.tomaCal(X,i))}for(const k of['fo','ca'])if(!X.cal.some(p=>p.k===k))this.poeCal(X,k);return t},
+ // Xamã em forma de gente, com o espírito do animal do último elemento lançado
+ veste(j){const X=o.veste.call(this,j);if(X.cam==='necromante')X.epx=X.epv=rr(this.pag(X,100)*this.acerto(X));return X},
+ feriEp(X,d){const z=o.feriEp.call(this,X,d);if(z===2&&X.epx)X.epv=X.epx;return z},
+ // Troca de almas: no golpe que mataria o Necromante, o espectro morre no lugar
+ tira(X,d){if(X.pa&&X.cam==='necromante'&&!X.tro&&!X.epA&&!X.fin&&X.vida>0&&d>=X.vida&&this.temEp(X)&&X.epv>0){X.tro=1;X.trv=X.vida=Math.min(X.max,X.epv);X.epm=1;X.epc=0;return false}return o.tira.call(this,X,d)},
+ // Terra queimada: com a brasa no chão, a cura vale metade
+ cu(c,X){const v=o.cu.call(this,c,X);return X?.bra?rr(v*this.PAT.brasa):v},
+ bebeS(X,...z){const g=o.bebeS.call(this,X,...z);if(!X.bra||g<1)return g;const m=g>>1;X.vida-=m;return g-m},
+ // Casca viva: a cura que passaria da vida cheia vira casca, junto da Couraça
+ rega(X){let q=o.rega.call(this,X);X.csg=0;if(X.bra&&q>0){const m=rr(q*(1-this.PAT.brasa));X.vida-=m;q-=m}if(X.pa&&X.cam==='druida'&&X.vida>0&&!X.bra){const s=this.pcl(X,this.DRUC)-q;if(s>0){X.csg=Math.max(0,Math.min(s,this.pag(X,this.PAT.casca)-(X.cour||0)));X.cour=(X.cour||0)+X.csg}}return q},
+ // Memória da pedra: segura em dobro o elemento que acabou de levar
+ golpe(v,e,A,B){if(!(B.pa&&B.cam==='guardiao'&&B.mem===e))return o.golpe.call(this,v,e,A,B);B.gd=1;const z=o.golpe.call(this,v,e,A,B);B.gd=0;return z},
+ partes(v,c,e,A,B){if(!(B.pa&&B.cam==='guardiao'&&B.mem===e))return o.partes.call(this,v,c,e,A,B);B.gd=1;const z=o.partes.call(this,v,c,e,A,B);B.gd=0;return z},
+ defCl(X){const a=X.cam==='alquimista',v=o.defCl.call(this,X);return X.gd?v*2:a?rr(v>0?v*this.acerto(X):v)+rr((X.cca||0)*this.acerto(X)):v},
+ forcaCl(X){const v=o.forcaCl.call(this,X)+(X.cfo||0);return X.cam==='alquimista'||X.cam==='cronomante'?rr(v*this.acerto(X)):v},
+ podeCair(X){return X.cam==='xama'&&(!X.pel||!!X.pf)&&!X.fin},viraAn(X){X.pf=0;X.vir=1;return o.viraAn.call(this,X)},
+ // Luz que cega: o próximo golpe do outro não leva a vantagem
+ cegou(a,b,A,B){const g=this.venceu(a,b);return g==='eu'&&!!A.ceg||g==='ele'&&!!B.ceg},
+ choque1(v,a,b,A,B,ca=0,cb=0,vb=v){return this.cegou(a,b,A,B)?{eu:this.meio(vb,cb,b,B,A),ele:this.meio(v,ca,a,A,B),g:null}:o.choque1.call(this,v,a,b,A,B,ca,cb,vb)},
+ sacrifica(X){const c=o.sacrifica.call(this,X);X.sg0=c||0;return c},
+ bebeSo(X,O){X.cto=this.calSo(X,O);return o.bebeSo.call(this,X,O)},
+ // com o Pacto aceso, o computador se sacrifica mais
+ sacSo(X,O,v,m,n,R=Math.random){const k=o.sacSo.call(this,X,O,v,m,n,R);if(k>=0||X.cam!=='feiticeiro'||!X.pa||!this.podeSac(X)||X.vida<X.max*.45||R()>.45)return k;let b=-1;v.forEach((w,i)=>{if(m[i]<4&&(b<0||w>v[b]))b=i});return b},
+ fimRodada(X){X.cfo=X.cca=0;const f=o.fimRodada.call(this,X);f.csg=X.csg||0;X.csg=0;X.bra=X.brn||0;X.brn=0;return f},
+ aplica(v,a,b,A,B,ca=0,cb=0,vb=v){if(!A.pa&&!B.pa){const r=o.aplica.call(this,v,a,b,A,B,ca,cb,vb);for(const[X,k,q]of[[A,'ele','eu'],[B,'eu','ele']]){if(r.g===q)X.vt=(X.vt||0)+1;X.sg0=0;if(r[k]>0){X.ecd=r[k];X.ece=X===A?a:b}if(r[q]>0){const e=X===A?b:a;if(e<4)X.mem=e}if(X.vir&&X.pel)X.vir=0}return r}
+  const P=[[A,B,'ele','eu',a,b],[B,A,'eu','ele',b,a]],ceg=this.cegou(a,b,A,B),l0=[A.luz||0,B.luz||0],r0=[A.rai||0,B.rai||0],t0=[A.tro,B.tro];
+  for(const[X,,k,q,e]of P)if(X.cam==='xama'&&e<4){if(X.pa&&!X.pel){X.pel=1;X.pf=1;X.vir=0;X.esp=X.ue??e}X.ue=e}
+  const es=[A.pf?A.esp:null,B.pf?B.esp:null],r=o.aplica.call(this,v,a,b,A,B,ca,cb,vb);r.ceg=ceg;
+  for(const[X,,,,e]of P)if(X.ceg&&e<4)X.ceg=0;
+  P.forEach(([X,O,k,q,e,f],x)=>{const bat=r[k]||0,tom=r[q]||0;
+   if(X.pf){X.pf=0;X.pel=0;r['esp_'+q]=es[x]}else if(X.vir&&X.pel){X.vir=0;X.esp=this.escolheAn(X,O);if(es[x]!=null)r['esp_'+q]=es[x]}
+   if(r.g===q)X.vt=(X.vt||0)+1;
+   if(r.g===q&&X.sg0&&X.pa&&X.vida>0){const h=Math.min(X.max-X.vida,rr(X.sg0*this.PAT.pacto*(X.bra?this.PAT.brasa:1)));X.vida+=h;if(h)r['pac_'+q]=h}X.sg0=0;
+   if(tom>0&&f<4){if(X.pa&&X.cam==='guardiao'&&X.mem===f)r['mem_'+q]=1;X.mem=f}if(bat>0){X.ecd=bat;X.ece=e}
+   if(X.pa&&X.cam==='clerigo'&&l0[x]>0&&!X.luz&&O.vida>0){O.ceg=1;r['ceg_'+k]=1}
+   if(X.pa&&r['mal_'+k]&&O.vida>0){O.mrc=1;r['mrf_'+k]=1}
+   if(X.pa&&r['met_'+k]&&O.vida>0){O.brn=1;r['bra_'+k]=1}
+   if(X.tro&&!t0[x])r['tro_'+q]=X.trv;
+   if(X.pa&&X.cam==='tempestario'&&r0[x]&&tom>0&&X.vida>0&&O.vida>0){const c=this.fereP(O,this.pag(X,this.PAT.choq)*r0[x],1);r['chq_'+k]=c.d;if(c.vive)r.vive[k]=true;if(O.tro&&!t0[1-x])r['tro_'+k]=O.trv}
+   if(X.cal?.length&&tom-bat>=this.pag(X,this.PAT.balanco)){const p=X.cal.reduce((m,p)=>p.l>m.l?p:m);r['bal_'+q]={k:p.k,l:p.l,q:p.l<1};if(--p.l<0)X.cal.splice(X.cal.indexOf(p),1)}});
+  return r},
+ // números que crescem com a vida e levam o acerto da classe
+ pcl(X,l){let v=o.pcl.call(this,X,l);if(!X.jo)return v;const g=this.cresc(X)-1;if(l===this.DRUC)v=rr(v*1.35*(1+g*.1));else if(l===this.CLC)v=rr(v*(1+g*.45));return X.cam==='alquimista'||X.cam==='cronomante'?v:rr(v*this.acerto(X))},
+ luzX(X){return X.jo?rr(this.CLX*(1+(this.cresc(X)-1)*.45)):this.CLX},
+ curaL(X){const q=this.CLX;this.CLX=this.luzX(X);const z=o.curaL.call(this,X);this.CLX=q;return z},
+ vidaAn(X){const v=o.vidaAn.call(this,X);return X.jo?rr(rr(v*1.25)*this.acerto(X)):v},
+ forcaEp(X){return rr(this.pag(X,o.forcaEp.call(this,X))*this.acerto(X))},
+ tirM(X,n){return rr(this.pag(X,o.tirM.call(this,X,n))*this.acerto(X))},
+ forcaMt(X,n){return rr(o.forcaMt.call(this,X,n)*this.acerto(X))},
+ forcaRa(X){return rr(o.forcaRa.call(this,X)*this.acerto(X))}})
+})(Magos);
 if(typeof module!=='undefined')module.exports=Magos;
